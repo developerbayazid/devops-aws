@@ -66,6 +66,8 @@ export default defineConfig({
   srcExclude: ['superpowers/**'],
   ignoreDeadLinks: 'localhostLinks',
   sitemap: { hostname: siteUrl },
+  // Google Search Console ownership (docs/public/google639979d969760f14.html is the second method).
+  head: [['meta', { name: 'google-site-verification', content: 'JE3RGaJHieWPM0YbEef_RwHpwVwJu-yIB8l7WXenhJk' }]],
   transformPageData(pageData) {
     if (!pageData.frontmatter.layout) {
       const phase = data.phases.find((x) => pageData.filePath === `${x.dir}/README.md`)
