@@ -8,7 +8,7 @@
 
 # Advanced networking: peering, Transit Gateway, VPN and endpoints
 
-> 🎬 **Visual lesson:** coming soon on the [handbook website](https://devops-aws-handbooks.vercel.app/)\
+> 🎬 **Visual lessons:** browse the [handbook website](https://devops-aws-handbooks.vercel.app/)\
 > **Guide 4 of 4** in Phase 9: Security, governance and advanced networking\
 > **Know first:** The VPC part of the study guide and AWS Organizations.\
 > **Cost warning:** this lab has resources that bill by the hour. Do the clean-up the same day.\

@@ -8,7 +8,7 @@
 
 # CI/CD with GitHub Actions
 
-> 🎬 **Visual lesson:** coming soon on the [handbook website](https://devops-aws-handbooks.vercel.app/)\
+> 🎬 **Visual lessons:** browse the [handbook website](https://devops-aws-handbooks.vercel.app/)\
 > **Guide 1 of 3** in Phase 6: CI/CD and GitOps\
 > **Know first:** Docker, Git, the load balancer guide and Session Manager.\
 > **Author:** Bayazid Hasan

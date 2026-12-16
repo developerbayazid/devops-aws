@@ -6,9 +6,9 @@ Protect what you built and grow from one account and VPC to many.
 
 | # | Guide | Visual lesson |
 | --- | --- | --- |
-| 1 | [AWS WAF and Shield](01-waf-and-shield.md) | Coming soon |
-| 2 | [DevSecOps](02-devsecops.md) | Coming soon |
-| 3 | [AWS Organizations and multi-account setup](03-aws-organizations.md) | Coming soon |
-| 4 | [Advanced networking: peering, Transit Gateway, VPN and endpoints](04-advanced-networking.md) | Coming soon |
+| 1 | [AWS WAF and Shield](01-waf-and-shield.md) | [Website](https://devops-aws-handbooks.vercel.app/) |
+| 2 | [DevSecOps](02-devsecops.md) | [Website](https://devops-aws-handbooks.vercel.app/) |
+| 3 | [AWS Organizations and multi-account setup](03-aws-organizations.md) | [Website](https://devops-aws-handbooks.vercel.app/) |
+| 4 | [Advanced networking: peering, Transit Gateway, VPN and endpoints](04-advanced-networking.md) | [Website](https://devops-aws-handbooks.vercel.app/) |
 
 Visual lessons with diagrams: [handbook website](https://devops-aws-handbooks.vercel.app/).

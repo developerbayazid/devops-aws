@@ -8,7 +8,7 @@
 
 # AWS WAF and Shield
 
-> 🎬 **Visual lesson:** coming soon on the [handbook website](https://devops-aws-handbooks.vercel.app/)\
+> 🎬 **Visual lessons:** browse the [handbook website](https://devops-aws-handbooks.vercel.app/)\
 > **Guide 1 of 4** in Phase 9: Security, governance and advanced networking\
 > **Know first:** The load balancer guide, and S3 and CloudFront.\
 > **Author:** Bayazid Hasan

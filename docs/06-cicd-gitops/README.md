@@ -6,8 +6,8 @@ Ship every change automatically and the same way each time.
 
 | # | Guide | Visual lesson |
 | --- | --- | --- |
-| 1 | [CI/CD with GitHub Actions](01-github-actions.md) | Coming soon |
-| 2 | [Jenkins](02-jenkins.md) | Coming soon |
-| 3 | [Helm and Argo CD on EKS](03-helm-and-argo-cd.md) | Coming soon |
+| 1 | [CI/CD with GitHub Actions](01-github-actions.md) | [Website](https://devops-aws-handbooks.vercel.app/) |
+| 2 | [Jenkins](02-jenkins.md) | [Website](https://devops-aws-handbooks.vercel.app/) |
+| 3 | [Helm and Argo CD on EKS](03-helm-and-argo-cd.md) | [Website](https://devops-aws-handbooks.vercel.app/) |
 
 Visual lessons with diagrams: [handbook website](https://devops-aws-handbooks.vercel.app/).

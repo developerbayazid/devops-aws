@@ -8,7 +8,7 @@
 
 # AIOps and agentic DevOps
 
-> 🎬 **Visual lesson:** coming soon on the [handbook website](https://devops-aws-handbooks.vercel.app/)\
+> 🎬 **Visual lessons:** browse the [handbook website](https://devops-aws-handbooks.vercel.app/)\
 > **Guide 2 of 2** in Phase 11: Specialised topics\
 > **Know first:** CloudWatch and SRE.\
 > **Author:** Bayazid Hasan

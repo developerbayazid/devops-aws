@@ -8,7 +8,7 @@
 
 # Site reliability engineering (SRE)
 
-> 🎬 **Visual lesson:** coming soon on the [handbook website](https://devops-aws-handbooks.vercel.app/)\
+> 🎬 **Visual lessons:** browse the [handbook website](https://devops-aws-handbooks.vercel.app/)\
 > **Guide 2 of 2** in Phase 8: Observability and reliability\
 > **Know first:** CloudWatch and the load balancer guide.\
 > **Author:** Bayazid Hasan

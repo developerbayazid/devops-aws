@@ -22,6 +22,7 @@ MONO = ("courier", "mono", "consolas")
 
 DATA = json.loads((ROOT / "tools" / "guides.json").read_text(encoding="utf-8"))
 SITE = DATA["site"]
+DOCS_SITE = "https://developerbayazid.github.io/devops-aws"
 PHASES = DATA["phases"]
 FLAT = [(p, g) for p in PHASES for g in p["guides"]]
 BY_DOC = {g["doc"]: (p, g) for p, g in FLAT}
@@ -342,7 +343,7 @@ def build_guide(index, source):
     total = len(phase["guides"])
     web = (f"🎬 **[Open the visual lesson]({lesson_url(guide)})** (animated diagrams)"
            if guide["lesson"] else
-           f"🎬 **Visual lesson:** coming soon on the [handbook website]({SITE}/)")
+           f"🎬 **Visual lessons:** browse the [handbook website]({SITE}/)")
     info = [web, f"**Guide {guide['num']} of {total}** in {phase['title']}"]
     if guide["know_first"]:
         info.append(f"**Know first:** {guide['know_first']}")
@@ -372,12 +373,18 @@ def build_guide(index, source):
     print("wrote", page.relative_to(ROOT))
 
 
-def guide_rows(phase, start):
-    rows = ["| # | Guide | Visual lesson |", "| --- | --- | --- |"]
+def guide_rows(phase, start, docs_column=False):
+    """A table of the guides in a phase. The root README also links the documentation site."""
+    head = ["#", "Guide"] + (["Documentation"] if docs_column else []) + ["Visual lesson"]
+    rows = ["| " + " | ".join(head) + " |", "|" + " --- |" * len(head)]
     for g in phase["guides"]:
         name = f"[{g['title']}]({rel(guide_path(phase, g), start)})" if g["published"] else g["title"]
-        web = f"[Open]({lesson_url(g)})" if g["lesson"] else "Coming soon"
-        rows.append(f"| {g['num']} | {name} | {web} |")
+        row = [str(g["num"]), name]
+        if docs_column:
+            url = f"{DOCS_SITE}/{phase['dir']}/{g['num']:02d}-{g['slug']}.html"
+            row.append(f"[Read]({url})" if g["published"] else "")
+        row.append(f"[Watch]({lesson_url(g)})" if g["lesson"] else f"[Website]({SITE}/)")
+        rows.append("| " + " | ".join(row) + " |")
     return "\n".join(rows)
 
 
@@ -400,7 +407,7 @@ def build_indexes():
     for phase in PHASES:
         roadmap.append(f"### [{phase['title']}](docs/{phase['dir']}/README.md)")
         roadmap.append(phase["goal"])
-        roadmap.append(guide_rows(phase, readme))
+        roadmap.append(guide_rows(phase, readme, docs_column=True))
         for g in phase["guides"]:
             if g.get("sections"):
                 path = rel(guide_path(phase, g), readme)

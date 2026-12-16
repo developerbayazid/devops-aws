@@ -8,7 +8,7 @@
 
 # AWS Organizations and multi-account setup
 
-> 🎬 **Visual lesson:** coming soon on the [handbook website](https://devops-aws-handbooks.vercel.app/)\
+> 🎬 **Visual lessons:** browse the [handbook website](https://devops-aws-handbooks.vercel.app/)\
 > **Guide 3 of 4** in Phase 9: Security, governance and advanced networking\
 > **Know first:** IAM in depth and the billing guide.\
 > **Author:** Bayazid Hasan

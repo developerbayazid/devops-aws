@@ -6,7 +6,7 @@ Apply everything to machine learning and to AI help in operations.
 
 | # | Guide | Visual lesson |
 | --- | --- | --- |
-| 1 | [MLOps on AWS](01-mlops.md) | Coming soon |
-| 2 | [AIOps and agentic DevOps](02-aiops-and-agentic-devops.md) | Coming soon |
+| 1 | [MLOps on AWS](01-mlops.md) | [Website](https://devops-aws-handbooks.vercel.app/) |
+| 2 | [AIOps and agentic DevOps](02-aiops-and-agentic-devops.md) | [Website](https://devops-aws-handbooks.vercel.app/) |
 
 Visual lessons with diagrams: [handbook website](https://devops-aws-handbooks.vercel.app/).

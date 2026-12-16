@@ -36,16 +36,18 @@ All guides build on one lab in Asia Pacific (Mumbai), `ap-south-1`, and use the 
 
 ## Roadmap
 
+Click a guide title to read it here on GitHub, **Read** to open it on the documentation site, or **Watch** to open its animated lesson. Where a topic has no animated lesson yet, **Website** opens the handbook website.
+
 <!-- roadmap:start -->
 
 ### [Step 0: Start here](docs/00-start-here/README.md)
 
 Learn the core AWS ideas and build the Mumbai lab that every later guide uses.
 
-| # | Guide | Visual lesson |
-| --- | --- | --- |
-| 1 | [AWS networking and EC2 study guide](docs/00-start-here/01-aws-networking-and-ec2-study-guide.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/vpc-and-ec2/) |
-| 2 | [AWS console build steps: IAM to EC2](docs/00-start-here/02-aws-console-build-steps.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/account-setup/) |
+| # | Guide | Documentation | Visual lesson |
+| --- | --- | --- | --- |
+| 1 | [AWS networking and EC2 study guide](docs/00-start-here/01-aws-networking-and-ec2-study-guide.md) | [Read](https://developerbayazid.github.io/devops-aws/00-start-here/01-aws-networking-and-ec2-study-guide.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/vpc-and-ec2/) |
+| 2 | [AWS console build steps: IAM to EC2](docs/00-start-here/02-aws-console-build-steps.md) | [Read](https://developerbayazid.github.io/devops-aws/00-start-here/02-aws-console-build-steps.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/account-setup/) |
 
 <details>
 <summary>1. AWS networking and EC2 study guide: all sections</summary>
@@ -94,11 +96,11 @@ Learn the core AWS ideas and build the Mumbai lab that every later guide uses.
 
 Set up cost safety, then learn to work on a server.
 
-| # | Guide | Visual lesson |
-| --- | --- | --- |
-| 1 | [Billing alerts and cost control on AWS](docs/01-foundations/01-billing-alerts-and-cost-control.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/billing-alerts/) |
-| 2 | [Linux commands for AWS EC2 servers](docs/01-foundations/02-linux-commands-for-ec2.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/linux-commands/) |
-| 3 | [Bash scripting and Git](docs/01-foundations/03-bash-scripting-and-git.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/bash-and-git/) |
+| # | Guide | Documentation | Visual lesson |
+| --- | --- | --- | --- |
+| 1 | [Billing alerts and cost control on AWS](docs/01-foundations/01-billing-alerts-and-cost-control.md) | [Read](https://developerbayazid.github.io/devops-aws/01-foundations/01-billing-alerts-and-cost-control.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/billing-alerts/) |
+| 2 | [Linux commands for AWS EC2 servers](docs/01-foundations/02-linux-commands-for-ec2.md) | [Read](https://developerbayazid.github.io/devops-aws/01-foundations/02-linux-commands-for-ec2.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/linux-commands/) |
+| 3 | [Bash scripting and Git](docs/01-foundations/03-bash-scripting-and-git.md) | [Read](https://developerbayazid.github.io/devops-aws/01-foundations/03-bash-scripting-and-git.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/bash-and-git/) |
 
 <details>
 <summary>1. Billing alerts and cost control on AWS: all sections</summary>
@@ -159,14 +161,14 @@ Set up cost safety, then learn to work on a server.
 
 Put a real site on your lab servers, reach them safely, add a name and HTTPS, and spread traffic.
 
-| # | Guide | Visual lesson |
-| --- | --- | --- |
-| 1 | [Nginx on public and private servers](docs/02-website-on-ec2/01-nginx-public-and-private.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/nginx-public-private/) |
-| 2 | [AWS Session Manager: zero-trust access to EC2](docs/02-website-on-ec2/02-session-manager.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/session-manager/) |
-| 3 | [Route 53 setup guide](docs/02-website-on-ec2/03-route-53.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/route-53-domain/) |
-| 4 | [SSL certificate setup](docs/02-website-on-ec2/04-ssl-certificates.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/ssl-certificates/) |
-| 5 | [Application Load Balancer setup](docs/02-website-on-ec2/05-load-balancer.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/load-balancer/) |
-| 6 | [Three-tier app on a single EC2 instance](docs/02-website-on-ec2/06-three-tier-app.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/three-tier-one-server/) |
+| # | Guide | Documentation | Visual lesson |
+| --- | --- | --- | --- |
+| 1 | [Nginx on public and private servers](docs/02-website-on-ec2/01-nginx-public-and-private.md) | [Read](https://developerbayazid.github.io/devops-aws/02-website-on-ec2/01-nginx-public-and-private.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/nginx-public-private/) |
+| 2 | [AWS Session Manager: zero-trust access to EC2](docs/02-website-on-ec2/02-session-manager.md) | [Read](https://developerbayazid.github.io/devops-aws/02-website-on-ec2/02-session-manager.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/session-manager/) |
+| 3 | [Route 53 setup guide](docs/02-website-on-ec2/03-route-53.md) | [Read](https://developerbayazid.github.io/devops-aws/02-website-on-ec2/03-route-53.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/route-53-domain/) |
+| 4 | [SSL certificate setup](docs/02-website-on-ec2/04-ssl-certificates.md) | [Read](https://developerbayazid.github.io/devops-aws/02-website-on-ec2/04-ssl-certificates.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/ssl-certificates/) |
+| 5 | [Application Load Balancer setup](docs/02-website-on-ec2/05-load-balancer.md) | [Read](https://developerbayazid.github.io/devops-aws/02-website-on-ec2/05-load-balancer.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/load-balancer/) |
+| 6 | [Three-tier app on a single EC2 instance](docs/02-website-on-ec2/06-three-tier-app.md) | [Read](https://developerbayazid.github.io/devops-aws/02-website-on-ec2/06-three-tier-app.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/three-tier-one-server/) |
 
 <details>
 <summary>1. Nginx on public and private servers: all sections</summary>
@@ -260,15 +262,15 @@ Put a real site on your lab servers, reach them safely, add a name and HTTPS, an
 
 Move data to managed services, back it up, and watch everything you built.
 
-| # | Guide | Visual lesson |
-| --- | --- | --- |
-| 1 | [S3 and CloudFront](docs/03-storage-databases-monitoring/01-s3-and-cloudfront.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/s3-cloudfront/) |
-| 2 | [RDS](docs/03-storage-databases-monitoring/02-rds.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/rds/) |
-| 3 | [Secrets Manager](docs/03-storage-databases-monitoring/03-secrets-manager.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/secrets-manager/) |
-| 4 | [DynamoDB](docs/03-storage-databases-monitoring/04-dynamodb.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/dynamodb/) |
-| 5 | [ElastiCache](docs/03-storage-databases-monitoring/05-elasticache.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/elasticache/) |
-| 6 | [AWS Backup and snapshots](docs/03-storage-databases-monitoring/06-aws-backup-and-snapshots.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/aws-backup/) |
-| 7 | [CloudWatch monitoring](docs/03-storage-databases-monitoring/07-cloudwatch.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/cloudwatch/) |
+| # | Guide | Documentation | Visual lesson |
+| --- | --- | --- | --- |
+| 1 | [S3 and CloudFront](docs/03-storage-databases-monitoring/01-s3-and-cloudfront.md) | [Read](https://developerbayazid.github.io/devops-aws/03-storage-databases-monitoring/01-s3-and-cloudfront.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/s3-cloudfront/) |
+| 2 | [RDS](docs/03-storage-databases-monitoring/02-rds.md) | [Read](https://developerbayazid.github.io/devops-aws/03-storage-databases-monitoring/02-rds.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/rds/) |
+| 3 | [Secrets Manager](docs/03-storage-databases-monitoring/03-secrets-manager.md) | [Read](https://developerbayazid.github.io/devops-aws/03-storage-databases-monitoring/03-secrets-manager.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/secrets-manager/) |
+| 4 | [DynamoDB](docs/03-storage-databases-monitoring/04-dynamodb.md) | [Read](https://developerbayazid.github.io/devops-aws/03-storage-databases-monitoring/04-dynamodb.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/dynamodb/) |
+| 5 | [ElastiCache](docs/03-storage-databases-monitoring/05-elasticache.md) | [Read](https://developerbayazid.github.io/devops-aws/03-storage-databases-monitoring/05-elasticache.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/elasticache/) |
+| 6 | [AWS Backup and snapshots](docs/03-storage-databases-monitoring/06-aws-backup-and-snapshots.md) | [Read](https://developerbayazid.github.io/devops-aws/03-storage-databases-monitoring/06-aws-backup-and-snapshots.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/aws-backup/) |
+| 7 | [CloudWatch monitoring](docs/03-storage-databases-monitoring/07-cloudwatch.md) | [Read](https://developerbayazid.github.io/devops-aws/03-storage-databases-monitoring/07-cloudwatch.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/cloudwatch/) |
 
 <details>
 <summary>1. S3 and CloudFront: all sections</summary>
@@ -390,11 +392,11 @@ Move data to managed services, back it up, and watch everything you built.
 
 Understand permissions properly, then build the lab from code.
 
-| # | Guide | Visual lesson |
-| --- | --- | --- |
-| 1 | [AWS IAM in depth](docs/04-iam-and-iac/01-iam-in-depth.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/iam-in-depth/) |
-| 2 | [Terraform on AWS](docs/04-iam-and-iac/02-terraform.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/terraform/) |
-| 3 | [Ansible on AWS](docs/04-iam-and-iac/03-ansible.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/ansible/) |
+| # | Guide | Documentation | Visual lesson |
+| --- | --- | --- | --- |
+| 1 | [AWS IAM in depth](docs/04-iam-and-iac/01-iam-in-depth.md) | [Read](https://developerbayazid.github.io/devops-aws/04-iam-and-iac/01-iam-in-depth.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/iam-in-depth/) |
+| 2 | [Terraform on AWS](docs/04-iam-and-iac/02-terraform.md) | [Read](https://developerbayazid.github.io/devops-aws/04-iam-and-iac/02-terraform.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/terraform/) |
+| 3 | [Ansible on AWS](docs/04-iam-and-iac/03-ansible.md) | [Read](https://developerbayazid.github.io/devops-aws/04-iam-and-iac/03-ansible.html) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/ansible/) |
 
 <details>
 <summary>1. AWS IAM in depth: all sections</summary>
@@ -432,11 +434,11 @@ Understand permissions properly, then build the lab from code.
 
 Package your app once and run it the same way everywhere.
 
-| # | Guide | Visual lesson |
-| --- | --- | --- |
-| 1 | [Docker on AWS](docs/05-containers/01-docker.md) | Coming soon |
-| 2 | [Kubernetes basics](docs/05-containers/02-kubernetes-basics.md) | Coming soon |
-| 3 | [ECS and EKS](docs/05-containers/03-ecs-and-eks.md) | Coming soon |
+| # | Guide | Documentation | Visual lesson |
+| --- | --- | --- | --- |
+| 1 | [Docker on AWS](docs/05-containers/01-docker.md) | [Read](https://developerbayazid.github.io/devops-aws/05-containers/01-docker.html) | [Website](https://devops-aws-handbooks.vercel.app/) |
+| 2 | [Kubernetes basics](docs/05-containers/02-kubernetes-basics.md) | [Read](https://developerbayazid.github.io/devops-aws/05-containers/02-kubernetes-basics.html) | [Website](https://devops-aws-handbooks.vercel.app/) |
+| 3 | [ECS and EKS](docs/05-containers/03-ecs-and-eks.md) | [Read](https://developerbayazid.github.io/devops-aws/05-containers/03-ecs-and-eks.html) | [Website](https://devops-aws-handbooks.vercel.app/) |
 
 <details>
 <summary>1. Docker on AWS: all sections</summary>
@@ -472,11 +474,11 @@ Package your app once and run it the same way everywhere.
 
 Ship every change automatically and the same way each time.
 
-| # | Guide | Visual lesson |
-| --- | --- | --- |
-| 1 | [CI/CD with GitHub Actions](docs/06-cicd-gitops/01-github-actions.md) | Coming soon |
-| 2 | [Jenkins](docs/06-cicd-gitops/02-jenkins.md) | Coming soon |
-| 3 | [Helm and Argo CD on EKS](docs/06-cicd-gitops/03-helm-and-argo-cd.md) | Coming soon |
+| # | Guide | Documentation | Visual lesson |
+| --- | --- | --- | --- |
+| 1 | [CI/CD with GitHub Actions](docs/06-cicd-gitops/01-github-actions.md) | [Read](https://developerbayazid.github.io/devops-aws/06-cicd-gitops/01-github-actions.html) | [Website](https://devops-aws-handbooks.vercel.app/) |
+| 2 | [Jenkins](docs/06-cicd-gitops/02-jenkins.md) | [Read](https://developerbayazid.github.io/devops-aws/06-cicd-gitops/02-jenkins.html) | [Website](https://devops-aws-handbooks.vercel.app/) |
+| 3 | [Helm and Argo CD on EKS](docs/06-cicd-gitops/03-helm-and-argo-cd.md) | [Read](https://developerbayazid.github.io/devops-aws/06-cicd-gitops/03-helm-and-argo-cd.html) | [Website](https://devops-aws-handbooks.vercel.app/) |
 
 <details>
 <summary>1. CI/CD with GitHub Actions: all sections</summary>
@@ -516,11 +518,11 @@ Ship every change automatically and the same way each time.
 
 Build apps with no servers to patch, where events trigger the work.
 
-| # | Guide | Visual lesson |
-| --- | --- | --- |
-| 1 | [AWS Lambda](docs/07-serverless/01-lambda.md) | Coming soon |
-| 2 | [SQS and SNS](docs/07-serverless/02-sqs-and-sns.md) | Coming soon |
-| 3 | [Serverless architecture](docs/07-serverless/03-serverless-architecture.md) | Coming soon |
+| # | Guide | Documentation | Visual lesson |
+| --- | --- | --- | --- |
+| 1 | [AWS Lambda](docs/07-serverless/01-lambda.md) | [Read](https://developerbayazid.github.io/devops-aws/07-serverless/01-lambda.html) | [Website](https://devops-aws-handbooks.vercel.app/) |
+| 2 | [SQS and SNS](docs/07-serverless/02-sqs-and-sns.md) | [Read](https://developerbayazid.github.io/devops-aws/07-serverless/02-sqs-and-sns.html) | [Website](https://devops-aws-handbooks.vercel.app/) |
+| 3 | [Serverless architecture](docs/07-serverless/03-serverless-architecture.md) | [Read](https://developerbayazid.github.io/devops-aws/07-serverless/03-serverless-architecture.html) | [Website](https://devops-aws-handbooks.vercel.app/) |
 
 <details>
 <summary>1. AWS Lambda: all sections</summary>
@@ -565,10 +567,10 @@ Build apps with no servers to patch, where events trigger the work.
 
 Measure how reliable your service is and learn from failures.
 
-| # | Guide | Visual lesson |
-| --- | --- | --- |
-| 1 | [Prometheus and Grafana](docs/08-observability-reliability/01-prometheus-and-grafana.md) | Coming soon |
-| 2 | [Site reliability engineering (SRE)](docs/08-observability-reliability/02-sre.md) | Coming soon |
+| # | Guide | Documentation | Visual lesson |
+| --- | --- | --- | --- |
+| 1 | [Prometheus and Grafana](docs/08-observability-reliability/01-prometheus-and-grafana.md) | [Read](https://developerbayazid.github.io/devops-aws/08-observability-reliability/01-prometheus-and-grafana.html) | [Website](https://devops-aws-handbooks.vercel.app/) |
+| 2 | [Site reliability engineering (SRE)](docs/08-observability-reliability/02-sre.md) | [Read](https://developerbayazid.github.io/devops-aws/08-observability-reliability/02-sre.html) | [Website](https://devops-aws-handbooks.vercel.app/) |
 
 <details>
 <summary>1. Prometheus and Grafana: all sections</summary>
@@ -593,12 +595,12 @@ Measure how reliable your service is and learn from failures.
 
 Protect what you built and grow from one account and VPC to many.
 
-| # | Guide | Visual lesson |
-| --- | --- | --- |
-| 1 | [AWS WAF and Shield](docs/09-security-networking/01-waf-and-shield.md) | Coming soon |
-| 2 | [DevSecOps](docs/09-security-networking/02-devsecops.md) | Coming soon |
-| 3 | [AWS Organizations and multi-account setup](docs/09-security-networking/03-aws-organizations.md) | Coming soon |
-| 4 | [Advanced networking: peering, Transit Gateway, VPN and endpoints](docs/09-security-networking/04-advanced-networking.md) | Coming soon |
+| # | Guide | Documentation | Visual lesson |
+| --- | --- | --- | --- |
+| 1 | [AWS WAF and Shield](docs/09-security-networking/01-waf-and-shield.md) | [Read](https://developerbayazid.github.io/devops-aws/09-security-networking/01-waf-and-shield.html) | [Website](https://devops-aws-handbooks.vercel.app/) |
+| 2 | [DevSecOps](docs/09-security-networking/02-devsecops.md) | [Read](https://developerbayazid.github.io/devops-aws/09-security-networking/02-devsecops.html) | [Website](https://devops-aws-handbooks.vercel.app/) |
+| 3 | [AWS Organizations and multi-account setup](docs/09-security-networking/03-aws-organizations.md) | [Read](https://developerbayazid.github.io/devops-aws/09-security-networking/03-aws-organizations.html) | [Website](https://devops-aws-handbooks.vercel.app/) |
+| 4 | [Advanced networking: peering, Transit Gateway, VPN and endpoints](docs/09-security-networking/04-advanced-networking.md) | [Read](https://developerbayazid.github.io/devops-aws/09-security-networking/04-advanced-networking.html) | [Website](https://devops-aws-handbooks.vercel.app/) |
 
 <details>
 <summary>1. AWS WAF and Shield: all sections</summary>
@@ -652,10 +654,10 @@ Protect what you built and grow from one account and VPC to many.
 
 Judge your whole setup, then manage its cost as a habit.
 
-| # | Guide | Visual lesson |
-| --- | --- | --- |
-| 1 | [AWS Well-Architected Framework](docs/10-architecture-cost/01-well-architected.md) | Coming soon |
-| 2 | [FinOps on AWS](docs/10-architecture-cost/02-finops.md) | Coming soon |
+| # | Guide | Documentation | Visual lesson |
+| --- | --- | --- | --- |
+| 1 | [AWS Well-Architected Framework](docs/10-architecture-cost/01-well-architected.md) | [Read](https://developerbayazid.github.io/devops-aws/10-architecture-cost/01-well-architected.html) | [Website](https://devops-aws-handbooks.vercel.app/) |
+| 2 | [FinOps on AWS](docs/10-architecture-cost/02-finops.md) | [Read](https://developerbayazid.github.io/devops-aws/10-architecture-cost/02-finops.html) | [Website](https://devops-aws-handbooks.vercel.app/) |
 
 <details>
 <summary>1. AWS Well-Architected Framework: all sections</summary>
@@ -688,10 +690,10 @@ Judge your whole setup, then manage its cost as a habit.
 
 Apply everything to machine learning and to AI help in operations.
 
-| # | Guide | Visual lesson |
-| --- | --- | --- |
-| 1 | [MLOps on AWS](docs/11-specialised/01-mlops.md) | Coming soon |
-| 2 | [AIOps and agentic DevOps](docs/11-specialised/02-aiops-and-agentic-devops.md) | Coming soon |
+| # | Guide | Documentation | Visual lesson |
+| --- | --- | --- | --- |
+| 1 | [MLOps on AWS](docs/11-specialised/01-mlops.md) | [Read](https://developerbayazid.github.io/devops-aws/11-specialised/01-mlops.html) | [Website](https://devops-aws-handbooks.vercel.app/) |
+| 2 | [AIOps and agentic DevOps](docs/11-specialised/02-aiops-and-agentic-devops.md) | [Read](https://developerbayazid.github.io/devops-aws/11-specialised/02-aiops-and-agentic-devops.html) | [Website](https://devops-aws-handbooks.vercel.app/) |
 
 <details>
 <summary>1. MLOps on AWS: all sections</summary>

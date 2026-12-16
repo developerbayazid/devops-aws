@@ -8,7 +8,7 @@
 
 # AWS Lambda
 
-> 🎬 **Visual lesson:** coming soon on the [handbook website](https://devops-aws-handbooks.vercel.app/)\
+> 🎬 **Visual lessons:** browse the [handbook website](https://devops-aws-handbooks.vercel.app/)\
 > **Guide 1 of 3** in Phase 7: Serverless and event-driven\
 > **Know first:** IAM in depth and CloudWatch.\
 > **Author:** Bayazid Hasan

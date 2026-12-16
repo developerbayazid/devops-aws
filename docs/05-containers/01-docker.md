@@ -8,7 +8,7 @@
 
 # Docker on AWS
 
-> 🎬 **Visual lesson:** coming soon on the [handbook website](https://devops-aws-handbooks.vercel.app/)\
+> 🎬 **Visual lessons:** browse the [handbook website](https://devops-aws-handbooks.vercel.app/)\
 > **Guide 1 of 3** in Phase 5: Containers\
 > **Know first:** Linux commands and the three-tier app.\
 > **Author:** Bayazid Hasan

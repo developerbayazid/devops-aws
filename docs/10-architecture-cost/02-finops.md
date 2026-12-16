@@ -8,7 +8,7 @@
 
 # FinOps on AWS
 
-> 🎬 **Visual lesson:** coming soon on the [handbook website](https://devops-aws-handbooks.vercel.app/)\
+> 🎬 **Visual lessons:** browse the [handbook website](https://devops-aws-handbooks.vercel.app/)\
 > **Guide 2 of 2** in Phase 10: Architecture and cost\
 > **Know first:** The billing guide, AWS Organizations and Well-Architected.\
 > **Author:** Bayazid Hasan

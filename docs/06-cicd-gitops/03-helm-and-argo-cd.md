@@ -8,7 +8,7 @@
 
 # Helm and Argo CD on EKS
 
-> 🎬 **Visual lesson:** coming soon on the [handbook website](https://devops-aws-handbooks.vercel.app/)\
+> 🎬 **Visual lessons:** browse the [handbook website](https://devops-aws-handbooks.vercel.app/)\
 > **Guide 3 of 3** in Phase 6: CI/CD and GitOps\
 > **Know first:** Kubernetes, ECS and EKS, and CI/CD.\
 > **Cost warning:** this lab has resources that bill by the hour. Do the clean-up the same day.\

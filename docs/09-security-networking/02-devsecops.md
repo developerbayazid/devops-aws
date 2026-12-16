@@ -8,7 +8,7 @@
 
 # DevSecOps
 
-> 🎬 **Visual lesson:** coming soon on the [handbook website](https://devops-aws-handbooks.vercel.app/)\
+> 🎬 **Visual lessons:** browse the [handbook website](https://devops-aws-handbooks.vercel.app/)\
 > **Guide 2 of 4** in Phase 9: Security, governance and advanced networking\
 > **Know first:** CI/CD, Docker and IAM in depth.\
 > **Author:** Bayazid Hasan

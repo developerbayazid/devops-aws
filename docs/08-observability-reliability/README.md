@@ -6,7 +6,7 @@ Measure how reliable your service is and learn from failures.
 
 | # | Guide | Visual lesson |
 | --- | --- | --- |
-| 1 | [Prometheus and Grafana](01-prometheus-and-grafana.md) | Coming soon |
-| 2 | [Site reliability engineering (SRE)](02-sre.md) | Coming soon |
+| 1 | [Prometheus and Grafana](01-prometheus-and-grafana.md) | [Website](https://devops-aws-handbooks.vercel.app/) |
+| 2 | [Site reliability engineering (SRE)](02-sre.md) | [Website](https://devops-aws-handbooks.vercel.app/) |
 
 Visual lessons with diagrams: [handbook website](https://devops-aws-handbooks.vercel.app/).

@@ -6,11 +6,11 @@ Put a real site on your lab servers, reach them safely, add a name and HTTPS, an
 
 | # | Guide | Visual lesson |
 | --- | --- | --- |
-| 1 | [Nginx on public and private servers](01-nginx-public-and-private.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/nginx-public-private/) |
-| 2 | [AWS Session Manager: zero-trust access to EC2](02-session-manager.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/session-manager/) |
-| 3 | [Route 53 setup guide](03-route-53.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/route-53-domain/) |
-| 4 | [SSL certificate setup](04-ssl-certificates.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/ssl-certificates/) |
-| 5 | [Application Load Balancer setup](05-load-balancer.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/load-balancer/) |
-| 6 | [Three-tier app on a single EC2 instance](06-three-tier-app.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/three-tier-one-server/) |
+| 1 | [Nginx on public and private servers](01-nginx-public-and-private.md) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/nginx-public-private/) |
+| 2 | [AWS Session Manager: zero-trust access to EC2](02-session-manager.md) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/session-manager/) |
+| 3 | [Route 53 setup guide](03-route-53.md) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/route-53-domain/) |
+| 4 | [SSL certificate setup](04-ssl-certificates.md) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/ssl-certificates/) |
+| 5 | [Application Load Balancer setup](05-load-balancer.md) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/load-balancer/) |
+| 6 | [Three-tier app on a single EC2 instance](06-three-tier-app.md) | [Watch](https://devops-aws-handbooks.vercel.app/lessons/three-tier-one-server/) |
 
 Visual lessons with diagrams: [handbook website](https://devops-aws-handbooks.vercel.app/).
