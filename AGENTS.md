@@ -17,6 +17,7 @@ The AWS and DevOps Handbook by Bayazid Hasan: an open source, step-by-step learn
 | `docs/<phase>/` | Guide pages (`NN-slug.md`) and the phase index (`README.md`) |
 | `docs/.vitepress/` | Documentation site (GitHub Pages) |
 | `tools/guides.json` | Reading order, document IDs, lesson links, published flags |
+| `tools/seo.json` | Search title (60 characters at most) and description (160 at most) for every page |
 | `tools/build.py` | Builds guide pages, phase indexes and the README roadmap |
 | `tools/check.py` | Checks links and looks for secrets |
 
@@ -28,6 +29,7 @@ The order of `tools/guides.json` is the reading order. All 40 guides, Step 0 and
 
 1. Export each changed document from Google Drive as `.docx`, named `<document-id>.docx`, into a folder outside the repository. Export the documents of published phases too: the build regenerates every published page.
 2. If the website has a lesson for the guide, set `lesson` in `tools/guides.json`.
+- A new guide also needs an entry in `tools/seo.json`: a unique title and a full-sentence description of what the reader learns.
 3. Set `published` to `true` and fill in `know_first` from the reading-order document.
 4. `python tools/build.py <export-folder>`
 5. `python tools/check.py` and `npm run docs:build`, then read the new pages.

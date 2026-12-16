@@ -29,5 +29,13 @@ for page in ROOT.rglob("*.md"):
             continue
         if not (page.parent / target.split("#")[0]).exists():
             problems.append(f"{rel}: broken link {target}")
+import json
+seo = json.loads((ROOT / "tools" / "seo.json").read_text(encoding="utf-8"))
+for phase in json.loads((ROOT / "tools" / "guides.json").read_text(encoding="utf-8"))["phases"]:
+    for key in [phase["dir"]] + [g["slug"] for g in phase["guides"]]:
+        if key not in seo:
+            problems.append(f"tools/seo.json: no title and description for {key}")
+        elif len(seo[key]["title"]) > 60 or len(seo[key]["description"]) > 160:
+            problems.append(f"tools/seo.json: title or description too long for {key}")
 print("\n".join(problems) or "All checks passed.")
 sys.exit(1 if problems else 0)

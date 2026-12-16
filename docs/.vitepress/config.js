@@ -18,24 +18,8 @@ const sidebar = data.phases.map((phase) => ({
 
 const siteUrl = 'https://developerbayazid.github.io/devops-aws/'
 
-// A search-result description: the page's first paragraph of plain prose.
-function describe(filePath) {
-  const source = readFileSync(new URL(`../${filePath}`, import.meta.url), 'utf8')
-  const paragraph = source
-    .replace(/<!-- github-only -->[\s\S]*?<!-- \/github-only -->/g, '')
-    .replace(/^(`{3,})[\s\S]*?^\1/gm, '')
-    .split('\n\n')
-    .map((p) => p.trim())
-    .find((p) => p.length > 60 && !/^([#>|\-<\[`]|\d+\.|\*\*(Guide|Know))/.test(p))
-  if (!paragraph) return
-  const text = paragraph
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/\*\*|`|\\$/gm, '')
-    .replace(/\\(.)/g, '$1')
-    .replace(/\*\*In one line:\*\*\s*/, '')
-    .replace(/\s+/g, ' ')
-  return text.length <= 160 ? text : `${text.slice(0, 157).replace(/\s+\S*$/, '')}...`
-}
+// Search-result titles and descriptions, keyed by guide slug or phase folder.
+const seo = JSON.parse(readFileSync(new URL('../../tools/seo.json', import.meta.url), 'utf8'))
 
 // GitHub shows README.md in folders; the site serves those pages as index pages.
 // Links that leave docs/ go to GitHub, except the root README, which is the home page.
@@ -69,12 +53,13 @@ export default defineConfig({
   // Google Search Console ownership (docs/public/google639979d969760f14.html is the second method).
   head: [['meta', { name: 'google-site-verification', content: 'JE3RGaJHieWPM0YbEef_RwHpwVwJu-yIB8l7WXenhJk' }]],
   transformPageData(pageData) {
-    if (!pageData.frontmatter.layout) {
-      const phase = data.phases.find((x) => pageData.filePath === `${x.dir}/README.md`)
-      const description = phase ? `${phase.title}. ${phase.goal}` : describe(pageData.filePath)
-      if (description) pageData.description = description
-      if (pageData.title.length <= 20 && /\/\d\d-/.test(pageData.filePath)) pageData.title += ': step-by-step guide'
-    }
+    const [folder, file] = pageData.filePath.split('/')
+    const key = file === 'README.md' ? folder : file?.replace(/^\d\d-|\.md$/g, '')
+    const meta = seo[key]
+    if (!meta) return
+    pageData.title = meta.title
+    pageData.titleTemplate = false
+    pageData.description = meta.description
   },
   transformHead({ pageData, title, description }) {
     const url = siteUrl + pageData.relativePath.replace(/index\.md$/, '').replace(/\.md$/, '.html')

@@ -1,0 +1,210 @@
+{
+  "00-start-here": {
+    "title": "Start here: AWS basics and lab setup | AWS DevOps Handbook",
+    "description": "Start learning AWS here: IAM, VPC, subnets and EC2 explained, then build the lab that every later guide in this free DevOps handbook uses."
+  },
+  "aws-networking-and-ec2-study-guide": {
+    "title": "AWS VPC and EC2 tutorial for beginners | AWS DevOps Handbook",
+    "description": "Learn AWS networking by building it: VPC, CIDR, public and private subnets, internet and NAT gateways, security groups, EC2 and SSH, step by step."
+  },
+  "aws-console-build-steps": {
+    "title": "Build an AWS VPC and EC2 in the console",
+    "description": "Click-by-click AWS console steps to create IAM users, a VPC, subnets, an internet gateway, a NAT gateway, security groups, EC2 servers and Nginx."
+  },
+  "01-foundations": {
+    "title": "AWS foundations: billing, Linux and Git",
+    "description": "Set up AWS cost safety first, then learn the Linux commands, Bash scripting and Git you need to work confidently on EC2 servers."
+  },
+  "billing-alerts-and-cost-control": {
+    "title": "AWS billing alerts and cost control | AWS DevOps Handbook",
+    "description": "Set up AWS Budgets, billing alarms, Free Tier alerts and Cost Anomaly Detection, and clean up lab resources before they grow your bill."
+  },
+  "linux-commands-for-ec2": {
+    "title": "Linux commands for AWS EC2 servers | AWS DevOps Handbook",
+    "description": "A practical Linux command reference for EC2: SSH, files, permissions, users, packages, services, logs, networking, disks and Nginx."
+  },
+  "bash-scripting-and-git": {
+    "title": "Bash scripting and Git for DevOps | AWS DevOps Handbook",
+    "description": "Learn Bash scripting and Git step by step on a real EC2 server: variables, loops, functions, cron jobs, health checks, branches and GitHub."
+  },
+  "02-website-on-ec2": {
+    "title": "Host a website on AWS EC2 | AWS DevOps Handbook",
+    "description": "Run a website on AWS EC2 with Nginx, Session Manager, Route 53, SSL and an Application Load Balancer, then build a three-tier app."
+  },
+  "nginx-public-and-private": {
+    "title": "Install Nginx on AWS EC2 | AWS DevOps Handbook",
+    "description": "Set up Nginx on public and private EC2 servers: static sites, reverse proxy, a Laravel and PHP-FPM example, security groups and testing."
+  },
+  "session-manager": {
+    "title": "AWS Session Manager: SSH-free EC2 access",
+    "description": "Reach public and private EC2 servers with AWS Systems Manager Session Manager: no open SSH port, no keys or bastion, with IAM control and logs."
+  },
+  "route-53": {
+    "title": "Route 53 DNS setup guide | AWS DevOps Handbook",
+    "description": "Connect your domain to AWS with Route 53: hosted zones, record types, pointing to EC2 or a load balancer, and private DNS, step by step."
+  },
+  "ssl-certificates": {
+    "title": "Free SSL certificate setup on AWS | AWS DevOps Handbook",
+    "description": "Add HTTPS to your AWS website with Let's Encrypt and Certbot or AWS Certificate Manager, including renewal, testing and common error fixes."
+  },
+  "load-balancer": {
+    "title": "AWS Application Load Balancer setup | AWS DevOps Handbook",
+    "description": "Set up an AWS Application Load Balancer step by step: target groups, health checks, private web servers, HTTPS with ACM and a Route 53 record."
+  },
+  "three-tier-app": {
+    "title": "Deploy a three-tier app on AWS EC2 | AWS DevOps Handbook",
+    "description": "Build a three-tier web app on one EC2 instance with Nginx, Node.js and MySQL, run it with systemd, then see how to split it across AWS services."
+  },
+  "03-storage-databases-monitoring": {
+    "title": "AWS storage, databases and monitoring | AWS DevOps Handbook",
+    "description": "Learn S3, CloudFront, RDS, Secrets Manager, DynamoDB, ElastiCache, AWS Backup and CloudWatch with hands-on, step-by-step labs."
+  },
+  "s3-and-cloudfront": {
+    "title": "S3 static website with CloudFront | AWS DevOps Handbook",
+    "description": "Host a static website on Amazon S3 and serve it through CloudFront with HTTPS and your domain, with bucket policies, versioning and lifecycle rules."
+  },
+  "rds": {
+    "title": "Amazon RDS tutorial: MySQL and PostgreSQL",
+    "description": "Create a private Amazon RDS database, connect from EC2, store the password safely, and learn Multi-AZ, read replicas, backups and monitoring."
+  },
+  "secrets-manager": {
+    "title": "AWS Secrets Manager tutorial | AWS DevOps Handbook",
+    "description": "Move passwords and API keys out of code into AWS Secrets Manager: create secrets, limit access with IAM, read them from your app and rotate them."
+  },
+  "dynamodb": {
+    "title": "Amazon DynamoDB tutorial | AWS DevOps Handbook",
+    "description": "Learn DynamoDB from keys and capacity modes to a working table that a private EC2 app reads and writes with IAM roles and no access keys."
+  },
+  "elasticache": {
+    "title": "Amazon ElastiCache with Valkey tutorial",
+    "description": "Add a Valkey cache with Amazon ElastiCache in private subnets, choose serverless or nodes, and use it for sessions and database query caching."
+  },
+  "aws-backup-and-snapshots": {
+    "title": "AWS Backup and EBS snapshots guide | AWS DevOps Handbook",
+    "description": "Back up and restore EC2 and RDS with EBS snapshots, AMIs, Data Lifecycle Manager and AWS Backup plans, then prove it with a restore test."
+  },
+  "cloudwatch": {
+    "title": "Amazon CloudWatch monitoring tutorial | AWS DevOps Handbook",
+    "description": "Monitor EC2 and Nginx with CloudWatch: the agent, memory and disk metrics, logs and log searches, email alarms, dashboards and EventBridge."
+  },
+  "04-iam-and-iac": {
+    "title": "AWS IAM and infrastructure as code | AWS DevOps Handbook",
+    "description": "Understand AWS IAM permissions in depth, then build and configure your whole AWS lab as code with Terraform and Ansible."
+  },
+  "iam-in-depth": {
+    "title": "AWS IAM in depth: policies and roles | AWS DevOps Handbook",
+    "description": "Learn how AWS IAM decides access: policy structure, evaluation, roles, AssumeRole, instance profiles and least privilege, with hands-on labs."
+  },
+  "terraform": {
+    "title": "Terraform on AWS tutorial | AWS DevOps Handbook",
+    "description": "Build a full AWS lab with Terraform: providers, resources, variables, outputs and the plan and apply workflow, covering VPC, EC2 and a load balancer."
+  },
+  "ansible": {
+    "title": "Ansible on AWS EC2 tutorial | AWS DevOps Handbook",
+    "description": "Configure EC2 servers with Ansible over Session Manager, with no SSH keys: inventory, playbooks, installing Nginx and running from GitHub Actions."
+  },
+  "05-containers": {
+    "title": "Docker, Kubernetes, ECS and EKS | AWS DevOps Handbook",
+    "description": "Learn containers on AWS step by step: build Docker images, understand Kubernetes, and run your app on Amazon ECS and Amazon EKS."
+  },
+  "docker": {
+    "title": "Docker on AWS tutorial | AWS DevOps Handbook",
+    "description": "Install Docker on EC2, write Dockerfiles and multi-stage builds, use Compose, push images to Amazon ECR and run your app behind a load balancer."
+  },
+  "kubernetes-basics": {
+    "title": "Kubernetes basics tutorial | AWS DevOps Handbook",
+    "description": "Learn Kubernetes one idea at a time with Minikube: pods, Deployments, Services, Ingress, ConfigMaps, Secrets, probes, storage and Helm."
+  },
+  "ecs-and-eks": {
+    "title": "Amazon ECS and EKS tutorial | AWS DevOps Handbook",
+    "description": "Run a container on Amazon ECS with Fargate and on Amazon EKS: task definitions, services, clusters, load balancing, logs, costs and clean-up."
+  },
+  "06-cicd-gitops": {
+    "title": "CI/CD and GitOps on AWS | AWS DevOps Handbook",
+    "description": "Automate deployments on AWS with GitHub Actions, Jenkins, Helm and Argo CD, so every change ships the same way each time."
+  },
+  "github-actions": {
+    "title": "GitHub Actions CI/CD to AWS | AWS DevOps Handbook",
+    "description": "Build a GitHub Actions pipeline that tests, builds and pushes a Docker image to Amazon ECR and deploys it to EC2 without storing AWS keys."
+  },
+  "jenkins": {
+    "title": "Jenkins CI/CD pipeline on AWS | AWS DevOps Handbook",
+    "description": "Install Jenkins on a private EC2 server and write a pipeline that tests, builds, pushes to Amazon ECR and deploys your container with an IAM role."
+  },
+  "helm-and-argo-cd": {
+    "title": "Helm and Argo CD on Amazon EKS | AWS DevOps Handbook",
+    "description": "Package Kubernetes apps with Helm charts and deploy them from Git to Amazon EKS with Argo CD, a hands-on GitOps guide with clean-up steps."
+  },
+  "07-serverless": {
+    "title": "Serverless on AWS | AWS DevOps Handbook",
+    "description": "Build serverless apps on AWS with Lambda, SQS, SNS and more, where events trigger the work and there are no servers to patch."
+  },
+  "lambda": {
+    "title": "AWS Lambda tutorial | AWS DevOps Handbook",
+    "description": "Create AWS Lambda functions in the console and CLI, with IAM roles, environment variables, logs, triggers, function URLs and API Gateway."
+  },
+  "sqs-and-sns": {
+    "title": "Amazon SQS and SNS tutorial | AWS DevOps Handbook",
+    "description": "Learn queues and pub/sub on AWS: standard and FIFO queues, dead-letter queues, SNS topics and fan-out, used from a private EC2 server."
+  },
+  "serverless-architecture": {
+    "title": "AWS serverless architecture project | AWS DevOps Handbook",
+    "description": "Build a complete serverless shop on AWS with one SAM template: APIs, sign-in, queues, a Step Functions workflow and deploys from GitHub Actions."
+  },
+  "08-observability-reliability": {
+    "title": "Observability and SRE on AWS | AWS DevOps Handbook",
+    "description": "Collect metrics with Prometheus and Grafana, then practise site reliability engineering with SLOs, error budgets and postmortems."
+  },
+  "prometheus-and-grafana": {
+    "title": "Prometheus and Grafana on AWS EC2 | AWS DevOps Handbook",
+    "description": "Set up Prometheus, node_exporter, Alertmanager and Grafana on private EC2 servers to collect metrics, build dashboards and receive alerts."
+  },
+  "sre": {
+    "title": "SRE tutorial: SLOs and error budgets | AWS DevOps Handbook",
+    "description": "Learn site reliability engineering hands-on: write an SLO, measure it in CloudWatch, alert on burn rate, run an outage drill and a postmortem."
+  },
+  "09-security-networking": {
+    "title": "AWS security and advanced networking | AWS DevOps Handbook",
+    "description": "Protect your AWS workloads with WAF, Shield and DevSecOps, manage many accounts with AWS Organizations and connect networks privately."
+  },
+  "waf-and-shield": {
+    "title": "AWS WAF and Shield tutorial | AWS DevOps Handbook",
+    "description": "Protect a load balancer and CloudFront with AWS WAF: web ACLs, managed rules, IP sets, rate limits, logging and how Shield handles DDoS."
+  },
+  "devsecops": {
+    "title": "DevSecOps on AWS: secure your pipeline | AWS DevOps Handbook",
+    "description": "Add security to CI/CD on AWS: secret, dependency, code, container and Terraform scanning with gitleaks, Semgrep and Trivy, plus account checks."
+  },
+  "aws-organizations": {
+    "title": "AWS Organizations multi-account setup | AWS DevOps Handbook",
+    "description": "Set up AWS Organizations with organizational units, member accounts, IAM Identity Center sign-in, service control policies and central logging."
+  },
+  "advanced-networking": {
+    "title": "VPC peering, Transit Gateway and VPN | AWS DevOps Handbook",
+    "description": "Connect AWS networks step by step: VPC peering, Transit Gateway, Site-to-Site and Client VPN, VPC endpoints and PrivateLink, and when to use each."
+  },
+  "10-architecture-cost": {
+    "title": "AWS architecture and cost management | AWS DevOps Handbook",
+    "description": "Review your AWS architecture with the Well-Architected Framework and manage cloud spending as a habit with FinOps."
+  },
+  "well-architected": {
+    "title": "AWS Well-Architected Framework guide | AWS DevOps Handbook",
+    "description": "Review a real AWS workload against the six Well-Architected pillars, use the Well-Architected Tool and turn the findings into a backlog."
+  },
+  "finops": {
+    "title": "FinOps on AWS: manage cloud costs | AWS DevOps Handbook",
+    "description": "Practise FinOps on AWS: tagging standards, cost allocation, cost data, savings options and clear ownership, so cost is part of daily work."
+  },
+  "11-specialised": {
+    "title": "MLOps and AIOps on AWS | AWS DevOps Handbook",
+    "description": "Apply your DevOps skills to machine learning and operations: deploy models with MLOps and use AI agents safely with AIOps."
+  },
+  "mlops": {
+    "title": "MLOps on AWS tutorial | AWS DevOps Handbook",
+    "description": "Take a machine learning model from laptop to production on AWS: versioning, containers, pipelines, monitoring, retraining and SageMaker AI."
+  },
+  "aiops-and-agentic-devops": {
+    "title": "AIOps and agentic DevOps on AWS | AWS DevOps Handbook",
+    "description": "Use AI in operations on AWS: anomaly alarms, log analysis, root cause help and AI agents with guardrails that change nothing without approval."
+  }
+}
