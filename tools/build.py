@@ -373,12 +373,11 @@ def build_guide(index, source):
 
 
 def guide_rows(phase, start):
-    rows = ["| # | Guide | Status | Website |", "| --- | --- | --- | --- |"]
+    rows = ["| # | Guide | Visual lesson |", "| --- | --- | --- |"]
     for g in phase["guides"]:
         name = f"[{g['title']}]({rel(guide_path(phase, g), start)})" if g["published"] else g["title"]
-        status = "✅ Ready" if g["published"] else "📝 Planned"
-        web = f"[Visual lesson]({lesson_url(g)})" if g["lesson"] else "Coming soon"
-        rows.append(f"| {g['num']} | {name} | {status} | {web} |")
+        web = f"[Open]({lesson_url(g)})" if g["lesson"] else "Coming soon"
+        rows.append(f"| {g['num']} | {name} | {web} |")
     return "\n".join(rows)
 
 

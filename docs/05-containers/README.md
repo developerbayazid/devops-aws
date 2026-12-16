@@ -4,10 +4,10 @@
 
 Package your app once and run it the same way everywhere.
 
-| # | Guide | Status | Website |
-| --- | --- | --- | --- |
-| 1 | Docker on AWS | 📝 Planned | Coming soon |
-| 2 | Kubernetes basics | 📝 Planned | Coming soon |
-| 3 | ECS and EKS | 📝 Planned | Coming soon |
+| # | Guide | Visual lesson |
+| --- | --- | --- |
+| 1 | [Docker on AWS](01-docker.md) | Coming soon |
+| 2 | [Kubernetes basics](02-kubernetes-basics.md) | Coming soon |
+| 3 | [ECS and EKS](03-ecs-and-eks.md) | Coming soon |
 
 Visual lessons with diagrams: [handbook website](https://devops-aws-handbooks.vercel.app/).

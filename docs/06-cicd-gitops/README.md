@@ -4,10 +4,10 @@
 
 Ship every change automatically and the same way each time.
 
-| # | Guide | Status | Website |
-| --- | --- | --- | --- |
-| 1 | CI/CD with GitHub Actions | 📝 Planned | Coming soon |
-| 2 | Jenkins | 📝 Planned | Coming soon |
-| 3 | Helm and Argo CD on EKS | 📝 Planned | Coming soon |
+| # | Guide | Visual lesson |
+| --- | --- | --- |
+| 1 | [CI/CD with GitHub Actions](01-github-actions.md) | Coming soon |
+| 2 | [Jenkins](02-jenkins.md) | Coming soon |
+| 3 | [Helm and Argo CD on EKS](03-helm-and-argo-cd.md) | Coming soon |
 
 Visual lessons with diagrams: [handbook website](https://devops-aws-handbooks.vercel.app/).

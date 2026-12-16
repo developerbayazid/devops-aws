@@ -57,7 +57,15 @@ export default defineConfig({
     ],
   },
   markdown: {
-    config: siteLinks,
+    config: (md) => {
+      siteLinks(md)
+      // Guides show template syntax such as {{ .Values }}; stop Vue from reading it.
+      const text = md.renderer.rules.text || ((tokens, i) => md.utils.escapeHtml(tokens[i].content))
+      md.renderer.rules.text = (tokens, i, ...rest) => {
+        const out = text(tokens, i, ...rest)
+        return tokens[i].content.includes('{{') ? `<span v-pre>${out}</span>` : out
+      }
+    },
     // Use the same heading anchors as GitHub.
     anchor: { slugify: (s) => s.trim().toLowerCase().replace(/[^\p{L}\p{N}_\- ]/gu, '').replace(/ /g, '-') },
   },

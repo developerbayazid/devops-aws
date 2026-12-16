@@ -77,8 +77,8 @@
           "doc": "1xsxnfS_sWXCGV4oFonp1dXOxiV8zYvwL5V4R_7fL950",
           "lesson": "nginx-public-private",
           "hourly": true,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "Linux commands and the lab from the study guide."
         },
         {
           "slug": "session-manager",
@@ -87,8 +87,8 @@
           "doc": "1cl1tQW1RBzgNJBw2H0NwsD5A6EctF_gBJb88Nutv70c",
           "lesson": "session-manager",
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "The Nginx guide and the IAM basics from the study guide."
         },
         {
           "slug": "route-53",
@@ -97,8 +97,8 @@
           "doc": "1Nm1INDgAxJDBWksMC8fhHZ2P3ucMGZWHaAf15ne6n9Q",
           "lesson": "route-53-domain",
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "A running Nginx site, and a domain name."
         },
         {
           "slug": "ssl-certificates",
@@ -107,8 +107,8 @@
           "doc": "1mQD4Nvb55KfIuq5VMqjOjG0eBFL6nsCONlKuvEDf7Y8",
           "lesson": "ssl-certificates",
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "Route 53, because the certificate needs your domain to point at the site."
         },
         {
           "slug": "load-balancer",
@@ -117,8 +117,8 @@
           "doc": "1-B-NxVKHGcsyvJQGW4t-aFnB3tlDFAq7KetnEAUxHUE",
           "lesson": "load-balancer",
           "hourly": true,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "Nginx, Route 53 and SSL."
         },
         {
           "slug": "three-tier-app",
@@ -127,8 +127,8 @@
           "doc": "1qbptwDSq2AYcPCz7JLXTMM1m0p8DyT2B2jNg-oO-un4",
           "lesson": "three-tier-one-server",
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "Nginx and Session Manager."
         }
       ]
     },
@@ -144,8 +144,8 @@
           "doc": "1mSTKMBVuCSZpoTH_h-E0_Nr_8CVexwxuVRemaYTYGvg",
           "lesson": "s3-cloudfront",
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "Route 53 and SSL."
         },
         {
           "slug": "rds",
@@ -154,8 +154,8 @@
           "doc": "1jsHzBNfsZU2X1a_SMyPhNjq8pXsVrc1Jds3EqX1876k",
           "lesson": "rds",
           "hourly": true,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "The three-tier app."
         },
         {
           "slug": "secrets-manager",
@@ -164,8 +164,8 @@
           "doc": "1ypAeXXrPrRXhmVnwSNsMBErmQru6im3z_4Rf2fNOl_s",
           "lesson": "secrets-manager",
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "RDS."
         },
         {
           "slug": "dynamodb",
@@ -174,8 +174,8 @@
           "doc": "1EFzQl2_kRgVvrnlX_qwPGzuH6waV8efOoHy7fhgX7AI",
           "lesson": "dynamodb",
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "The IAM basics from the study guide."
         },
         {
           "slug": "elasticache",
@@ -184,8 +184,8 @@
           "doc": "1C1ZDyGJFQIf1y7zzYXE-yMSrQAA4KN3ewmPYBp005iw",
           "lesson": "elasticache",
           "hourly": true,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "RDS."
         },
         {
           "slug": "aws-backup-and-snapshots",
@@ -194,8 +194,8 @@
           "doc": "1rsTVuCV9-45R1j_zwTtoeHDROOkBZpc96J9Pt8NFb7s",
           "lesson": "aws-backup",
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "RDS."
         },
         {
           "slug": "cloudwatch",
@@ -204,8 +204,8 @@
           "doc": "1pBQGOdIVFjNjeFrzumpdmWCvIRSs2ADJkMqPNgMq2CE",
           "lesson": "cloudwatch",
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "The load balancer guide."
         }
       ]
     },
@@ -221,8 +221,8 @@
           "doc": "1yvX8qZ7u0a_PI1qs21Tg3Xt4X5mpxVBmqGsdUXAUV4Q",
           "lesson": "iam-in-depth",
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "The IAM basics from the study guide and Session Manager."
         },
         {
           "slug": "terraform",
@@ -231,8 +231,8 @@
           "doc": "1triQjqqSzM_jS_JOCb-sW55et_2jv_UzV_ol9DE00K4",
           "lesson": "terraform",
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "The lab from the study guide, IAM in depth and Git."
         },
         {
           "slug": "ansible",
@@ -241,8 +241,8 @@
           "doc": "1yFKN8GR_Pir0hAlQ8KsIgh_cZ7BQyIYWS8Jk3V171fE",
           "lesson": "ansible",
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "Linux commands, Bash and Terraform."
         }
       ]
     },
@@ -258,8 +258,8 @@
           "doc": "1UI34XSGLPbFe0l6CbHWT7dBQ2odLmLVuTLhbvU2wM74",
           "lesson": null,
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "Linux commands and the three-tier app."
         },
         {
           "slug": "kubernetes-basics",
@@ -268,8 +268,8 @@
           "doc": "1ITmwSDidb6b5mgvup6exwUopGdQtdewlB8SBNH9J-Ro",
           "lesson": null,
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "Docker."
         },
         {
           "slug": "ecs-and-eks",
@@ -278,8 +278,8 @@
           "doc": "1LUDZtnv5DPihKdYiqg_G2ufr13lKp-zTp5RrL65My6U",
           "lesson": null,
           "hourly": true,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "Docker, Kubernetes and the load balancer guide."
         }
       ]
     },
@@ -295,8 +295,8 @@
           "doc": "16XQap4t05tIaydxC-SHRJgawYdaSCFQ_2C7P76M9x1w",
           "lesson": null,
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "Docker, Git, the load balancer guide and Session Manager."
         },
         {
           "slug": "jenkins",
@@ -305,8 +305,8 @@
           "doc": "1XsH87_Y-SvssSZ6iO8XA1Od5Y1qf2k6YxTHLfHFBRRs",
           "lesson": null,
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "CI/CD with GitHub Actions, so you can compare the two."
         },
         {
           "slug": "helm-and-argo-cd",
@@ -315,8 +315,8 @@
           "doc": "1hN-6M-65bRjXn5f29tviJUALyFueRNPwT3iHkbuvb2o",
           "lesson": null,
           "hourly": true,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "Kubernetes, ECS and EKS, and CI/CD."
         }
       ]
     },
@@ -332,8 +332,8 @@
           "doc": "1WSWjq50WguBrhEnp8lKdY4j1ykFOcTpea1mKba1C8Lg",
           "lesson": null,
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "IAM in depth and CloudWatch."
         },
         {
           "slug": "sqs-and-sns",
@@ -342,8 +342,8 @@
           "doc": "1S4-cBb_sZZg3N2kRsu8yNq548vDibFOAMmRmyRROwYw",
           "lesson": null,
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "Lambda."
         },
         {
           "slug": "serverless-architecture",
@@ -352,8 +352,8 @@
           "doc": "1KGBZex2bQMFF5uEbxG2qaRsBLS_Zuam3UqWMCKlHW44",
           "lesson": null,
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "Lambda, DynamoDB, SQS and SNS, S3 and CloudFront, and CI/CD."
         }
       ]
     },
@@ -369,8 +369,8 @@
           "doc": "1N4_YLLi337-NvKDUlWAmoVYvUZ2jMa3JaFBQc5IvOWg",
           "lesson": null,
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "CloudWatch and Docker. Kubernetes helps."
         },
         {
           "slug": "sre",
@@ -379,8 +379,8 @@
           "doc": "13hCRd1LtJ2-TeDLcfwU9on0PzLUNuNKn7lUlzjcU7AE",
           "lesson": null,
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "CloudWatch and the load balancer guide."
         }
       ]
     },
@@ -396,8 +396,8 @@
           "doc": "1w_oBL-5CVE-SDYaWIk4EDgbH20KK-NPll5-GW3B9qzs",
           "lesson": null,
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "The load balancer guide, and S3 and CloudFront."
         },
         {
           "slug": "devsecops",
@@ -406,8 +406,8 @@
           "doc": "1Gd-yONM7i8Ghr7LAzdygInKPLWowvnAVUYpu9bYUSgw",
           "lesson": null,
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "CI/CD, Docker and IAM in depth."
         },
         {
           "slug": "aws-organizations",
@@ -416,8 +416,8 @@
           "doc": "1TkxLgOCP93YoBieR7CyzZEXUnzxYpM-1VrB0S648KeA",
           "lesson": null,
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "IAM in depth and the billing guide."
         },
         {
           "slug": "advanced-networking",
@@ -426,8 +426,8 @@
           "doc": "1jVf3G21pPf9iq0RBxE7kR8g_vzqDuYwk2Au95nHuM1M",
           "lesson": null,
           "hourly": true,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "The VPC part of the study guide and AWS Organizations."
         }
       ]
     },
@@ -443,8 +443,8 @@
           "doc": "1Pk21LbkmDptQ3SzqHPFqEj9VCFFI6xgGsD5q35wtEZI",
           "lesson": null,
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "Phases 2 to 9, because it reviews what you built there."
         },
         {
           "slug": "finops",
@@ -453,8 +453,8 @@
           "doc": "1nj5b_ErmORxg3cj9PdLKachqNl5fzVdajyKWuwsmI1E",
           "lesson": null,
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "The billing guide, AWS Organizations and Well-Architected."
         }
       ]
     },
@@ -470,8 +470,8 @@
           "doc": "17P6gAG2StgD43oTRUfamaNR1_XFUxPq-0hB3sMiqbsA",
           "lesson": null,
           "hourly": true,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "Docker, CI/CD, and ECS and EKS."
         },
         {
           "slug": "aiops-and-agentic-devops",
@@ -480,8 +480,8 @@
           "doc": "15SkQNnCmrga1ibETkRTuBPiUcg6a42ALKAElkL6rmR0",
           "lesson": null,
           "hourly": false,
-          "published": false,
-          "know_first": ""
+          "published": true,
+          "know_first": "CloudWatch and SRE."
         }
       ]
     }

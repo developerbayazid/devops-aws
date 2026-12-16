@@ -4,14 +4,14 @@
 
 Move data to managed services, back it up, and watch everything you built.
 
-| # | Guide | Status | Website |
-| --- | --- | --- | --- |
-| 1 | S3 and CloudFront | 📝 Planned | [Visual lesson](https://devops-aws-handbooks.vercel.app/lessons/s3-cloudfront/) |
-| 2 | RDS | 📝 Planned | [Visual lesson](https://devops-aws-handbooks.vercel.app/lessons/rds/) |
-| 3 | Secrets Manager | 📝 Planned | [Visual lesson](https://devops-aws-handbooks.vercel.app/lessons/secrets-manager/) |
-| 4 | DynamoDB | 📝 Planned | [Visual lesson](https://devops-aws-handbooks.vercel.app/lessons/dynamodb/) |
-| 5 | ElastiCache | 📝 Planned | [Visual lesson](https://devops-aws-handbooks.vercel.app/lessons/elasticache/) |
-| 6 | AWS Backup and snapshots | 📝 Planned | [Visual lesson](https://devops-aws-handbooks.vercel.app/lessons/aws-backup/) |
-| 7 | CloudWatch monitoring | 📝 Planned | [Visual lesson](https://devops-aws-handbooks.vercel.app/lessons/cloudwatch/) |
+| # | Guide | Visual lesson |
+| --- | --- | --- |
+| 1 | [S3 and CloudFront](01-s3-and-cloudfront.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/s3-cloudfront/) |
+| 2 | [RDS](02-rds.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/rds/) |
+| 3 | [Secrets Manager](03-secrets-manager.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/secrets-manager/) |
+| 4 | [DynamoDB](04-dynamodb.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/dynamodb/) |
+| 5 | [ElastiCache](05-elasticache.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/elasticache/) |
+| 6 | [AWS Backup and snapshots](06-aws-backup-and-snapshots.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/aws-backup/) |
+| 7 | [CloudWatch monitoring](07-cloudwatch.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/cloudwatch/) |
 
 Visual lessons with diagrams: [handbook website](https://devops-aws-handbooks.vercel.app/).

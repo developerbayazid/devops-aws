@@ -4,9 +4,9 @@
 
 Judge your whole setup, then manage its cost as a habit.
 
-| # | Guide | Status | Website |
-| --- | --- | --- | --- |
-| 1 | AWS Well-Architected Framework | 📝 Planned | Coming soon |
-| 2 | FinOps on AWS | 📝 Planned | Coming soon |
+| # | Guide | Visual lesson |
+| --- | --- | --- |
+| 1 | [AWS Well-Architected Framework](01-well-architected.md) | Coming soon |
+| 2 | [FinOps on AWS](02-finops.md) | Coming soon |
 
 Visual lessons with diagrams: [handbook website](https://devops-aws-handbooks.vercel.app/).

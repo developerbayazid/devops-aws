@@ -5,3 +5,4 @@
 - Project setup: licenses, contribution files, build and check tools.
 - Published Step 0 (2 guides) and Phase 1, Foundations (3 guides), with links to the visual lessons.
 - Documentation site on GitHub Pages and a full clickable contents in the README.
+- Published Phases 2 to 11: the handbook is complete, with all 40 guides.

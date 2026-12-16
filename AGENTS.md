@@ -20,35 +20,18 @@ The AWS and DevOps Handbook by Bayazid Hasan: an open source, step-by-step learn
 | `tools/build.py` | Builds guide pages, phase indexes and the README roadmap |
 | `tools/check.py` | Checks links and looks for secrets |
 
-## Which guide comes next
+## Guide order and status
 
-The order of `tools/guides.json` is the reading order, and it is also the publishing order. A guide is published when its `published` flag is `true`; the next one to publish is the first with `false`.
+The order of `tools/guides.json` is the reading order. All 40 guides, Step 0 and Phases 1 to 11, are published. A new guide goes into that file at its place in the order, with `published` set to `false` until its page is ready.
 
-| Phase | Guides | Status |
-| --- | --- | --- |
-| Step 0: Start here | 2 | Published |
-| 1. Foundations | 3 | Published |
-| 2. Run a website on EC2 | 6 | **Next** |
-| 3. Storage, databases and monitoring | 7 | Planned |
-| 4. IAM and infrastructure as code | 3 | Planned |
-| 5. Containers | 3 | Planned |
-| 6. CI/CD and GitOps | 3 | Planned |
-| 7. Serverless and event-driven | 3 | Planned |
-| 8. Observability and reliability | 2 | Planned |
-| 9. Security, governance and advanced networking | 4 | Planned |
-| 10. Architecture and cost | 2 | Planned |
-| 11. Specialised topics | 2 | Planned |
+## How to publish or update guides
 
-Update this table when you publish a phase.
-
-## How to publish a phase
-
-1. Export each document of the phase from Google Drive as `.docx`, named `<document-id>.docx`, into a folder outside the repository. Export the documents of published phases too: the build regenerates every published page.
+1. Export each changed document from Google Drive as `.docx`, named `<document-id>.docx`, into a folder outside the repository. Export the documents of published phases too: the build regenerates every published page.
 2. If the website has a lesson for the guide, set `lesson` in `tools/guides.json`.
 3. Set `published` to `true` and fill in `know_first` from the reading-order document.
 4. `python tools/build.py <export-folder>`
 5. `python tools/check.py` and `npm run docs:build`, then read the new pages.
-6. Update the table above and `CHANGELOG.md`.
+6. Update `CHANGELOG.md`.
 
 ## Rules
 

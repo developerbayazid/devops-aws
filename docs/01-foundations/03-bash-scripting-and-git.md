@@ -2,7 +2,7 @@
 
 [Home](../../README.md) / [Phase 1: Foundations](README.md) / Bash scripting and Git
 
-[← Previous: Linux commands for AWS EC2 servers](02-linux-commands-for-ec2.md) · [Phase index](README.md)
+[← Previous: Linux commands for AWS EC2 servers](02-linux-commands-for-ec2.md) · [Phase index](README.md) · [Next: Nginx on public and private servers →](../02-website-on-ec2/01-nginx-public-and-private.md)
 
 <!-- /github-only -->
 
@@ -58,7 +58,7 @@
 
 This guide teaches Bash scripting and Git for your DevOps work, with every example fitted to your Mumbai lab (ap-south-1): the private server `app-private` running Nginx, reached through Session Manager. Work through it in order. Each step has numbered actions and code you can copy.
 
-For single Linux commands (files, permissions, processes, disk, networking) use your [Linux commands for AWS EC2 servers](02-linux-commands-for-ec2.md) guide. For running these scripts automatically from GitHub, use your [CI/CD with GitHub Actions on AWS](../06-cicd-gitops/README.md) guide. This guide does not repeat them.
+For single Linux commands (files, permissions, processes, disk, networking) use your [Linux commands for AWS EC2 servers](02-linux-commands-for-ec2.md) guide. For running these scripts automatically from GitHub, use your [CI/CD with GitHub Actions on AWS](../06-cicd-gitops/01-github-actions.md) guide. This guide does not repeat them.
 
 ## Before you start
 
@@ -1116,8 +1116,8 @@ Name branches by type: `feature/...`, `fix/...`, `docs/...`. Keep `main` always 
 ## Related guides
 
 - [Linux commands for AWS EC2 servers](02-linux-commands-for-ec2.md): the single commands these scripts are built from.
-- [CI/CD with GitHub Actions on AWS](../06-cicd-gitops/README.md): runs your tests and deploys on every push.
-- [Nginx on AWS: setup guide for public and private servers](../02-website-on-ec2/README.md): the Nginx setup the health check and deploy script use.
+- [CI/CD with GitHub Actions on AWS](../06-cicd-gitops/01-github-actions.md): runs your tests and deploys on every push.
+- [Nginx on AWS: setup guide for public and private servers](../02-website-on-ec2/01-nginx-public-and-private.md): the Nginx setup the health check and deploy script use.
 - Your Session Manager, CloudWatch, and S3 and CloudFront guides: connecting, alarms and S3 lifecycle rules.
 
 ---
@@ -1126,6 +1126,6 @@ Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel
 
 <!-- github-only -->
 
-[← Previous: Linux commands for AWS EC2 servers](02-linux-commands-for-ec2.md) · [Phase index](README.md)
+[← Previous: Linux commands for AWS EC2 servers](02-linux-commands-for-ec2.md) · [Phase index](README.md) · [Next: Nginx on public and private servers →](../02-website-on-ec2/01-nginx-public-and-private.md)
 
 <!-- /github-only -->

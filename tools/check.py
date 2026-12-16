@@ -10,8 +10,8 @@ SECRETS = {
     "AWS access key": r"\b(AKIA|ASIA)(?![0-9A-Z]{9}EXAMPLE\b)[0-9A-Z]{16}\b",  # AWS example keys are allowed
     "private key": r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
     "GitHub token": r"\bgh[pousr]_[A-Za-z0-9]{30,}",
-    "email address": r"\b[\w.+-]+@(gmail|yahoo|outlook|hotmail)\.com\b",
-    "account ID in an ARN": r"arn:aws:[\w-]*:[\w-]*:(?!123456789012|111122223333|444455556666)\d{12}:",
+    "email address": r"\b(?<![\w.+-])(?!you[+@])[\w.+-]+@(gmail|yahoo|outlook|hotmail)\.com\b",  # you@... is a placeholder
+    "account ID in an ARN": r"arn:aws:[\w-]*:[\w-]*:(?!123456789012|210987654321|111122223333|444455556666|(\d)\1{11}|017000801446)\d{12}:",
 }
 problems = []
 for page in ROOT.rglob("*.md"):

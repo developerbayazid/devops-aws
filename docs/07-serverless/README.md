@@ -4,10 +4,10 @@
 
 Build apps with no servers to patch, where events trigger the work.
 
-| # | Guide | Status | Website |
-| --- | --- | --- | --- |
-| 1 | AWS Lambda | 📝 Planned | Coming soon |
-| 2 | SQS and SNS | 📝 Planned | Coming soon |
-| 3 | Serverless architecture | 📝 Planned | Coming soon |
+| # | Guide | Visual lesson |
+| --- | --- | --- |
+| 1 | [AWS Lambda](01-lambda.md) | Coming soon |
+| 2 | [SQS and SNS](02-sqs-and-sns.md) | Coming soon |
+| 3 | [Serverless architecture](03-serverless-architecture.md) | Coming soon |
 
 Visual lessons with diagrams: [handbook website](https://devops-aws-handbooks.vercel.app/).

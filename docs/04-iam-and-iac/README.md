@@ -4,10 +4,10 @@
 
 Understand permissions properly, then build the lab from code.
 
-| # | Guide | Status | Website |
-| --- | --- | --- | --- |
-| 1 | AWS IAM in depth | 📝 Planned | [Visual lesson](https://devops-aws-handbooks.vercel.app/lessons/iam-in-depth/) |
-| 2 | Terraform on AWS | 📝 Planned | [Visual lesson](https://devops-aws-handbooks.vercel.app/lessons/terraform/) |
-| 3 | Ansible on AWS | 📝 Planned | [Visual lesson](https://devops-aws-handbooks.vercel.app/lessons/ansible/) |
+| # | Guide | Visual lesson |
+| --- | --- | --- |
+| 1 | [AWS IAM in depth](01-iam-in-depth.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/iam-in-depth/) |
+| 2 | [Terraform on AWS](02-terraform.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/terraform/) |
+| 3 | [Ansible on AWS](03-ansible.md) | [Open](https://devops-aws-handbooks.vercel.app/lessons/ansible/) |
 
 Visual lessons with diagrams: [handbook website](https://devops-aws-handbooks.vercel.app/).
