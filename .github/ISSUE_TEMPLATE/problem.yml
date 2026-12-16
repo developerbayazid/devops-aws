@@ -1,0 +1,10 @@
+name: Something is wrong
+description: A step fails, a command is wrong or a screen has changed
+labels: [bug]
+body:
+  - type: input
+    attributes: { label: Guide, description: Which page? }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What happened, description: "The step, what you expected and what you saw. Remove account IDs and keys." }
+    validations: { required: true }

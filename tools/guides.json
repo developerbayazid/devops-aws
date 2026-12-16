@@ -1,0 +1,489 @@
+{
+  "site": "https://devops-aws-handbooks.vercel.app",
+  "phases": [
+    {
+      "dir": "00-start-here",
+      "title": "Step 0: Start here",
+      "goal": "Learn the core AWS ideas and build the Mumbai lab that every later guide uses.",
+      "guides": [
+        {
+          "slug": "aws-networking-and-ec2-study-guide",
+          "num": 1,
+          "title": "AWS networking and EC2 study guide",
+          "doc": "1fQb3YqpTBuXogvevbX2cBgzSGZCkfCDGCQrEfUOZfa4",
+          "lesson": "vpc-and-ec2",
+          "hourly": true,
+          "published": true,
+          "know_first": "An AWS account. Nothing else."
+        },
+        {
+          "slug": "aws-console-build-steps",
+          "num": 2,
+          "title": "AWS console build steps: IAM to EC2",
+          "doc": "1DmGBEMKL5gP9TEhGKJ_OpTOKPGvqUnN1I0f6__nIOcY",
+          "lesson": "account-setup",
+          "hourly": true,
+          "published": true,
+          "know_first": "Read alongside the study guide."
+        }
+      ]
+    },
+    {
+      "dir": "01-foundations",
+      "title": "Phase 1: Foundations",
+      "goal": "Set up cost safety, then learn to work on a server.",
+      "guides": [
+        {
+          "slug": "billing-alerts-and-cost-control",
+          "num": 1,
+          "title": "Billing alerts and cost control on AWS",
+          "doc": "15Lih6W4ywJMO83aWQbGOdeBiEihWqqO4Nn0FwJCu3Ks",
+          "lesson": "billing-alerts",
+          "hourly": false,
+          "published": true,
+          "know_first": "Nothing beyond having an AWS account."
+        },
+        {
+          "slug": "linux-commands-for-ec2",
+          "num": 2,
+          "title": "Linux commands for AWS EC2 servers",
+          "doc": "1L-36TD-8OUkpGpm6iZngsVORc7BSkHtFmApU5QCe7GA",
+          "lesson": "linux-commands",
+          "hourly": false,
+          "published": true,
+          "know_first": "The EC2 part of the study guide, so you have a server to practise on."
+        },
+        {
+          "slug": "bash-scripting-and-git",
+          "num": 3,
+          "title": "Bash scripting and Git",
+          "doc": "1JSBl8GlRcCqG2VDcXsUlzBbPnBMqtqeE-uVe3WYi2ro",
+          "lesson": "bash-and-git",
+          "hourly": false,
+          "published": true,
+          "know_first": "Linux commands."
+        }
+      ]
+    },
+    {
+      "dir": "02-website-on-ec2",
+      "title": "Phase 2: Run a website on EC2",
+      "goal": "Put a real site on your lab servers, reach them safely, add a name and HTTPS, and spread traffic.",
+      "guides": [
+        {
+          "slug": "nginx-public-and-private",
+          "num": 1,
+          "title": "Nginx on public and private servers",
+          "doc": "1xsxnfS_sWXCGV4oFonp1dXOxiV8zYvwL5V4R_7fL950",
+          "lesson": "nginx-public-private",
+          "hourly": true,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "session-manager",
+          "num": 2,
+          "title": "AWS Session Manager: zero-trust access to EC2",
+          "doc": "1cl1tQW1RBzgNJBw2H0NwsD5A6EctF_gBJb88Nutv70c",
+          "lesson": "session-manager",
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "route-53",
+          "num": 3,
+          "title": "Route 53 setup guide",
+          "doc": "1Nm1INDgAxJDBWksMC8fhHZ2P3ucMGZWHaAf15ne6n9Q",
+          "lesson": "route-53-domain",
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "ssl-certificates",
+          "num": 4,
+          "title": "SSL certificate setup",
+          "doc": "1mQD4Nvb55KfIuq5VMqjOjG0eBFL6nsCONlKuvEDf7Y8",
+          "lesson": "ssl-certificates",
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "load-balancer",
+          "num": 5,
+          "title": "Application Load Balancer setup",
+          "doc": "1-B-NxVKHGcsyvJQGW4t-aFnB3tlDFAq7KetnEAUxHUE",
+          "lesson": "load-balancer",
+          "hourly": true,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "three-tier-app",
+          "num": 6,
+          "title": "Three-tier app on a single EC2 instance",
+          "doc": "1qbptwDSq2AYcPCz7JLXTMM1m0p8DyT2B2jNg-oO-un4",
+          "lesson": "three-tier-one-server",
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        }
+      ]
+    },
+    {
+      "dir": "03-storage-databases-monitoring",
+      "title": "Phase 3: Storage, databases and monitoring",
+      "goal": "Move data to managed services, back it up, and watch everything you built.",
+      "guides": [
+        {
+          "slug": "s3-and-cloudfront",
+          "num": 1,
+          "title": "S3 and CloudFront",
+          "doc": "1mSTKMBVuCSZpoTH_h-E0_Nr_8CVexwxuVRemaYTYGvg",
+          "lesson": "s3-cloudfront",
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "rds",
+          "num": 2,
+          "title": "RDS",
+          "doc": "1jsHzBNfsZU2X1a_SMyPhNjq8pXsVrc1Jds3EqX1876k",
+          "lesson": "rds",
+          "hourly": true,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "secrets-manager",
+          "num": 3,
+          "title": "Secrets Manager",
+          "doc": "1ypAeXXrPrRXhmVnwSNsMBErmQru6im3z_4Rf2fNOl_s",
+          "lesson": "secrets-manager",
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "dynamodb",
+          "num": 4,
+          "title": "DynamoDB",
+          "doc": "1EFzQl2_kRgVvrnlX_qwPGzuH6waV8efOoHy7fhgX7AI",
+          "lesson": "dynamodb",
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "elasticache",
+          "num": 5,
+          "title": "ElastiCache",
+          "doc": "1C1ZDyGJFQIf1y7zzYXE-yMSrQAA4KN3ewmPYBp005iw",
+          "lesson": "elasticache",
+          "hourly": true,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "aws-backup-and-snapshots",
+          "num": 6,
+          "title": "AWS Backup and snapshots",
+          "doc": "1rsTVuCV9-45R1j_zwTtoeHDROOkBZpc96J9Pt8NFb7s",
+          "lesson": "aws-backup",
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "cloudwatch",
+          "num": 7,
+          "title": "CloudWatch monitoring",
+          "doc": "1pBQGOdIVFjNjeFrzumpdmWCvIRSs2ADJkMqPNgMq2CE",
+          "lesson": "cloudwatch",
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        }
+      ]
+    },
+    {
+      "dir": "04-iam-and-iac",
+      "title": "Phase 4: IAM and infrastructure as code",
+      "goal": "Understand permissions properly, then build the lab from code.",
+      "guides": [
+        {
+          "slug": "iam-in-depth",
+          "num": 1,
+          "title": "AWS IAM in depth",
+          "doc": "1yvX8qZ7u0a_PI1qs21Tg3Xt4X5mpxVBmqGsdUXAUV4Q",
+          "lesson": "iam-in-depth",
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "terraform",
+          "num": 2,
+          "title": "Terraform on AWS",
+          "doc": "1triQjqqSzM_jS_JOCb-sW55et_2jv_UzV_ol9DE00K4",
+          "lesson": "terraform",
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "ansible",
+          "num": 3,
+          "title": "Ansible on AWS",
+          "doc": "1yFKN8GR_Pir0hAlQ8KsIgh_cZ7BQyIYWS8Jk3V171fE",
+          "lesson": "ansible",
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        }
+      ]
+    },
+    {
+      "dir": "05-containers",
+      "title": "Phase 5: Containers",
+      "goal": "Package your app once and run it the same way everywhere.",
+      "guides": [
+        {
+          "slug": "docker",
+          "num": 1,
+          "title": "Docker on AWS",
+          "doc": "1UI34XSGLPbFe0l6CbHWT7dBQ2odLmLVuTLhbvU2wM74",
+          "lesson": null,
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "kubernetes-basics",
+          "num": 2,
+          "title": "Kubernetes basics",
+          "doc": "1ITmwSDidb6b5mgvup6exwUopGdQtdewlB8SBNH9J-Ro",
+          "lesson": null,
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "ecs-and-eks",
+          "num": 3,
+          "title": "ECS and EKS",
+          "doc": "1LUDZtnv5DPihKdYiqg_G2ufr13lKp-zTp5RrL65My6U",
+          "lesson": null,
+          "hourly": true,
+          "published": false,
+          "know_first": ""
+        }
+      ]
+    },
+    {
+      "dir": "06-cicd-gitops",
+      "title": "Phase 6: CI/CD and GitOps",
+      "goal": "Ship every change automatically and the same way each time.",
+      "guides": [
+        {
+          "slug": "github-actions",
+          "num": 1,
+          "title": "CI/CD with GitHub Actions",
+          "doc": "16XQap4t05tIaydxC-SHRJgawYdaSCFQ_2C7P76M9x1w",
+          "lesson": null,
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "jenkins",
+          "num": 2,
+          "title": "Jenkins",
+          "doc": "1XsH87_Y-SvssSZ6iO8XA1Od5Y1qf2k6YxTHLfHFBRRs",
+          "lesson": null,
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "helm-and-argo-cd",
+          "num": 3,
+          "title": "Helm and Argo CD on EKS",
+          "doc": "1hN-6M-65bRjXn5f29tviJUALyFueRNPwT3iHkbuvb2o",
+          "lesson": null,
+          "hourly": true,
+          "published": false,
+          "know_first": ""
+        }
+      ]
+    },
+    {
+      "dir": "07-serverless",
+      "title": "Phase 7: Serverless and event-driven",
+      "goal": "Build apps with no servers to patch, where events trigger the work.",
+      "guides": [
+        {
+          "slug": "lambda",
+          "num": 1,
+          "title": "AWS Lambda",
+          "doc": "1WSWjq50WguBrhEnp8lKdY4j1ykFOcTpea1mKba1C8Lg",
+          "lesson": null,
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "sqs-and-sns",
+          "num": 2,
+          "title": "SQS and SNS",
+          "doc": "1S4-cBb_sZZg3N2kRsu8yNq548vDibFOAMmRmyRROwYw",
+          "lesson": null,
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "serverless-architecture",
+          "num": 3,
+          "title": "Serverless architecture",
+          "doc": "1KGBZex2bQMFF5uEbxG2qaRsBLS_Zuam3UqWMCKlHW44",
+          "lesson": null,
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        }
+      ]
+    },
+    {
+      "dir": "08-observability-reliability",
+      "title": "Phase 8: Observability and reliability",
+      "goal": "Measure how reliable your service is and learn from failures.",
+      "guides": [
+        {
+          "slug": "prometheus-and-grafana",
+          "num": 1,
+          "title": "Prometheus and Grafana",
+          "doc": "1N4_YLLi337-NvKDUlWAmoVYvUZ2jMa3JaFBQc5IvOWg",
+          "lesson": null,
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "sre",
+          "num": 2,
+          "title": "Site reliability engineering (SRE)",
+          "doc": "13hCRd1LtJ2-TeDLcfwU9on0PzLUNuNKn7lUlzjcU7AE",
+          "lesson": null,
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        }
+      ]
+    },
+    {
+      "dir": "09-security-networking",
+      "title": "Phase 9: Security, governance and advanced networking",
+      "goal": "Protect what you built and grow from one account and VPC to many.",
+      "guides": [
+        {
+          "slug": "waf-and-shield",
+          "num": 1,
+          "title": "AWS WAF and Shield",
+          "doc": "1w_oBL-5CVE-SDYaWIk4EDgbH20KK-NPll5-GW3B9qzs",
+          "lesson": null,
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "devsecops",
+          "num": 2,
+          "title": "DevSecOps",
+          "doc": "1Gd-yONM7i8Ghr7LAzdygInKPLWowvnAVUYpu9bYUSgw",
+          "lesson": null,
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "aws-organizations",
+          "num": 3,
+          "title": "AWS Organizations and multi-account setup",
+          "doc": "1TkxLgOCP93YoBieR7CyzZEXUnzxYpM-1VrB0S648KeA",
+          "lesson": null,
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "advanced-networking",
+          "num": 4,
+          "title": "Advanced networking: peering, Transit Gateway, VPN and endpoints",
+          "doc": "1jVf3G21pPf9iq0RBxE7kR8g_vzqDuYwk2Au95nHuM1M",
+          "lesson": null,
+          "hourly": true,
+          "published": false,
+          "know_first": ""
+        }
+      ]
+    },
+    {
+      "dir": "10-architecture-cost",
+      "title": "Phase 10: Architecture and cost",
+      "goal": "Judge your whole setup, then manage its cost as a habit.",
+      "guides": [
+        {
+          "slug": "well-architected",
+          "num": 1,
+          "title": "AWS Well-Architected Framework",
+          "doc": "1Pk21LbkmDptQ3SzqHPFqEj9VCFFI6xgGsD5q35wtEZI",
+          "lesson": null,
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "finops",
+          "num": 2,
+          "title": "FinOps on AWS",
+          "doc": "1nj5b_ErmORxg3cj9PdLKachqNl5fzVdajyKWuwsmI1E",
+          "lesson": null,
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        }
+      ]
+    },
+    {
+      "dir": "11-specialised",
+      "title": "Phase 11: Specialised topics",
+      "goal": "Apply everything to machine learning and to AI help in operations.",
+      "guides": [
+        {
+          "slug": "mlops",
+          "num": 1,
+          "title": "MLOps on AWS",
+          "doc": "17P6gAG2StgD43oTRUfamaNR1_XFUxPq-0hB3sMiqbsA",
+          "lesson": null,
+          "hourly": true,
+          "published": false,
+          "know_first": ""
+        },
+        {
+          "slug": "aiops-and-agentic-devops",
+          "num": 2,
+          "title": "AIOps and agentic DevOps",
+          "doc": "15SkQNnCmrga1ibETkRTuBPiUcg6a42ALKAElkL6rmR0",
+          "lesson": null,
+          "hourly": false,
+          "published": false,
+          "know_first": ""
+        }
+      ]
+    }
+  ]
+}

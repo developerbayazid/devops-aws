@@ -1,0 +1,9 @@
+*.docx
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+__pycache__/
+.env
+.DS_Store
+# local planning notes
+docs/superpowers/

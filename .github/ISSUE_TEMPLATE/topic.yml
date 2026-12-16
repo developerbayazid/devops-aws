@@ -1,0 +1,7 @@
+name: Suggest a topic
+description: Ask for a guide or a section
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes: { label: Topic, description: What should be covered, and why? }
+    validations: { required: true }

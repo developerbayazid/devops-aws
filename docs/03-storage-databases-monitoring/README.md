@@ -1,0 +1,17 @@
+[← Phase 2: Run a website on EC2](../02-website-on-ec2/README.md) · [Home](../../README.md) · [Phase 4: IAM and infrastructure as code →](../04-iam-and-iac/README.md)
+
+# Phase 3: Storage, databases and monitoring
+
+Move data to managed services, back it up, and watch everything you built.
+
+| # | Guide | Status | Website |
+| --- | --- | --- | --- |
+| 1 | S3 and CloudFront | 📝 Planned | [Visual lesson](https://devops-aws-handbooks.vercel.app/lessons/s3-cloudfront/) |
+| 2 | RDS | 📝 Planned | [Visual lesson](https://devops-aws-handbooks.vercel.app/lessons/rds/) |
+| 3 | Secrets Manager | 📝 Planned | [Visual lesson](https://devops-aws-handbooks.vercel.app/lessons/secrets-manager/) |
+| 4 | DynamoDB | 📝 Planned | [Visual lesson](https://devops-aws-handbooks.vercel.app/lessons/dynamodb/) |
+| 5 | ElastiCache | 📝 Planned | [Visual lesson](https://devops-aws-handbooks.vercel.app/lessons/elasticache/) |
+| 6 | AWS Backup and snapshots | 📝 Planned | [Visual lesson](https://devops-aws-handbooks.vercel.app/lessons/aws-backup/) |
+| 7 | CloudWatch monitoring | 📝 Planned | [Visual lesson](https://devops-aws-handbooks.vercel.app/lessons/cloudwatch/) |
+
+Visual lessons with diagrams: [handbook website](https://devops-aws-handbooks.vercel.app/).
