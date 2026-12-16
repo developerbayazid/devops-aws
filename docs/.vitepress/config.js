@@ -16,6 +16,27 @@ const sidebar = data.phases.map((phase) => ({
   ],
 }))
 
+const siteUrl = 'https://developerbayazid.github.io/devops-aws/'
+
+// A search-result description: the page's first paragraph of plain prose.
+function describe(filePath) {
+  const source = readFileSync(new URL(`../${filePath}`, import.meta.url), 'utf8')
+  const paragraph = source
+    .replace(/<!-- github-only -->[\s\S]*?<!-- \/github-only -->/g, '')
+    .replace(/^(`{3,})[\s\S]*?^\1/gm, '')
+    .split('\n\n')
+    .map((p) => p.trim())
+    .find((p) => p.length > 60 && !/^([#>|\-<\[`]|\d+\.|\*\*(Guide|Know))/.test(p))
+  if (!paragraph) return
+  const text = paragraph
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\*\*|`|\\$/gm, '')
+    .replace(/\\(.)/g, '$1')
+    .replace(/\*\*In one line:\*\*\s*/, '')
+    .replace(/\s+/g, ' ')
+  return text.length <= 160 ? text : `${text.slice(0, 157).replace(/\s+\S*$/, '')}...`
+}
+
 // GitHub shows README.md in folders; the site serves those pages as index pages.
 // Links that leave docs/ go to GitHub, except the root README, which is the home page.
 function siteLinks(md) {
@@ -44,6 +65,28 @@ export default defineConfig({
   base: '/devops-aws/',
   srcExclude: ['superpowers/**'],
   ignoreDeadLinks: 'localhostLinks',
+  sitemap: { hostname: siteUrl },
+  transformPageData(pageData) {
+    if (!pageData.frontmatter.layout) {
+      const phase = data.phases.find((x) => pageData.filePath === `${x.dir}/README.md`)
+      const description = phase ? `${phase.title}. ${phase.goal}` : describe(pageData.filePath)
+      if (description) pageData.description = description
+      if (pageData.title.length <= 20 && /\/\d\d-/.test(pageData.filePath)) pageData.title += ': step-by-step guide'
+    }
+  },
+  transformHead({ pageData, title, description }) {
+    const url = siteUrl + pageData.relativePath.replace(/index\.md$/, '').replace(/\.md$/, '.html')
+    return [
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { name: 'author', content: 'Bayazid Hasan' }],
+      ['meta', { property: 'og:type', content: 'article' }],
+      ['meta', { property: 'og:site_name', content: 'AWS and DevOps Handbook' }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: description }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { name: 'twitter:card', content: 'summary' }],
+    ]
+  },
   rewrites: { ':phase/README.md': ':phase/index.md' },
   vite: {
     plugins: [

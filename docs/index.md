@@ -1,5 +1,7 @@
 ---
 layout: home
+title: Free step-by-step AWS and DevOps guides
+description: 40 free, step-by-step AWS and DevOps guides by Bayazid Hasan, from your first VPC to CI/CD, containers, serverless, security, FinOps and AIOps.
 hero:
   name: AWS and DevOps Handbook
   text: Learn by building, step by step
