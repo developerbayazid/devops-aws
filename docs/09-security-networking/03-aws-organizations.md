@@ -124,7 +124,7 @@ Rules that keep this layout useful:
 ### Step 0: Before you start
 
 1. **Pick the management account.** AWS recommends a clean account that holds nothing but the organization. If your current lab account already has the VPC, EC2, ALB and RDS in it, the cleaner route is to sign up a new account to be lab-management and then invite the current lab account in as lab-dev (Step 4). The quicker route is to turn the current account into the management account, but then SCPs will never apply to your lab resources.
-2. **Know the free plan rule.** AWS's Free Tier page says a free account plan upgrades to the paid plan automatically when the account joins AWS Organizations or sets up an AWS Control Tower landing zone. Read the Free Tier terms and check your credits before you create or join an organization.
+2. **Know the free plan rule.** AWS's Free Tier page says a free account plan upgrades to the paid plan automatically when the account creates or joins AWS Organizations or sets up an AWS Control Tower landing zone. Read the Free Tier terms and check your credits before you create or join an organization.
 3. **Plan your email addresses.** Every AWS account needs its own email address, which becomes its root user sign-in. With Gmail you can use plus addresses that all land in one inbox, for example you+aws-mgmt@gmail.com, you+aws-dev@gmail.com and you+aws-prod@gmail.com.
 4. **Secure the management account first.** Turn on MFA for its root user (Step 22), and sign in for daily work as an IAM user or role with admin rights, not as root.
 5. **Set your Region.** Organizations is a global service, but pick **Asia Pacific (Mumbai) ap-south-1** at the top right anyway, because Identity Center, CloudTrail and Config in later steps are created in the Region you are in.
@@ -279,6 +279,11 @@ CLI profile in ~/.aws/config:
 role_arn = arn:aws:iam::222222222222:role/OrganizationAccountAccessRole
 source_profile = mgmt
 region = ap-south-1
+```
+
+Then run:
+
+```bash
 aws sts get-caller-identity --profile lab-dev-admin
 ```
 
@@ -292,7 +297,7 @@ Identity Center replaces IAM users. You get one sign-in page (the AWS access por
 
 1. In lab-management, with **ap-south-1** selected, open **IAM Identity Center** and choose **Enable**.
 2. Choose the organization instance (enable with AWS Organizations). An account instance cannot give access to AWS accounts.
-3. Since August 2026, managing AWS account access is optional when you create a new organization instance. Make sure it is turned on, because this guide needs it. If you skipped it, turn it on later in the instance settings.
+3. If the console lets you choose whether to manage AWS account access, make sure it is turned on, because this guide needs it. If you skipped it, turn it on later in the instance settings.
 4. The identity source is the **Identity Center directory** by default. Keep it; you can connect Google Workspace or Microsoft Entra ID later.
 5. Open **Settings** and note the **AWS access portal URL**. Bookmark it. You can set a friendlier subdomain there.
 6. Under **Authentication**, require MFA for every sign-in.

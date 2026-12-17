@@ -86,7 +86,7 @@ A **distributed denial of service (DDoS)** attack floods your site from thousand
 | Action | Allow, Block, Count, CAPTCHA or Challenge. Count only records a match and lets the request continue. |
 | Default action | What happens to a request that no rule allowed or blocked. For a website this is Allow. |
 | Priority | The order rules run in, top first. The first rule that allows or blocks a request ends the evaluation. |
-| WCU | Web ACL capacity units, a measure of how much work a rule costs. A web ACL has 1,500 WCUs by default. The core rule set alone uses 700. |
+| WCU | Web ACL capacity units, a measure of how much work a rule costs. A web ACL can use 1,500 WCUs without an extra charge, and up to 5,000 are allowed; capacity above 1,500 is charged (from 1 February 2027 up to 2,500 are included, see the [pricing page](https://aws.amazon.com/waf/pricing/)). The core rule set alone uses 700. |
 | Label | A tag that a rule adds to a request when it matches, for example awswaf:managed:aws:core-rule-set:SizeRestrictions_Body. Later rules can match on labels. |
 | Scope | Regional (for an ALB and other regional resources, created in that region) or CloudFront (global, always created in US East (N. Virginia) us-east-1). |
 
@@ -384,7 +384,7 @@ Open lab-alb-waf, **Rules** tab, and choose **Edit** on the priority (or use the
 | 10 | count-outside-bd | Count | Information only |
 | Default | Default action | Allow | Everything else is normal traffic |
 
-Check the **capacity** shown at the top of the Rules tab. It must stay under 1,500 WCUs, the default limit. With the core rule set (700), known bad inputs (200), SQL database and IP reputation, plus a few custom rules, you are well under it. Going above 1,500 is possible but adds a charge.
+Check the **capacity** shown at the top of the Rules tab. Keep it under 1,500 WCUs, the amount with no extra charge. With the core rule set (700), known bad inputs (200), SQL database and IP reputation, plus a few custom rules, you are well under it. Going above 1,500 is allowed (up to 5,000) but adds a charge.
 
 ### Step 10: Test the rules with curl
 
@@ -527,6 +527,7 @@ From the AWS WAF pricing page (checked Dec 15, 2026). Always check the page agai
 
 - **Current pricing, for usage up to January 31, 2027:** 5 USD a month per web ACL, 1 USD a month per rule, 1 USD a month per managed rule group, and 0.60 USD per million requests. All monthly charges are prorated by the hour. The lab web ACL with four managed groups and a handful of rules comes to roughly 15 to 20 USD a month while it exists.
 - **New pricing, for usage from February 1, 2027:** AWS is moving to 0.01 USD per hour for each protected resource (about 7.30 USD a month per resource), plus 0.60 USD per million requests. The charges per web ACL, rule and rule group go away.
+- **Premium requests** cost more per million than ordinary ones; the pricing page says which requests count as premium.
 - **Extra-cost features:** Bot Control, fraud control, CAPTCHA and Challenge, and going over 1,500 WCUs are charged on top. Leave them off in the lab.
 - **Logs:** CloudWatch Logs ingestion and storage are charged by CloudWatch. Use a short retention and the log filter from Step 8.
 - **Shield Standard** costs nothing. **Shield Advanced** starts at 3,000 USD a month with a one-year commitment. Don't subscribe for a lab.
@@ -558,7 +559,7 @@ A web ACL can't be deleted while it is attached to anything, so detach first:
 | Every visitor gets rate-limited together | CloudFront or another proxy is in front, so all requests come from proxy IPs | Put the rate rule on the CloudFront web ACL, or aggregate by IP address in header (X-Forwarded-For) |
 | The log group doesn't appear as a logging destination | Its name doesn't start with aws-waf-logs-, or it is in another region | Create aws-waf-logs-lab-alb in ap-south-1 (us-east-1 for CloudFront) |
 | Logs are empty | A log filter drops everything, no traffic yet, or the delay | Check the filter in Logging and metrics; S3 logs arrive in 5-minute files |
-| Can't add a rule group: capacity error | The web ACL would go over 1,500 WCUs | Remove a group you don't need; check the capacity shown on the Rules tab |
+| Can't add a rule group: capacity error | The web ACL would go over its capacity limit (up to 5,000 WCUs; 1,500 without extra charge) | Remove a group you don't need; check the capacity shown on the Rules tab |
 | Can't delete the web ACL or IP set | The web ACL is still associated, or the IP set is still used by a rule | Disassociate the resource first, then delete the web ACL, then the IP set |
 | Update of an IP set fails with an optimistic lock error | The lock token is old | Run get-ip-set again and use the new lock token |
 | Site reachable directly at the ALB even though WAF is on CloudFront | alb-sg still allows 0.0.0.0/0 | Use the CloudFront origin-facing prefix list in alb-sg (Step 11) |

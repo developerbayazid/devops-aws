@@ -252,12 +252,12 @@ docker run --rm -v "$(pwd):/src" semgrep/semgrep \
 
 Trivy scans the built image for vulnerable operating system packages (Debian, Alpine and so on) and app packages (node_modules). It also finds secrets and misconfigurations.
 
-**5.1** A warning about this tool first. In March 2026 attackers took over Trivy's release process (advisory CVE-2026-33634): for about 12 hours on March 19 and 20, existing aquasecurity/trivy-action tags pointed to code that stole credentials from pipelines. The tags were re-published with a v in front (v0.35.0, v0.36.0). The lesson applies to every action in this guide: pin third-party actions to a full commit ID, not only a tag.
+**5.1** A warning about this tool first. In March 2026 attackers took over Trivy's release process ([advisory GHSA-69fq-xp46-6x23, CVE-2026-33634](https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23)): a malicious Trivy v0.69.4 was released, 76 of the 77 aquasecurity/trivy-action tags were force-pushed to code that stole credentials from pipelines, and malicious v0.69.5 and v0.69.6 images appeared on Docker Hub. The exposure window for trivy-action was from about 17:43 UTC on March 19 to 05:40 UTC on March 20. The advisory names trivy-action v0.35.0 as safe. Read the advisory for the current safe versions before you copy the examples. The lesson applies to every action in this guide: pin third-party actions to a full commit ID, not only a tag.
 
 **5.2** To pin by commit ID: open github.com/aquasecurity/trivy-action, Releases, click the newest release, and copy the full 40-character commit ID shown next to the tag. Then write the step like this, keeping the version in a comment so Dependabot can update it:
 
 ```
-- uses: aquasecurity/trivy-action@<40-character-commit-id>  # v0.36.0
+- uses: aquasecurity/trivy-action@<40-character-commit-id>  # v0.35.0
 ```
 
 The examples in this guide show tags so they are easy to read. Replace them with commit IDs before you rely on them.
@@ -290,7 +290,7 @@ docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:lates
 
       - name: Scan the image (fail on fixable HIGH and CRITICAL)
         if: steps.exists.outputs.found == 'false'
-        uses: aquasecurity/trivy-action@v0.36.0  # pin the commit ID, see 5.2
+        uses: aquasecurity/trivy-action@v0.35.0  # pin the commit ID, see 5.2
         with:
           image-ref: ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ steps.tag.outputs.image_tag }}
           severity: HIGH,CRITICAL
@@ -441,7 +441,7 @@ jobs:
       - name: Build the image
         run: docker build -t myapp:scan .
       - name: Scan the image
-        uses: aquasecurity/trivy-action@v0.36.0  # pin the commit ID, see 5.2
+        uses: aquasecurity/trivy-action@v0.35.0  # pin the commit ID, see 5.2
         with:
           image-ref: myapp:scan
           severity: HIGH,CRITICAL
@@ -450,7 +450,7 @@ jobs:
           format: table
       - name: Make an SBOM (list of everything in the image)
         if: always()
-        uses: aquasecurity/trivy-action@v0.36.0
+        uses: aquasecurity/trivy-action@v0.35.0
         with:
           image-ref: myapp:scan
           format: cyclonedx
@@ -692,7 +692,7 @@ aws inspector2 enable --region ap-south-1 --resource-types EC2 ECR LAMBDA
 
 **15.2** EC2 scanning uses the SSM agent on app-private (already there for Session Manager). Instances that are not managed by SSM can still be scanned without an agent, from EBS snapshots, if you pick hybrid scanning under General settings, EC2 scanning settings.
 
-**15.3** ECR scanning: activating Inspector for ECR switches your registry to enhanced scanning. Check it in ECR, Private registry, Features and settings, Scanning: Enhanced, with continuous scanning for myapp. Only images pushed in the last 14 days are picked up at the start; push an image again to get an older one scanned. In Inspector, General settings, ECR re-scan duration sets how long images keep being re-scanned after a push.
+**15.3** ECR scanning: activating Inspector for ECR switches your registry to enhanced scanning. Check it in ECR, Private registry, Features and settings, Scanning: Enhanced, with continuous scanning for myapp. Only recently pushed images are picked up at the start, and how recent depends on when Inspector was activated in your account: 7 days if activated on or after 15 October 2026, 14 days if activated between 16 May 2024 and 14 October 2026, 90 days before that ([Inspector ECR scanning](https://docs.aws.amazon.com/inspector/latest/user/enable-disable-scanning-ecr.html)). Push an image again to get an older one scanned. In Inspector, General settings, ECR re-scan duration sets how long images keep being re-scanned after a push.
 
 **15.4** Look at the results: Findings, By instance, By container image or All findings, and filter Severity = Critical. Each finding names the package, the fixed version and the image or instance.
 
@@ -909,7 +909,7 @@ To turn things off when the lab is finished: GuardDuty, Settings, Disable GuardD
 | Deploy: image not found after the Trivy step | The build used push: true or no load: true | Use load: true and push: false in the build step, then the separate Push to ECR step (Step 5.4). |
 | ZAP baseline times out or gets 403 | AWS WAF on lab-alb blocks or rate-limits the scan, or APP_URL is wrong | Check the APP_URL variable opens in a browser; read the WAF logs for blocked requests. |
 | ZAP opens a new issue every run | allow_issue_writing is on | That is expected; it updates the same issue. Set it to false to only keep the artifact. |
-| Inspector shows ECR images as SCAN_ELIGIBILITY_EXPIRED | The image was pushed more than 14 days before scanning started, or the re-scan period ended | Push the image again (redeploy), or lengthen the ECR re-scan duration in Inspector settings. |
+| Inspector shows ECR images as SCAN_ELIGIBILITY_EXPIRED | The image was pushed before the eligibility window (7, 14 or 90 days, see Step 15.3), or the re-scan period ended | Push the image again (redeploy), or lengthen the ECR re-scan duration in Inspector settings. |
 | Inspector shows app-private as Unmanaged EC2 instance | The SSM agent is not online | Fix Session Manager first (Session Manager guide), or turn on agentless (hybrid) scanning. |
 | GuardDuty Runtime Monitoring coverage is Unhealthy | The agent could not install, or the instance can't reach the GuardDuty endpoint | Check Fleet Manager shows app-private online and that it can reach the internet through the NAT gateway (or add the GuardDuty data VPC endpoint). |
 | No email from the guardduty-high rule | The SNS subscription is not confirmed, or the topic policy does not allow EventBridge | Confirm the subscription email; if you made the rule with the CLI, add events.amazonaws.com to the topic's access policy. |
