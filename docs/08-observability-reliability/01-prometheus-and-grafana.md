@@ -214,6 +214,11 @@ server {
         deny all;
     }
 }
+```
+
+Then run:
+
+```bash
 sudo nginx -t
 sudo systemctl reload nginx
 curl http://127.0.0.1:8080/stub_status
@@ -305,7 +310,7 @@ WantedBy=multi-user.target
 
 Start with fixed IP addresses so you can see each part work. Create /etc/prometheus/prometheus.yml:
 
-```
+```yaml
 global:
   scrape_interval: 15s
   evaluation_interval: 15s
@@ -340,6 +345,11 @@ scrape_configs:
       - targets: ["10.0.2.15:9113"]
         labels:
           instance: app-private
+```
+
+Then run:
+
+```bash
 sudo chown -R prometheus:prometheus /etc/prometheus
 promtool check config /etc/prometheus/prometheus.yml
 sudo systemctl daemon-reload
@@ -420,7 +430,7 @@ Labels in curly braces filter series: = equals, != not equal, =~ matches a regex
 
 Create /etc/prometheus/rules/lab-rules.yml:
 
-```
+```yaml
 groups:
   - name: lab-recording
     rules:
@@ -437,7 +447,7 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: "{{ .Labels.instance }} ({{ .Labels.job }}) is not answering"
+          summary: "{{ $labels.instance }} ({{ $labels.job }}) is not answering"
           description: "Prometheus could not scrape this target for 2 minutes."
 
       - alert: HighCpu
@@ -446,8 +456,8 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: "High CPU on {{ .Labels.instance }}"
-          description: "CPU has been above 85% for 10 minutes. Now: {{ .Value }}%"
+          summary: "High CPU on {{ $labels.instance }}"
+          description: "CPU has been above 85% for 10 minutes. Now: {{ $value }}%"
 
       - alert: HighMemory
         expr: instance:memory_used:percent > 90
@@ -455,7 +465,7 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: "High memory on {{ .Labels.instance }}"
+          summary: "High memory on {{ $labels.instance }}"
 
       - alert: DiskAlmostFull
         expr: node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} * 100 < 15
@@ -463,7 +473,7 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: "Root disk below 15% free on {{ .Labels.instance }}"
+          summary: "Root disk below 15% free on {{ $labels.instance }}"
 
       - alert: NginxDown
         expr: nginx_up == 0
@@ -471,13 +481,18 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: "Nginx is not answering on {{ .Labels.instance }}"
+          summary: "Nginx is not answering on {{ $labels.instance }}"
+```
+
+Then run:
+
+```bash
 sudo chown prometheus:prometheus /etc/prometheus/rules/lab-rules.yml
 promtool check rules /etc/prometheus/rules/lab-rules.yml
 sudo systemctl reload prometheus
 ```
 
-The web page's Alerts tab shows each rule as Inactive, Pending (true, but not yet for the "for" time) or Firing. A recording rule's name is a new metric you can query, which keeps dashboards fast. In alert text, {{ .Labels.instance }} inserts the server's name and {{ .Value }} the current number.
+The web page's Alerts tab shows each rule as Inactive, Pending (true, but not yet for the "for" time) or Firing. A recording rule's name is a new metric you can query, which keeps dashboards fast. In alert text, {{ $labels.instance }} inserts the server's name and {{ $value }} the current number ([Prometheus alert templating](https://prometheus.io/docs/prometheus/latest/configuration/template_examples/)).
 
 ### Step 12. Install Alertmanager and send alerts
 

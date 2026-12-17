@@ -517,6 +517,11 @@ This follows the Fargate steps in the [ECS and EKS guide](../05-containers/03-ec
     }
   }]
 }
+```
+
+Then run:
+
+```bash
 aws ecs register-task-definition --cli-input-json file://taskdef.json
 ```
 
@@ -933,6 +938,11 @@ Save **training-job.json**:
   "ResourceConfig": {"InstanceType": "ml.m5.large", "InstanceCount": 1, "VolumeSizeInGB": 10},
   "StoppingCondition": {"MaxRuntimeInSeconds": 1800}
 }
+```
+
+Then run:
+
+```bash
 aws sagemaker create-training-job --cli-input-json file://training-job.json --region ap-south-1
 aws sagemaker wait training-job-completed-or-stopped --training-job-name wine-train-001
 aws sagemaker describe-training-job --training-job-name wine-train-001 \

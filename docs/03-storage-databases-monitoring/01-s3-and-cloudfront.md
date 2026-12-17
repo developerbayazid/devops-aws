@@ -237,6 +237,11 @@ The same rule with the CLI. Save it as lifecycle.json:
     }
   ]
 }
+```
+
+Then run:
+
+```bash
 aws s3api put-bucket-lifecycle-configuration --bucket bayazid-lab-site-2026 \
   --lifecycle-configuration file://lifecycle.json
 aws s3api get-bucket-lifecycle-configuration --bucket bayazid-lab-site-2026

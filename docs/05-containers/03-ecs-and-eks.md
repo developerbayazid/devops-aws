@@ -212,6 +212,11 @@ The same task definition as JSON, which you can paste with Create new task defin
     }
   ]
 }
+```
+
+Then run:
+
+```bash
 aws ecs register-task-definition --cli-input-json file://myapp-task.json --region ap-south-1
 ```
 
@@ -511,7 +516,7 @@ If the console shows "Your current IAM principal doesn't have access to Kubernet
 
 eksctl gives the node role AmazonEC2ContainerRegistryReadOnly, so nodes can pull from your ECR with no extra setup. Save as myapp-eks.yaml:
 
-```
+```yaml
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -564,6 +569,11 @@ spec:
   ports:
     - port: 80
       targetPort: 3000
+```
+
+Then run:
+
+```bash
 kubectl apply -f myapp-eks.yaml
 kubectl -n myapp get pods -o wide
 kubectl -n myapp port-forward svc/myapp 8080:80
@@ -614,7 +624,7 @@ READY 2/2 means it is running. If not, read its logs: kubectl -n kube-system log
 
 Save as myapp-ingress.yaml and apply it. The controller creates a new internet-facing ALB in the two public subnets and registers the pod IPs directly (target type ip).
 
-```
+```yaml
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -637,6 +647,11 @@ spec:
                 name: myapp
                 port:
                   number: 80
+```
+
+Then run:
+
+```bash
 kubectl apply -f myapp-ingress.yaml
 kubectl -n myapp get ingress myapp -w
 ```

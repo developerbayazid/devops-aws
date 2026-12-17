@@ -343,7 +343,7 @@ A security group as the source means "any instance that has that security group"
 
 On web-public, create a server block that forwards visitors to app-private. On Ubuntu use /etc/nginx/sites-available/app-proxy (and link it into sites-enabled), on Amazon Linux use /etc/nginx/conf.d/app-proxy.conf:
 
-```
+```nginx
 upstream app_private {
     server 10.0.2.15:80;        # or 10.0.2.15:8080 to reach the app directly
     keepalive 16;
@@ -367,6 +367,11 @@ server {
         proxy_read_timeout    60s;
     }
 }
+```
+
+Test the file and reload Nginx:
+
+```bash
 sudo nginx -t
 sudo systemctl reload nginx
 ```

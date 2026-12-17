@@ -387,6 +387,11 @@ This step shows a person using a role instead of their own permissions, which is
     "Condition": { "Bool": { "aws:MultiFactorAuthPresent": "true" } }
   }]
 }
+```
+
+Then run:
+
+```bash
 aws iam create-role --role-name LabS3Role --assume-role-policy-document file://trust.json --max-session-duration 3600
 aws iam attach-role-policy --role-name LabS3Role --policy-arn arn:aws:iam::aws:policy/AmazonS3FullAccess
 ```
@@ -420,6 +425,11 @@ LabS3Role has AmazonS3FullAccess. Put a ceiling on it so that, whatever is attac
     }
   ]
 }
+```
+
+Then run:
+
+```bash
 aws iam create-policy --policy-name LabBoundary --policy-document file://boundary.json
 aws iam put-role-permissions-boundary --role-name LabS3Role --permissions-boundary arn:aws:iam::$ACCOUNT_ID:policy/LabBoundary
 ```

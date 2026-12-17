@@ -275,6 +275,11 @@ Keep settings and the database password out of the code, in a file that only roo
 ```bash
 sudo mkdir -p /etc/app
 sudo nano /etc/app/app.env
+```
+
+Put these lines in the file:
+
+```ini
 NODE_ENV=production
 HOST=127.0.0.1
 PORT=3000
@@ -283,6 +288,11 @@ DB_PORT=3306
 DB_NAME=appdb
 DB_USER=appuser
 DB_PASSWORD=Change-Me-Strong-Pass-1
+```
+
+Then lock the file down:
+
+```bash
 sudo chown root:app /etc/app/app.env
 sudo chmod 640 /etc/app/app.env
 ls -l /etc/app/app.env    # -rw-r----- root app
@@ -296,7 +306,7 @@ Rules for this file: never commit it to Git, never print it in logs, and use a d
 
 systemd starts the app at boot, restarts it if it crashes and sends its output to the journal. Create /etc/systemd/system/app.service with sudo nano:
 
-```
+```ini
 [Unit]
 Description=Three-tier lab app (Node.js)
 After=network.target mysql.service
@@ -317,6 +327,11 @@ ProtectSystem=full
 
 [Install]
 WantedBy=multi-user.target
+```
+
+Then reload systemd, start the app and test it:
+
+```bash
 sudo systemctl daemon-reload
 sudo systemctl enable --now app
 systemctl status app --no-pager
@@ -483,6 +498,11 @@ find $BACKUP_DIR -name 'appdb-*.sql.gz' -mtime +7 -delete
 
 # copy off the server (needs s3:PutObject on this bucket in EC2-SSM-Role)
 # aws s3 cp $FILE s3://YOUR-BACKUP-BUCKET/mysql/
+```
+
+Make it executable, run it once and check the file:
+
+```bash
 sudo chmod 700 /usr/local/bin/backup-appdb.sh
 sudo /usr/local/bin/backup-appdb.sh
 sudo ls -lh /var/backups/mysql/
@@ -609,7 +629,7 @@ volumes:
 
 **app.env** (the app must listen on all addresses inside its container, and reaches MySQL by the service name db):
 
-```
+```ini
 NODE_ENV=production
 HOST=0.0.0.0
 PORT=3000
@@ -622,7 +642,7 @@ DB_PASSWORD=Change-Me-Strong-Pass-1
 
 **db.env:**
 
-```
+```ini
 MYSQL_ROOT_PASSWORD=Change-Me-Root-Pass-2
 MYSQL_DATABASE=appdb
 MYSQL_USER=appuser
@@ -631,7 +651,7 @@ MYSQL_PASSWORD=Change-Me-Strong-Pass-1
 
 **init.sql** (runs once, when the data volume is empty):
 
-```
+```sql
 CREATE TABLE IF NOT EXISTS visits (
   id INT AUTO_INCREMENT PRIMARY KEY,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -640,7 +660,7 @@ CREATE TABLE IF NOT EXISTS visits (
 
 **nginx.conf:**
 
-```
+```nginx
 server {
     listen 80;
     server_name _;
@@ -655,6 +675,11 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 }
+```
+
+Then make the env files private:
+
+```bash
 chmod 600 /srv/stack/app.env /srv/stack/db.env
 ```
 

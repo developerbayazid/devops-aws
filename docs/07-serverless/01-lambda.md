@@ -120,6 +120,11 @@ The same with the CLI. Save the trust policy as trust-lambda.json:
     }
   ]
 }
+```
+
+Then run:
+
+```bash
 aws iam create-role --role-name lab-lambda-role \
   --assume-role-policy-document file://trust-lambda.json
 

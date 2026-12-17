@@ -248,7 +248,7 @@ In a second terminal run **curl localhost:8080**. Press Ctrl+C to stop the forwa
 
 Save this as **pod.yaml**:
 
-```
+```yaml
 apiVersion: v1
 kind: Pod
 metadata:
@@ -261,6 +261,11 @@ spec:
       image: nginx:1.27
       ports:
         - containerPort: 80
+```
+
+Then run:
+
+```bash
 kubectl apply -f pod.yaml
 kubectl get pods --show-labels
 kubectl delete pod web web-yaml
@@ -274,7 +279,7 @@ A bare pod is not restarted on another node if its node dies, and nothing replac
 
 A ReplicaSet keeps a fixed number of identical pods running. Save as **replicaset.yaml**:
 
-```
+```yaml
 apiVersion: apps/v1
 kind: ReplicaSet
 metadata:
@@ -292,6 +297,11 @@ spec:
       containers:
         - name: nginx
           image: nginx:1.27
+```
+
+Then run:
+
+```bash
 kubectl apply -f replicaset.yaml
 kubectl get rs,pods
 ```
@@ -311,7 +321,7 @@ The **selector** must match the labels in the **template**; that is how the Repl
 
 Save as **deployment.yaml**:
 
-```
+```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -338,6 +348,11 @@ spec:
           image: nginx:1.27
           ports:
             - containerPort: 80
+```
+
+Then run:
+
+```bash
 kubectl apply -f deployment.yaml
 kubectl get deploy,rs,pods
 ```
@@ -400,7 +415,7 @@ Pods come and go and their IP addresses change. A Service gives a group of pods 
 
 Save as **service-clusterip.yaml**:
 
-```
+```yaml
 apiVersion: v1
 kind: Service
 metadata:
@@ -412,6 +427,11 @@ spec:
   ports:
     - port: 80
       targetPort: 80
+```
+
+Then run:
+
+```bash
 kubectl apply -f service-clusterip.yaml
 kubectl get svc web
 kubectl get endpointslices -l kubernetes.io/service-name=web
@@ -429,7 +449,7 @@ Inside the cluster a Service is reachable by its name (**web**), or in full as *
 
 Save as **service-nodeport.yaml**:
 
-```
+```yaml
 apiVersion: v1
 kind: Service
 metadata:
@@ -442,6 +462,11 @@ spec:
     - port: 80
       targetPort: 80
       nodePort: 30080
+```
+
+Then run:
+
+```bash
 kubectl apply -f service-nodeport.yaml
 curl http://$(minikube ip):30080
 ```
@@ -496,7 +521,7 @@ Wait until the controller pod is Running.
 
 Save as **ingress.yaml**. It sends requests for the host **web.local** to the **web** Service from step 10:
 
-```
+```yaml
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -514,6 +539,11 @@ spec:
                 name: web
                 port:
                   number: 80
+```
+
+Then run:
+
+```bash
 kubectl apply -f ingress.yaml
 kubectl get ingress
 ```
@@ -578,7 +608,7 @@ data:
 
 Save as **env-demo.yaml**. It loads every ConfigMap key as an environment variable and one Secret key as another:
 
-```
+```yaml
 apiVersion: v1
 kind: Pod
 metadata:
@@ -598,6 +628,11 @@ spec:
             secretKeyRef:
               name: app-secret
               key: DB_PASSWORD
+```
+
+Then run:
+
+```bash
 kubectl apply -f env-demo.yaml
 kubectl logs env-demo | grep -E 'APP_|DB_'
 kubectl delete pod env-demo
@@ -695,7 +730,7 @@ kubectl get storageclass
 
 Save as **pvc-demo.yaml**. It claims 1 Gi and mounts it into a pod:
 
-```
+```yaml
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -723,6 +758,11 @@ spec:
     - name: data
       persistentVolumeClaim:
         claimName: data
+```
+
+Then run:
+
+```bash
 kubectl apply -f pvc-demo.yaml
 kubectl get pvc,pv
 kubectl exec pvc-demo -- cat /data/log.txt
