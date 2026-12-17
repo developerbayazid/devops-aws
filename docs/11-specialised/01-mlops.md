@@ -246,7 +246,7 @@ print(m)
 EOF
 ```
 
-Aliases replace the older Staging and Production stages, which newer MLflow versions mark as deprecated. Rolling back means moving the champion alias to the previous version.
+Aliases are named pointers to a version, such as champion, and they are the recommended way to mark an approved model. The older Staging and Production stages still appear in some MLflow pages. Rolling back means moving the champion alias to the previous version.
 
 ## Part C: Data and models in S3
 
@@ -761,7 +761,7 @@ The dimension values are the end of the load balancer and target group ARNs. Cop
 
 ### Step 18: Check for data drift
 
-Drift means the inputs in production no longer look like the training data. A simple, widely used score is the Population Stability Index (PSI): for each feature, compare the share of values in each training bin with the share in recent traffic. Rough guide: under 0.1 is stable, 0.1 to 0.2 is a moderate shift, over 0.2 needs a look and usually a retrain.
+Drift means the inputs in production no longer look like the training data. A simple, widely used score is the Population Stability Index (PSI): for each feature, compare the share of values in each training bin with the share in recent traffic. A common rough guide is: under 0.1 is stable, 0.1 to 0.25 is a moderate shift, over 0.25 needs a look. This lab uses 0.2 as its alarm line; teams choose their own limit.
 
 Create **scripts/drift_check.py**. It reads yesterday's prediction logs, scores each feature against baseline.json and publishes the highest score as a custom metric:
 
@@ -1025,7 +1025,7 @@ Watch the endpoint in CloudWatch under the **AWS/SageMaker** namespace: ModelLat
 
 ### Step 24: Use serverless or asynchronous inference
 
-| Option | Fits | Limits (from the SageMaker AI docs) |
+| Option | Fits | Limits (when this guide was written; check the SageMaker AI documentation and quotas) |
 | --- | --- | --- |
 | Real-time | Steady traffic, low latency | 25 MB request, 60 seconds; billed per instance-hour |
 | Serverless | Bursty or low traffic, like this lab | 4 MB, 60 seconds, 1 to 6 GB memory, no GPUs, no VPC, no Model Monitor; cold starts after idle time |
@@ -1077,7 +1077,7 @@ Training your own model makes sense when you have your own labelled data and a n
 ### Step 26: Call a model from Mumbai
 
 1. **Model access:** in commercial Regions, Bedrock now turns a model on the first time you call it. The caller needs permission for the AWS Marketplace subscribe actions on that first call. Some older Anthropic models also need a one-time use-case form, which the console asks for when you open the model.
-2. **Inference profile:** many models are reached through an inference profile rather than a plain model ID. In Mumbai there is an India profile (IDs start with in.) that keeps requests inside India (ap-south-1 and ap-south-2), and a global profile. Copy the exact ID from the Bedrock console's model catalog or inference profiles page.
+2. **Inference profile:** many models are reached through an inference profile rather than a plain model ID. Depending on the model, Mumbai may offer a geographic profile for India or a global profile. AWS says not to rely on the prefix of a profile ID alone, so check which Regions each profile routes to. Copy the exact ID from the Bedrock console's model catalog or inference profiles page.
 3. **IAM:** the caller needs bedrock:InvokeModel (and bedrock:InvokeModelWithResponseStream for streaming) on the inference profile and the models it routes to.
 4. Call a model with the Converse API, which works the same way for every model family:
 
@@ -1159,7 +1159,7 @@ Then, if you are done with the lab: delete the CloudWatch alarms (ml-api-latency
 | Serverless endpoint slow on the first call | Cold start after idle time | Expected; use provisioned concurrency or a real-time endpoint if it matters |
 | Drift check prints "too few to judge drift" | Fewer than 100 predictions in the last day | Send more test traffic or widen the time window |
 | Bedrock AccessDeniedException on first call | Missing Marketplace permissions, the use-case form, or setup still in progress | Add the permissions or submit the form, then wait up to 15 minutes |
-| Bedrock ValidationException about the model ID | The model needs an inference profile ID in this Region | Copy the in. or global. profile ID from the console |
+| Bedrock ValidationException about the model ID | The model needs an inference profile ID in this Region | Copy the inference profile ID from the console |
 
 ## Quick reference
 

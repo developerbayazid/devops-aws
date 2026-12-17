@@ -55,7 +55,7 @@ It uses the same names as your other AWS guides:
 - **From the CloudWatch guide:** the CloudWatch agent, the log group /lab/nginx/access, the SNS topic lab-alerts and the alarm lab-alb-target-5xx
 - **Your IAM user:** bayazid-admin
 
-Replace these with your own values wherever they differ. ACCOUNT_ID means your 12-digit AWS account number. Commands are for Ubuntu 24.04 on the server and the AWS CLI v2 on your laptop. Service names and Region support were checked on AWS's own pages on 15 December 2026.
+Replace these with your own values wherever they differ. ACCOUNT_ID means your 12-digit AWS account number. Commands are for Ubuntu 24.04 on the server and the AWS CLI v2 on your laptop. Service names and Region support change often, so check each service's own AWS page before you rely on a row in the tables below.
 
 ### 1. What AIOps and agentic DevOps mean
 
@@ -77,15 +77,15 @@ The rule for the whole guide: **the agent reads freely, proposes changes, and a 
 | --- | --- | --- |
 | CloudWatch anomaly detection (metrics) | Builds a band of expected values for one metric and alarms when the value leaves it | Yes |
 | CloudWatch Logs anomaly detection and patterns | Groups log lines into patterns and flags new or unusual ones | Yes |
-| Logs Insights query generator and result summaries | Writes a Logs Insights query from a plain-English question and summarizes the results | Yes (added August 2025) |
+| Logs Insights query generator and result summaries | Writes a Logs Insights query from a plain-English question and summarizes the results | Check the [query generator page](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs-Insights-Query-Assist.html) for your Region; it is a Regional feature and some Regions call the United States |
 | CloudWatch investigations | An AI-assisted investigation started from an alarm: it gathers related metrics, logs and changes and suggests hypotheses | Yes |
-| CloudWatch Omni | A newer CloudWatch experience (September 2026) with team spaces, a discovered application map and shared investigations. Needs IAM Identity Center | Yes |
-| AWS Ops Agent (called AWS DevOps Agent until re:Invent, December 2026) | An AI operations agent: investigates incidents on its own, proposes mitigation plans, reviews code changes for risk, runs custom agents | Yes, since June 2026. In Mumbai its AI processing is routed globally, so data can be processed outside India |
-| Amazon Q Developer in the AWS console | Chat about your account inside the console | Continues. Only the Q Developer IDE plugins and paid subscriptions end, on 30 April 2027 |
+| CloudWatch Omni | A newer CloudWatch experience with team spaces, a discovered application map and shared investigations. Needs IAM Identity Center | Yes |
+| AWS Ops Agent (called AWS DevOps Agent until re:Invent, December 2026) | An AI operations agent: investigates incidents on its own, proposes mitigation plans, reviews code changes for risk, runs custom agents | Yes, Mumbai is a supported Region. An Agent Space and its data are stored in the Region where you create it ([supported Regions](https://docs.aws.amazon.com/devopsagent/latest/userguide/about-aws-devops-agent-supported-regions.html)) |
+| Amazon Q Developer in the AWS console | Chat about your account inside the console | Continues. AWS is ending the Q Developer IDE plugins and paid subscriptions; check the Q Developer page for the date |
 | Kiro CLI | Terminal AI agent from AWS, the successor to the Amazon Q Developer CLI | Runs on your laptop |
-| AWS MCP Server | One managed endpoint that lets any MCP-capable AI agent call AWS APIs, with IAM permissions and CloudTrail logging (generally available May 2026) | Endpoints in US East (N. Virginia) and Europe (Frankfurt) only |
+| AWS MCP Server | One managed endpoint that lets any MCP-capable AI agent call AWS APIs, with IAM permissions and CloudTrail logging (check its page for the current status) | Check its page for the endpoint Regions (when this guide was written: US East (N. Virginia) and Europe (Frankfurt)) |
 
-**Do not start new work on these:** Amazon DevOps Guru stopped accepting new customers on 29 October 2026 and ends on 30 September 2027; AWS points to CloudWatch anomaly detection and the Ops Agent instead. AWS Systems Manager Incident Manager and Change Manager stopped accepting new customers on 7 November 2025.
+**Do not start new work on these:** Amazon DevOps Guru has stopped accepting new customers and AWS plans to end it; check its availability page for the dates. AWS points to CloudWatch anomaly detection and the Ops Agent instead. AWS Systems Manager Incident Manager and Change Manager have also stopped accepting new customers; check the Systems Manager availability page for the dates.
 
 ## Part A: AIOps on your lab
 
@@ -205,7 +205,7 @@ Each row is one pattern with a count. A pattern you have never seen before, or o
 Logs Insights can write the query for you. This is AIOps for people who don't remember the query language.
 
 1. **CloudWatch**, **Logs**, **Logs Insights**. Select /lab/nginx/access and a time range of 1 hour.
-2. Click **Query generator**.
+2. Click **Generate query**.
 3. Type a question, for example: *count requests by HTTP status code in 5 minute bins*.
 4. Click **Generate new query**. Read the query it wrote before you run it: check the log group, the time range and the fields.
 5. Click **Run query**.
@@ -582,7 +582,7 @@ Things to watch while it works:
 
 AWS Ops Agent is a managed AI operations agent. It investigates on its own when you ask or when an alert fires, proposes a mitigation plan, and applies changes only one stage at a time after you approve each stage. Actions it can take on its own are turned off by default.
 
-Before you start, know two things. It is billed per second of agent work, so delete the Agent Space after practice; AWS Support plans include monthly credits, the free Basic plan doesn't. And in Mumbai its AI processing is routed globally, so lab data can be processed outside India.
+Before you start, know two things. It is billed per second of agent work, so delete the Agent Space after practice; AWS Support plans include monthly credits, the free Basic plan doesn't. And an Agent Space and its data are stored in the Region where you create it, so create it in Mumbai if you want the data there.
 
 1. In the console search bar, open **AWS Ops Agent** (Mumbai selected). Choose **Create Agent Space**.
 2. **Name:** lab-ops. **Description:** Lab VPC, lab-alb and app-private.
@@ -615,7 +615,7 @@ The deploy job still runs with the pipeline's own OIDC role, only after you merg
 
 **A safe first task for the agent:** "Read the last hour of /lab/nginx/error with the lab-agent profile, find the most common error, and open a pull request that changes the Nginx config to fix it. Explain the change in the pull request description." You review the diff and the CI result, then merge or close.
 
-AWS Ops Agent can also review pull requests: its code change risk analysis (generally available 2 December 2026) comments on a PR with the operational risk of the change. It comments; you still decide.
+AWS Ops Agent can also review pull requests: its code change risk analysis comments on a PR with the operational risk of the change. It comments; you still decide.
 
 ### Step 13. Check what the agent did
 
@@ -674,7 +674,7 @@ Set a budget alert in Billing and Cost Management before you try Step 11.
 | Anomaly alarm fires all the time | The band is too narrow or the model learned from too little data. Raise the threshold from 2 to 3, use 3 out of 3 datapoints, or exclude test periods with Edit model. |
 | Anomaly alarm never fires during a real problem | The problem became "normal" in training, or the band is too wide. Exclude bad periods from the model and keep a static alarm (lab-alb-target-5xx) beside it. |
 | Log Anomalies page is empty | Wait 15 minutes after creating the detector, and make sure new lines are arriving in /lab/nginx/access (aws logs tail). |
-| Query generator is missing | Check that the console is on Asia Pacific (Mumbai) and that your user has permission for CloudWatch Logs query generation; with AdministratorAccess it is allowed. |
+| Generate query button is missing | Check that the console is on Asia Pacific (Mumbai) and that your user has permission for CloudWatch Logs query generation; with AdministratorAccess it is allowed. |
 | Composite alarm never changes | An alarm name in the rule is misspelled. Names are case-sensitive and must exist in the same Region. |
 | Investigate button missing or investigation fails to start | No investigation group yet, or its role lacks permissions. Create the group with the recommended role, or check that AIOpsAssistantPolicy is attached. |
 | Runbook fails at diagnose: InvalidInstanceId | app-private isn't a managed node. Check Fleet Manager in Systems Manager; see the Session Manager guide's troubleshooting. |
