@@ -9,6 +9,7 @@
 # Three-tier app on a single EC2 instance
 
 > 🎬 **[Open the visual lesson](https://devops-aws-handbooks.vercel.app/lessons/three-tier-one-server/)** (animated diagrams)\
+> ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/three-tier-one-server/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 6 of 6** in Phase 2: Run a website on EC2\
 > **Know first:** Nginx and Session Manager.\
 > **Author:** Bayazid Hasan
@@ -781,7 +782,7 @@ Order to remember: security group, instance, data tier on localhost, app tier as
 
 ---
 
-Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/three-tier-one-server/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
+Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/three-tier-one-server/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/three-tier-one-server/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
 <!-- github-only -->
 

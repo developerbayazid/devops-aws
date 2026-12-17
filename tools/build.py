@@ -40,6 +40,11 @@ def lesson_url(guide):
     return f"{SITE}/lessons/{guide['lesson']}/" if guide["lesson"] else f"{SITE}/"
 
 
+def practice_url(guide):
+    """The website's quick-setup practice guide. It exists for every guide that has a lesson, under the same slug."""
+    return f"{SITE}/practice/{guide['lesson']}/" if guide["lesson"] else None
+
+
 # ---------------------------------------------------------------- docx parsing
 
 class Doc:
@@ -344,7 +349,11 @@ def build_guide(index, source):
     web = (f"🎬 **[Open the visual lesson]({lesson_url(guide)})** (animated diagrams)"
            if guide["lesson"] else
            f"🎬 **Visual lessons:** browse the [handbook website]({SITE}/)")
-    info = [web, f"**Guide {guide['num']} of {total}** in {phase['title']}"]
+    info = [web]
+    if practice_url(guide):
+        info.append(f"⚡ **[Quick setup: open the practice guide]({practice_url(guide)})** "
+                    "(the short steps for this topic; this page is the full A to Z guide)")
+    info.append(f"**Guide {guide['num']} of {total}** in {phase['title']}")
     if guide["know_first"]:
         info.append(f"**Know first:** {guide['know_first']}")
     if guide["hourly"]:
@@ -364,7 +373,9 @@ def build_guide(index, source):
         site_hidden("## Contents\n\n" + toc),
         body,
         "---",
-        f"Prefer pictures? [Open the handbook website]({lesson_url(guide)}). Found a mistake? "
+        f"Prefer pictures? [Open the handbook website]({lesson_url(guide)}). "
+        + (f"Want only the short steps? [Quick setup]({practice_url(guide)}). " if practice_url(guide) else "")
+        + f"Found a mistake? "
         f"See [Contributing]({rel(ROOT / 'CONTRIBUTING.md', page)}).",
         site_hidden(nav(index, page)),
     ]
@@ -375,7 +386,7 @@ def build_guide(index, source):
 
 def guide_rows(phase, start, docs_column=False):
     """A table of the guides in a phase. The root README also links the documentation site."""
-    head = ["#", "Guide"] + (["Documentation"] if docs_column else []) + ["Visual lesson"]
+    head = ["#", "Guide"] + (["Documentation"] if docs_column else []) + ["Visual lesson", "Quick setup"]
     rows = ["| " + " | ".join(head) + " |", "|" + " --- |" * len(head)]
     for g in phase["guides"]:
         name = f"[{g['title']}]({rel(guide_path(phase, g), start)})" if g["published"] else g["title"]
@@ -384,6 +395,7 @@ def guide_rows(phase, start, docs_column=False):
             url = f"{DOCS_SITE}/{phase['dir']}/{g['num']:02d}-{g['slug']}.html"
             row.append(f"[Read]({url})" if g["published"] else "")
         row.append(f"[Watch]({lesson_url(g)})" if g["lesson"] else f"[Website]({SITE}/)")
+        row.append(f"[Practice]({practice_url(g)})" if practice_url(g) else "–")
         rows.append("| " + " | ".join(row) + " |")
     return "\n".join(rows)
 
@@ -400,7 +412,7 @@ def build_indexes():
             links.append(f"[{PHASES[i + 1]['title']} →](../{PHASES[i + 1]['dir']}/README.md)")
         page.write_text("\n\n".join([
             " · ".join(links), f"# {phase['title']}", phase["goal"], guide_rows(phase, page),
-            f"Visual lessons with diagrams: [handbook website]({SITE}/).",
+            f"Visual lessons with diagrams and quick-setup practice guides: [handbook website]({SITE}/).",
         ]) + "\n", encoding="utf-8", newline="\n")
     readme = ROOT / "README.md"
     roadmap = []

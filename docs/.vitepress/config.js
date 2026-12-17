@@ -104,6 +104,7 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: 'Guides', link: '/00-start-here/' },
+      { text: 'Quick setup', link: `${data.site}/practice/` },
       { text: 'Visual lessons', link: `${data.site}/` },
     ],
     sidebar,

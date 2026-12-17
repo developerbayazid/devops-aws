@@ -8,3 +8,4 @@
 - Published Phases 2 to 11: the handbook is complete, with all 40 guides.
 - Added page descriptions, social meta tags, canonical links and a sitemap to the site.
 - Documentation site: shell commands appear in a terminal window, files and code in an editor window with line numbers.
+- Linked the quick-setup practice guides from the website: a line at the top of each guide, a Quick setup column in every table, a navigation link and a home page card.

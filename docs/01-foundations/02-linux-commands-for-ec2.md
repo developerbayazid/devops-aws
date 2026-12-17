@@ -9,6 +9,7 @@
 # Linux commands for AWS EC2 servers
 
 > 🎬 **[Open the visual lesson](https://devops-aws-handbooks.vercel.app/lessons/linux-commands/)** (animated diagrams)\
+> ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/linux-commands/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 2 of 3** in Phase 1: Foundations\
 > **Know first:** The EC2 part of the study guide, so you have a server to practise on.\
 > **Author:** Bayazid Hasan
@@ -573,7 +574,7 @@ Save this as /etc/logrotate.d/myapp to keep 14 days of compressed logs:
 
 ---
 
-Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/linux-commands/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
+Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/linux-commands/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/linux-commands/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
 <!-- github-only -->
 

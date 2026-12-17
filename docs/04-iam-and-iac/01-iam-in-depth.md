@@ -9,6 +9,7 @@
 # AWS IAM in depth
 
 > 🎬 **[Open the visual lesson](https://devops-aws-handbooks.vercel.app/lessons/iam-in-depth/)** (animated diagrams)\
+> ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/iam-in-depth/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 1 of 3** in Phase 4: IAM and infrastructure as code\
 > **Know first:** The IAM basics from the study guide and Session Manager.\
 > **Author:** Bayazid Hasan
@@ -673,7 +674,7 @@ Order to remember: explicit deny first, then the ceilings (SCP, RCP, boundary, s
 
 ---
 
-Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/iam-in-depth/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
+Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/iam-in-depth/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/iam-in-depth/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
 <!-- github-only -->
 

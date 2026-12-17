@@ -9,6 +9,7 @@
 # ElastiCache
 
 > 🎬 **[Open the visual lesson](https://devops-aws-handbooks.vercel.app/lessons/elasticache/)** (animated diagrams)\
+> ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/elasticache/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 5 of 7** in Phase 3: Storage, databases and monitoring\
 > **Know first:** RDS.\
 > **Cost warning:** this lab has resources that bill by the hour. Do the clean-up the same day.\
@@ -505,7 +506,7 @@ DBSIZE
 
 ---
 
-Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/elasticache/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
+Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/elasticache/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/elasticache/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
 <!-- github-only -->
 

@@ -9,6 +9,7 @@
 # Billing alerts and cost control on AWS
 
 > 🎬 **[Open the visual lesson](https://devops-aws-handbooks.vercel.app/lessons/billing-alerts/)** (animated diagrams)\
+> ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/billing-alerts/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 1 of 3** in Phase 1: Foundations\
 > **Know first:** Nothing beyond having an AWS account.\
 > **Author:** Bayazid Hasan
@@ -368,7 +369,7 @@ You can keep the free parts (lab-vpc, subnets, route tables, security groups, la
 
 ---
 
-Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/billing-alerts/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
+Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/billing-alerts/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/billing-alerts/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
 <!-- github-only -->
 

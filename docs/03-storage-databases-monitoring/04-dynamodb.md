@@ -9,6 +9,7 @@
 # DynamoDB
 
 > 🎬 **[Open the visual lesson](https://devops-aws-handbooks.vercel.app/lessons/dynamodb/)** (animated diagrams)\
+> ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/dynamodb/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 4 of 7** in Phase 3: Storage, databases and monitoring\
 > **Know first:** The IAM basics from the study guide.\
 > **Author:** Bayazid Hasan
@@ -966,7 +967,7 @@ aws ec2 delete-vpc-endpoints --vpc-endpoint-ids vpce-0123456789abcdef0
 
 ---
 
-Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/dynamodb/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
+Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/dynamodb/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/dynamodb/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
 <!-- github-only -->
 

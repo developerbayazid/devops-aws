@@ -9,6 +9,7 @@
 # Bash scripting and Git
 
 > 🎬 **[Open the visual lesson](https://devops-aws-handbooks.vercel.app/lessons/bash-and-git/)** (animated diagrams)\
+> ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/bash-and-git/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 3 of 3** in Phase 1: Foundations\
 > **Know first:** Linux commands.\
 > **Author:** Bayazid Hasan
@@ -1122,7 +1123,7 @@ Name branches by type: `feature/...`, `fix/...`, `docs/...`. Keep `main` always 
 
 ---
 
-Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/bash-and-git/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
+Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/bash-and-git/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/bash-and-git/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
 <!-- github-only -->
 

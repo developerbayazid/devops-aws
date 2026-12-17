@@ -9,6 +9,7 @@
 # Application Load Balancer setup
 
 > 🎬 **[Open the visual lesson](https://devops-aws-handbooks.vercel.app/lessons/load-balancer/)** (animated diagrams)\
+> ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/load-balancer/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 5 of 6** in Phase 2: Run a website on EC2\
 > **Know first:** Nginx, Route 53 and SSL.\
 > **Cost warning:** this lab has resources that bill by the hour. Do the clean-up the same day.\
@@ -374,7 +375,7 @@ For general Linux commands on the servers, see your Linux commands for AWS serve
 
 ---
 
-Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/load-balancer/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
+Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/load-balancer/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/load-balancer/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
 <!-- github-only -->
 

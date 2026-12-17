@@ -9,6 +9,7 @@
 # AWS Backup and snapshots
 
 > 🎬 **[Open the visual lesson](https://devops-aws-handbooks.vercel.app/lessons/aws-backup/)** (animated diagrams)\
+> ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/aws-backup/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 6 of 7** in Phase 3: Storage, databases and monitoring\
 > **Know first:** RDS.\
 > **Author:** Bayazid Hasan
@@ -550,7 +551,7 @@ Order to remember: decide RPO and RTO, tag the resources, build the vault and th
 
 ---
 
-Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/aws-backup/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
+Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/aws-backup/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/aws-backup/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
 <!-- github-only -->
 

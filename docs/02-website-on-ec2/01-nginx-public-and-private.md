@@ -9,6 +9,7 @@
 # Nginx on public and private servers
 
 > 🎬 **[Open the visual lesson](https://devops-aws-handbooks.vercel.app/lessons/nginx-public-private/)** (animated diagrams)\
+> ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/nginx-public-private/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 1 of 6** in Phase 2: Run a website on EC2\
 > **Know first:** Linux commands and the lab from the study guide.\
 > **Cost warning:** this lab has resources that bill by the hour. Do the clean-up the same day.\
@@ -486,7 +487,7 @@ Order to remember: security group, install, check locally, test from the laptop,
 
 ---
 
-Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/nginx-public-private/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
+Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/nginx-public-private/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/nginx-public-private/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
 <!-- github-only -->
 

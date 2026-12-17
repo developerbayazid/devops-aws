@@ -9,6 +9,7 @@
 # Route 53 setup guide
 
 > 🎬 **[Open the visual lesson](https://devops-aws-handbooks.vercel.app/lessons/route-53-domain/)** (animated diagrams)\
+> ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/route-53-domain/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 3 of 6** in Phase 2: Run a website on EC2\
 > **Know first:** A running Nginx site, and a domain name.\
 > **Author:** Bayazid Hasan
@@ -299,7 +300,7 @@ For a small lab with one domain, the Route 53 part is usually under $1 a month p
 
 ---
 
-Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/route-53-domain/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
+Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/route-53-domain/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/route-53-domain/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
 <!-- github-only -->
 

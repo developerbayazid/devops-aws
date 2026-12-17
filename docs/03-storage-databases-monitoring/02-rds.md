@@ -9,6 +9,7 @@
 # RDS
 
 > 🎬 **[Open the visual lesson](https://devops-aws-handbooks.vercel.app/lessons/rds/)** (animated diagrams)\
+> ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/rds/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 2 of 7** in Phase 3: Storage, databases and monitoring\
 > **Know first:** The three-tier app.\
 > **Cost warning:** this lab has resources that bill by the hour. Do the clean-up the same day.\
@@ -477,7 +478,7 @@ These topics have their own guides, so this one only touches them:
 
 ---
 
-Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/rds/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
+Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/rds/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/rds/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
 <!-- github-only -->
 

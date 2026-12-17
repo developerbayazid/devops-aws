@@ -8,6 +8,7 @@ The AWS and DevOps Handbook by Bayazid Hasan: an open source, step-by-step learn
 
 - This repository: the full, detailed guides (Markdown, English).
 - Website: https://devops-aws-handbooks.vercel.app/ — short visual lessons built from the same source documents. Link to it from every page.
+- Quick setup: the website also has short practice guides at `/practice/<lesson>/`, one for every guide that has a `lesson` in `tools/guides.json` (same slug). `tools/build.py` links them from each guide, phase index and the README. Guides say they are the full A to Z; the practice guides are for readers who want only the steps.
 - Source of truth: the author's Google Docs. `tools/guides.json` lists each one by document ID.
 
 ## Layout
@@ -28,7 +29,7 @@ The order of `tools/guides.json` is the reading order. All 40 guides, Step 0 and
 ## How to publish or update guides
 
 1. Export each changed document from Google Drive as `.docx`, named `<document-id>.docx`, into a folder outside the repository. Export the documents of published phases too: the build regenerates every published page.
-2. If the website has a lesson for the guide, set `lesson` in `tools/guides.json`.
+2. If the website has a lesson for the guide, set `lesson` in `tools/guides.json`. Check that `/practice/<lesson>/` exists too; the build links it as the quick setup.
 - A new guide also needs an entry in `tools/seo.json`: a unique title and a full-sentence description of what the reader learns.
 3. Set `published` to `true` and fill in `know_first` from the reading-order document.
 4. `python tools/build.py <export-folder>`

@@ -9,6 +9,7 @@
 # AWS networking and EC2 study guide
 
 > 🎬 **[Open the visual lesson](https://devops-aws-handbooks.vercel.app/lessons/vpc-and-ec2/)** (animated diagrams)\
+> ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/vpc-and-ec2/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 1 of 2** in Step 0: Start here\
 > **Know first:** An AWS account. Nothing else.\
 > **Cost warning:** this lab has resources that bill by the hour. Do the clean-up the same day.\
@@ -1536,7 +1537,7 @@ Prices and limits were checked against AWS pages on 14 December 2026:
 
 ---
 
-Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/vpc-and-ec2/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
+Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/vpc-and-ec2/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/vpc-and-ec2/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
 <!-- github-only -->
 

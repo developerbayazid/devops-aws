@@ -9,6 +9,7 @@
 # Terraform on AWS
 
 > 🎬 **[Open the visual lesson](https://devops-aws-handbooks.vercel.app/lessons/terraform/)** (animated diagrams)\
+> ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/terraform/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 2 of 3** in Phase 4: IAM and infrastructure as code\
 > **Know first:** The lab from the study guide, IAM in depth and Git.\
 > **Author:** Bayazid Hasan
@@ -1152,7 +1153,7 @@ Order to remember: versions and provider, network, security groups, IAM, servers
 
 ---
 
-Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/terraform/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
+Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/terraform/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/terraform/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
 <!-- github-only -->
 

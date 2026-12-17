@@ -9,6 +9,7 @@
 # AWS Session Manager: zero-trust access to EC2
 
 > 🎬 **[Open the visual lesson](https://devops-aws-handbooks.vercel.app/lessons/session-manager/)** (animated diagrams)\
+> ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/session-manager/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 2 of 6** in Phase 2: Run a website on EC2\
 > **Know first:** The Nginx guide and the IAM basics from the study guide.\
 > **Author:** Bayazid Hasan
@@ -600,7 +601,7 @@ This guide covers admin access only. Separate guides cover installing Nginx, add
 
 ---
 
-Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/session-manager/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
+Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/session-manager/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/session-manager/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
 <!-- github-only -->
 

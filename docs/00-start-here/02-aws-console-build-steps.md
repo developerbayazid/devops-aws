@@ -9,6 +9,7 @@
 # AWS console build steps: IAM to EC2
 
 > 🎬 **[Open the visual lesson](https://devops-aws-handbooks.vercel.app/lessons/account-setup/)** (animated diagrams)\
+> ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/account-setup/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 2 of 2** in Step 0: Start here\
 > **Know first:** Read alongside the study guide.\
 > **Cost warning:** this lab has resources that bill by the hour. Do the clean-up the same day.\
@@ -255,7 +256,7 @@ More detail in the study guide: section 13, "Install Nginx", and section 14, "Ma
 
 ---
 
-Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/account-setup/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
+Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/account-setup/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/account-setup/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
 <!-- github-only -->
 
