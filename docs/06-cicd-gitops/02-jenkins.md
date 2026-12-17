@@ -394,11 +394,11 @@ pipeline {
     stage('Test') {
       when { expression { params.IMAGE_TAG_OVERRIDE == '' } }
       steps {
-        // Runs npm in a Node.js 24 container, as your own user, so files stay yours
+        // Runs npm in a Node.js 26 container, as your own user, so files stay yours
         sh '''
           docker run --rm -u "$(id -u):$(id -g)" \
             -e npm_config_cache=/tmp/.npm \
-            -v "$PWD":/app -w /app node:24 \
+            -v "$PWD":/app -w /app node:26 \
             sh -c "npm ci && npm run lint && npm test"
         '''
       }
@@ -521,7 +521,7 @@ EOF
 - **options:** timestamps() adds a time to each log line (Timestamper plugin), disableConcurrentBuilds() stops two deploys from replacing the container at the same time, buildDiscarder keeps the last 20 builds so the disk doesn't fill, and timeout stops a stuck build.
 - **parameters:** IMAGE_TAG_OVERRIDE gives the job a Build with Parameters button for rollbacks (Step 13). Jenkins learns the parameters on the first run, so the first build of a new job always runs with the defaults.
 - **environment:** fixed settings for every stage. They are environment variables inside sh steps.
-- **Test** runs lint and tests in the official node:24 image, so jenkins-private doesn't need Node.js. -u runs npm as the jenkins user, so node_modules is not owned by root and Jenkins can clean the workspace later. It is skipped for a rollback.
+- **Test** runs lint and tests in the official node:26 image, so jenkins-private doesn't need Node.js. -u runs npm as the jenkins user, so node_modules is not owned by root and Jenkins can clean the workspace later. It is skipped for a rollback.
 - **Set image tag** uses the first 12 characters of the Git commit ID, the same tag style as your GitHub Actions guide. Your ECR repository is Immutable, so a tag always points to one commit. It works out the account ID from jenkins-role.
 - **Build and push** logs in to ECR, skips the build if the tag is already there (for example when you rebuild an old commit), and fails if a rollback tag doesn't exist. linux/amd64 matches t3 servers; use linux/arm64 if app-private is a Graviton (t4g) server.
 - **Approve** pauses until you click Deploy in Jenkins. While it waits, it holds an executor. Delete the stage when you trust the pipeline.
@@ -691,7 +691,7 @@ agent {
       spec:
         containers:
         - name: node
-          image: node:24
+          image: node:26
           command: ["sleep"]
           args: ["infinity"]
     '''

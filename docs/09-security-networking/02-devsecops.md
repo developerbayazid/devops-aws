@@ -270,7 +270,7 @@ docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:lates
   image --severity HIGH,CRITICAL --ignore-unfixed myapp:scan
 ```
 
---ignore-unfixed hides vulnerabilities that have no fixed version yet, because you can't act on them. Fix the rest by moving to a newer base image (for example the newest node:24-slim tag), running npm update, or rebuilding so the base image's patched packages come in.
+--ignore-unfixed hides vulnerabilities that have no fixed version yet, because you can't act on them. Fix the rest by moving to a newer base image (for example the newest node:26-slim tag), running npm update, or rebuilding so the base image's patched packages come in.
 
 **5.4** Scan before the image reaches ECR. In deploy.yml (CI/CD guide, Step 11), replace the Build and push step in the build job with these three steps. The image is built and loaded on the runner, scanned, and pushed only if the scan passes:
 
@@ -405,7 +405,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
       - run: npm ci --ignore-scripts
       - run: npm audit --omit=dev --audit-level=high
 

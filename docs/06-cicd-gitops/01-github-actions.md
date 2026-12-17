@@ -81,7 +81,7 @@ Expressions are written with a dollar sign and double curly braces, for example 
 - The lab from your study guide: lab-vpc, app-private in private-subnet-1a with EC2-SSM-Role, the NAT gateway, and lab-alb with web-tg (health check path /health), as in your load balancer guide.
 - The Docker guide done up to Part D: the ECR repository myapp (tag mutability Immutable), and Docker plus the AWS CLI installed on app-private.
 - EC2-SSM-Role has AmazonSSMManagedInstanceCore and AmazonEC2ContainerRegistryReadOnly, so app-private can take Run Command and pull from ECR.
-- A GitHub account, git on your laptop, and Node.js 24 if you want to run the tests locally.
+- A GitHub account, git on your laptop, and Node.js 26 if you want to run the tests locally.
 - The AWS CLI on your laptop signed in as bayazid-admin (only for the test commands in this guide).
 
 ### 4. The plan
@@ -182,7 +182,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
           cache: npm # reuses downloaded packages between runs
       - run: npm ci
       - run: npm run lint
@@ -466,7 +466,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
           cache: npm
       - run: npm ci
       - run: npm run lint

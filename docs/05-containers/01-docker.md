@@ -55,7 +55,7 @@ This guide takes you from installing Docker on an EC2 server to running your own
 - **Load balancer (from the load balancer guide):** lab-alb with security group alb-sg, target group web-tg with health check path /health, targets in web-target-sg
 - **AWS account ID in the examples:** 123456789012. Replace it with yours everywhere.
 
-Commands are given for Ubuntu 24.04 and Amazon Linux 2023. Kubernetes, ECS and EKS are kept for separate guides.
+Commands are given for Ubuntu 24.04 and Amazon Linux 2023. Kubernetes, ECS and EKS have their own guides: [Kubernetes basics](02-kubernetes-basics.md) and [ECS and EKS](03-ecs-and-eks.md).
 
 ### 1. What containers are
 
@@ -306,7 +306,7 @@ http.createServer((req, res) => {
 **5.3 Dockerfile:**
 
 ```dockerfile
-FROM node:24-alpine
+FROM node:26-alpine
 WORKDIR /app
 ENV NODE_ENV=production
 
@@ -366,20 +366,20 @@ Then the Dockerfile:
 
 ```dockerfile
 # Stage 1: install dependencies
-FROM node:24-alpine AS deps
+FROM node:26-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
 # Stage 2: build the app
-FROM node:24-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
 
 # Stage 3: small image that only runs the app
-FROM node:24-alpine AS runner
+FROM node:26-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
 COPY --from=builder --chown=node:node /app/public ./public
@@ -395,7 +395,7 @@ If your project has no public folder, delete that COPY line, or the build fails.
 **6.2 React or Vite app served by Nginx:**
 
 ```dockerfile
-FROM node:24-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
@@ -623,10 +623,20 @@ By default Docker keeps every line a container prints, in files that grow foreve
 
 ```bash
 sudo nano /etc/docker/daemon.json
+```
+
+Put this in the file:
+
+```json
 {
   "log-driver": "json-file",
   "log-opts": { "max-size": "10m", "max-file": "3" }
 }
+```
+
+Then restart Docker:
+
+```bash
 sudo systemctl restart docker
 ```
 
@@ -637,15 +647,15 @@ The limit applies to containers created after the restart, so recreate existing 
 ### 14. Security tips
 
 - **Run as a non-root user.** Add a USER line to every Dockerfile (USER node in Node images; for other images create a user with adduser).
-- **Use small, official base images.** Alpine or slim variants (node:24-alpine, nginx:alpine, python:3.13-slim) have fewer packages and fewer security holes.
-- **Pin versions.** Use node:24-alpine, not node:latest, so a rebuild does not change your runtime by surprise.
+- **Use small, official base images.** Alpine or slim variants (node:26-alpine, nginx:alpine, python:3.13-slim) have fewer packages and fewer security holes.
+- **Pin versions.** Use node:26-alpine, not node:latest, so a rebuild does not change your runtime by surprise.
 - **Keep secrets out of images.** No .env, keys or passwords in COPY or ENV lines. Pass them at run time with --env-file, or read them from AWS Systems Manager Parameter Store or Secrets Manager.
 - **Publish only what must be public.** Never publish database ports. Use -p 127.0.0.1:PORT:PORT for anything only the server itself needs. Docker's published ports skip the server's own firewall (ufw), so your security groups are what protects them.
 - **Scan images.** Keep scan on push turned on in ECR and fix critical findings by updating the base image and rebuilding.
 - **Rebuild regularly.** Base images get security fixes. Rebuild and redeploy at least monthly.
 - **Limit resources.** --memory and --cpus stop one container from taking down the whole server.
 - **Keep the docker group small.** It gives root access to the server.
-- **Pull through ECR.** Docker Hub limits anonymous pulls, and servers behind one NAT share that limit. Official images are also on ECR Public, for example public.ecr.aws/docker/library/node:24-alpine.
+- **Pull through ECR.** Docker Hub limits anonymous pulls, and servers behind one NAT share that limit. Official images are also on ECR Public, for example public.ecr.aws/docker/library/node:26-alpine.
 
 ### 15. Clean-up
 
@@ -711,7 +721,7 @@ These topics have their own guides, so this one only touches them:
 - **Session Manager:** connecting to app-private without SSH.
 - **SSL and Route 53:** HTTPS and a domain in front of the load balancer.
 - **Linux commands for AWS servers:** files, services, disk space and logs on the host.
-- **Kubernetes, ECS and EKS:** running containers on a managed service instead of on your own EC2 servers. Kept for separate guides.
+- **Kubernetes, ECS and EKS:** running containers on a managed service instead of on your own EC2 servers. See [Kubernetes basics](02-kubernetes-basics.md) and [ECS and EKS](03-ecs-and-eks.md).
 
 ### 18. Quick reference
 

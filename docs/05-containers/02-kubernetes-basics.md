@@ -1025,7 +1025,7 @@ Everything above works on EKS unchanged: the same YAML, the same kubectl and Hel
 - **Images:** store them in Amazon ECR.
 - **Pod permissions:** EKS Pod Identity (or IRSA) gives a pod an IAM role, so no AWS keys go into Secrets.
 
-The ECS and EKS guide comes next in this series. Before it, make sure you can do Part C from memory: that is the core skill.
+The [ECS and EKS guide](03-ecs-and-eks.md) comes next in this series. Before it, make sure you can do Part C from memory: that is the core skill.
 
 ### Related guides
 

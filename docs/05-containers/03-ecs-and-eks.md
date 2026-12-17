@@ -468,7 +468,7 @@ eksctl create cluster -f lab-eks.yaml
 
 This takes about 15 to 20 minutes. eksctl creates CloudFormation stacks for the control plane and the node group, the IAM roles, the add-ons, and writes the cluster into ~/.kube/config. privateNetworking: true keeps the nodes in the private subnets with no public IPs; they reach the internet through lab-nat.
 
-Why t3.medium: each node can hold only a limited number of pods, set by how many IP addresses its network cards get (about 17 on t3.medium). t3.micro nodes fill up with system pods alone.
+Why t3.medium: each node can hold only a limited number of pods, set by how many IP addresses its network cards get (a t3.medium holds a small number, roughly 17; see the [EKS max pods list](https://github.com/awslabs/amazon-eks-ami/blob/main/templates/shared/runtime/eni-max-pods.txt)). t3.micro nodes fill up with system pods alone.
 
 ### Step 17. Connect with kubectl and give access to others
 
@@ -699,7 +699,7 @@ kubectl -n myapp autoscale deployment myapp --cpu-percent=60 --min=2 --max=6
 kubectl -n myapp get hpa -w
 ```
 
-**23.2 Nodes (Karpenter).** When pods do not fit on ng-1, Karpenter launches a right-sized EC2 instance for them in seconds and removes nodes that are empty or underused. Install it by following Getting Started with Karpenter on karpenter.sh for an existing cluster (it creates the node IAM role, an SQS queue for spot interruptions, a Pod Identity association and the Helm release). When I checked on December 15, 2026 the guide used Karpenter 1.15.4 with Kubernetes 1.36. Then give it a NodePool and an EC2NodeClass that fit the lab:
+**23.2 Nodes (Karpenter).** When pods do not fit on ng-1, Karpenter launches a right-sized EC2 instance for them in seconds and removes nodes that are empty or underused. Install it by following Getting Started with Karpenter on karpenter.sh for an existing cluster (it creates the node IAM role, an SQS queue for spot interruptions, a Pod Identity association and the Helm release). Use the Karpenter and Kubernetes versions that guide shows. Then give it a NodePool and an EC2NodeClass that fit the lab:
 
 ```yaml
 apiVersion: karpenter.sh/v1
