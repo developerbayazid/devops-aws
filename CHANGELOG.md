@@ -15,3 +15,5 @@
 - Code blocks: files and commands are in separate blocks; files that were split into pieces are joined; about 220 blocks got a language label.
 - GitHub Actions: current action versions; the new GitHub OIDC `sub` format for repositories created after 15 July 2026 is explained.
 - Prometheus alert text uses the documented `$labels` and `$value` templating.
+- Audit fixes for every phase: Session Manager and ACM wording, Route 53 and ALB cost notes, Terraform apt line and `user_data` behaviour, Node 26 base images, Powertools layer version, Trivy advisory details, Inspector ECR scan window, WAF capacity wording, SRE and finops claims, and AIOps and MLOps dates and Region statements that could not be verified.
+- Removed or softened statements that could not be checked against an official AWS page.
