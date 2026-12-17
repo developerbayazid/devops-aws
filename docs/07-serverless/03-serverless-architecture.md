@@ -151,7 +151,7 @@ sudo /tmp/sam-installation/install
 sam --version
 ```
 
-On macOS use the .pkg installer from the SAM CLI install page in the AWS docs, or brew install aws-sam-cli. On Windows use the .msi installer. In December 2026 the current release line is 1.166.x; any recent version works for this guide.
+On macOS use the .pkg installer from the SAM CLI install page in the AWS docs, or brew install aws-sam-cli. On Windows use the .msi installer. Any recent version works for this guide.
 
 **1.3** Python 3.14: python3.14 --version. sam build uses your local Python to install packages, so it must match the runtime. If you can't install 3.14, add --use-container to sam build and it builds inside an AWS build image instead.
 
@@ -222,7 +222,7 @@ Globals:
     LoggingConfig:
       LogFormat: JSON
     Layers:
-      - !Sub arn:aws:lambda:${AWS::Region}:017000801446:layer:AWSLambdaPowertoolsPythonV3-python314-arm64:45
+      - !Sub arn:aws:lambda:${AWS::Region}:017000801446:layer:AWSLambdaPowertoolsPythonV3-python314-arm64:46
     Environment:
       Variables:
         TABLE_NAME: !Ref OrdersTable
@@ -570,7 +570,7 @@ Outputs:
 What each block does:
 
 - **Globals:** settings every function shares: Python 3.14 on arm64 (Graviton, cheaper per millisecond than x86), JSON logs, X-Ray tracing, the Powertools layer and the table name. A function can override any of them, as DailyReportFunction does with Timeout.
-- **The Powertools layer ARN** is the one AWS publishes for ap-south-1, arm64, Python 3.14, version 45 (checked December 15, 2026). The getting-started page of Powertools for AWS Lambda (Python) lists the newest version; bump the number at the end to upgrade.
+- **The Powertools layer ARN** is the one AWS publishes for ap-south-1, arm64, Python 3.14, version 46. The getting-started page of Powertools for AWS Lambda (Python) lists the newest version for your Region; change the number at the end to upgrade.
 - **OrdersTable:** one DynamoDB table, on-demand. Orders are stored as pk = USER#\<user id\> and sk = ORDER#\<order id\>, so one Query returns all orders of one user. Your DynamoDB guide explains this key design.
 - **OrdersBus, the rule and EmailQueue:** the fan-out. The rule sends every OrderPlaced event to the queue; the queue policy lets only that rule send to it. After 3 failed tries a message moves to the dead-letter queue.
 - **UserPool, client, domain and branding:** Cognito sign-in. The client is a public client (no secret), because a browser can't keep a secret; PKCE protects the code instead. ManagedLoginVersion 2 turns on managed login, and ManagedLoginStyle gives the client the default look. Managed login needs the Essentials or Plus plan; Essentials is the default for new user pools.
@@ -935,7 +935,7 @@ Now the state machine. Create statemachine/order.asl.json. It uses JSONata, the 
 - **MarkPaid and MarkFailed** call DynamoDB directly (an AWS SDK service integration), so no Lambda is needed just to write one item. Fewer functions means less code, fewer cold starts and lower cost.
 - **Standard vs Express:** Standard workflows keep a full visual history of every run and can run for up to a year; Express workflows are for high-volume, short runs (up to 5 minutes) and are billed differently. Use Standard while learning.
 
-Newer option: Lambda durable functions (available in Mumbai, Python 3.13 and 3.14) let you write a multi-step workflow as ordinary code with checkpoints, inside one function. Step Functions is still the better choice when you want to see each run as a diagram and wire AWS services without code.
+Newer option: Lambda durable functions (check the Lambda documentation for the Regions and runtimes they support) let you write a multi-step workflow as ordinary code with checkpoints, inside one function. Step Functions is still the better choice when you want to see each run as a diagram and wire AWS services without code.
 
 ### Step 7. The scheduled job
 
@@ -1575,7 +1575,7 @@ Most of these have a free tier or free monthly amount, so a lab like this usuall
 
 Limits that shape the design:
 
-- **HTTP API** waits at most 30 seconds for the integration and takes up to 10 MB per request. Anything slower belongs in the background (queue or workflow), with the API returning at once, as POST /orders does.
+- **HTTP API** waits at most 30 seconds for the integration and takes up to 10 MB per request (see the [API Gateway quotas](https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html)). Anything slower belongs in the background (queue or workflow), with the API returning at once, as POST /orders does.
 - **Lambda** has a maximum run time, memory size and payload size per invocation (your Lambda guide lists the current values). Long jobs go to Step Functions or ECS.
 - **DynamoDB** items are at most 400 KB; store files in S3 and keep the S3 key in the item.
 - **Step Functions** passes at most 256 KiB of data between states; pass IDs, not whole documents.

@@ -53,7 +53,7 @@ This guide builds Lambda functions in your lab in Asia Pacific (Mumbai), **ap-so
 
 Names used in this guide: role **lab-lambda-role**, functions **hello-lab**, **s3-logger**, **nightly-job** and **vpc-check**, security group **lambda-sg**, layer **lab-utils**, ECR repository **hello-lab-image**. The account ID **123456789012** is a placeholder: use your own.
 
-Runtimes checked on AWS's Lambda runtimes page on December 15, 2026: the newest Python runtime is **python3.15** and the newest Node.js runtime is **nodejs26.x**, both on Amazon Linux 2023. This guide uses **python3.14**, which is supported until June 2029. Amazon Linux 2 reached end of life on June 30, 2026, so pick runtimes marked Amazon Linux 2023. AWS's documentation now calls these functions "Event Functions", so the console may show that name.
+Runtimes checked on AWS's Lambda runtimes page on December 15, 2026: the newest Python runtime is **python3.15** and the newest Node.js runtime is **nodejs26.x**, both on Amazon Linux 2023. This guide uses **python3.14**, which AWS projects to support until June 2029 (see the runtimes page). Amazon Linux 2 reached end of life on June 30, 2026, so pick runtimes marked Amazon Linux 2023. AWS's documentation now calls these functions "Event Functions", so the console may show that name.
 
 Related guides: [CloudWatch monitoring](../03-storage-databases-monitoring/07-cloudwatch.md) for alarms and dashboards, [Secrets Manager](../03-storage-databases-monitoring/03-secrets-manager.md) for passwords and keys, [S3 and CloudFront](../03-storage-databases-monitoring/01-s3-and-cloudfront.md) for buckets, and [Docker](../05-containers/01-docker.md) for building images.
 
@@ -299,7 +299,7 @@ Use a separate bucket for this, not your website bucket. Example name: bayazid-l
 4. On s3-logger, click **Add trigger**, choose **S3**. **Bucket:** bayazid-lab-uploads-2026. **Event types:** All object create events. **Prefix:** uploads/. Tick the acknowledgement and click **Add**.
 5. Upload any file to uploads/ in the bucket, then check the s3-logger logs.
 
-```
+```python
 import urllib.parse
 import boto3
 
@@ -313,6 +313,11 @@ def lambda_handler(event, context):
         head = s3.head_object(Bucket=bucket, Key=key)
         print(f"New file s3://{bucket}/{key}, {head['ContentLength']} bytes, type {head.get('ContentType')}")
     return {"processed": len(event["Records"])}
+```
+
+Policy for the role:
+
+```json
 {
   "Version": "2012-10-17",
   "Statement": [

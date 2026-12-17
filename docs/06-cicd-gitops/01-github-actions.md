@@ -256,7 +256,7 @@ aws iam create-open-id-connect-provider \
   --client-id-list sts.amazonaws.com
 ```
 
-Older guides ask for a thumbprint. AWS no longer needs it for GitHub's provider; if your CLI version insists, check the IAM documentation for the current value.
+Older guides ask you to type a thumbprint. The console fills it in for you. AWS normally checks GitHub's certificate directly and uses the thumbprint only as a fallback ([IAM docs](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html)).
 
 ### Step 6. Create the deploy role
 

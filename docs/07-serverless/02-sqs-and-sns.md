@@ -387,7 +387,7 @@ aws sqs get-queue-attributes --region ap-south-1 \
 
 ### Step 11: Create a FIFO queue
 
-1. Create the DLQ first. A FIFO queue's DLQ must also be FIFO. **Create queue**, **Type:** FIFO, **Name:** lab-payments-dlq.fifo, retention 14 days, **Create queue**.
+1. Create the DLQ first. The dead-letter queue of a FIFO queue must also be a FIFO queue ([SQS dead-letter queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)). **Create queue**, **Type:** FIFO, **Name:** lab-payments-dlq.fifo, retention 14 days, **Create queue**.
 2. **Create queue**, **Type:** FIFO, **Name:** lab-payments.fifo.
 3. Tick **Content-based deduplication**. SQS then treats two messages with the same body, sent within 5 minutes, as one.
 4. **Visibility timeout:** 60 seconds. **Receive message wait time:** 20 seconds.
@@ -527,7 +527,7 @@ Instead of a worker on a server, Lambda can poll the queue for you and run a fun
 ### Step 18: Connect lab-orders to a Lambda function
 
 1. Stop the worker on app-private (sudo systemctl stop lab-worker). Lambda and the worker would otherwise compete for the same messages.
-2. Open **Lambda**, **Create function**, **Author from scratch**. **Name:** lab-orders-worker. **Runtime:** the newest Python 3 version on the list. Under **Execution role**, keep **Create a new role with basic Lambda permissions**. **Create function**.
+2. Open **Lambda**, **Create function**, **Author from scratch**. **Name:** lab-orders-worker. **Runtime:** Python 3.14. Under **Execution role**, keep **Create a new role with basic Lambda permissions**. **Create function**.
 3. Paste this code in lambda_function.py and click **Deploy**. It reports which messages failed, so only those are retried:
 
 ```
