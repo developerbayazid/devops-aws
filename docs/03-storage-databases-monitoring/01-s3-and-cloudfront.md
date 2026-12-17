@@ -513,6 +513,8 @@ aws s3 rb s3://bayazid-lab-site-2026 --force        # unversioned bucket: empty 
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/s3-cloudfront/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/s3-cloudfront/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: Three-tier app on a single EC2 instance](../02-website-on-ec2/06-three-tier-app.md) · [Phase index](README.md) · [Next: RDS →](02-rds.md)

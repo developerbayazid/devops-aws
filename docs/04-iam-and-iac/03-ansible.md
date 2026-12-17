@@ -996,6 +996,8 @@ Order to remember: tag the servers, check the inventory, test with ping, dry run
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/ansible/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/ansible/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: Terraform on AWS](02-terraform.md) · [Phase index](README.md) · [Next: Docker on AWS →](../05-containers/01-docker.md)

@@ -581,6 +581,8 @@ A web ACL can't be deleted while it is attached to anything, so detach first:
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: Site reliability engineering (SRE)](../08-observability-reliability/02-sre.md) · [Phase index](README.md) · [Next: DevSecOps →](02-devsecops.md)

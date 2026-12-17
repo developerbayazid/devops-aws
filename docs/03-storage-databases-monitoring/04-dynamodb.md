@@ -969,6 +969,8 @@ aws ec2 delete-vpc-endpoints --vpc-endpoint-ids vpce-0123456789abcdef0
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/dynamodb/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/dynamodb/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: Secrets Manager](03-secrets-manager.md) · [Phase index](README.md) · [Next: ElastiCache →](05-elasticache.md)

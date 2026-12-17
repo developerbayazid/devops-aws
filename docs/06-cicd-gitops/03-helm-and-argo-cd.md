@@ -1250,6 +1250,8 @@ argocd proj get lab
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: Jenkins](02-jenkins.md) · [Phase index](README.md) · [Next: AWS Lambda →](../07-serverless/01-lambda.md)

@@ -382,6 +382,8 @@ aws acm describe-certificate --certificate-arn ARN        # status and validatio
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/ssl-certificates/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/ssl-certificates/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: Route 53 setup guide](03-route-53.md) · [Phase index](README.md) · [Next: Application Load Balancer setup →](05-load-balancer.md)

@@ -882,6 +882,8 @@ Order to remember for ECS: roles, security group, cluster, task definition, targ
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: Kubernetes basics](02-kubernetes-basics.md) · [Phase index](README.md) · [Next: CI/CD with GitHub Actions →](../06-cicd-gitops/01-github-actions.md)

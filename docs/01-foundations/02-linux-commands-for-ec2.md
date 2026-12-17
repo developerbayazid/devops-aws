@@ -576,6 +576,8 @@ Save this as /etc/logrotate.d/myapp to keep 14 days of compressed logs:
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/linux-commands/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/linux-commands/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: Billing alerts and cost control on AWS](01-billing-alerts-and-cost-control.md) · [Phase index](README.md) · [Next: Bash scripting and Git →](03-bash-scripting-and-git.md)

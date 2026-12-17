@@ -921,6 +921,8 @@ sudo du -sh /var/lib/jenkins/* | sort -h | tail
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: CI/CD with GitHub Actions](01-github-actions.md) · [Phase index](README.md) · [Next: Helm and Argo CD on EKS →](03-helm-and-argo-cd.md)

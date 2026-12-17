@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 name: Check docs
 on: [push, pull_request]
 permissions:

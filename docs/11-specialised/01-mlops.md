@@ -1179,6 +1179,8 @@ Then, if you are done with the lab: delete the CloudWatch alarms (ml-api-latency
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: FinOps on AWS](../10-architecture-cost/02-finops.md) · [Phase index](README.md) · [Next: AIOps and agentic DevOps →](02-aiops-and-agentic-devops.md)

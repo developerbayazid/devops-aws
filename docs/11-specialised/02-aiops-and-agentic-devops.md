@@ -724,6 +724,8 @@ Order to remember: collect good telemetry, add anomaly alarms, group them into o
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: MLOps on AWS](01-mlops.md) · [Phase index](README.md)

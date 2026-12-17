@@ -738,6 +738,8 @@ Order to remember: install Docker, write a .dockerignore and Dockerfile, build a
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: Ansible on AWS](../04-iam-and-iac/03-ansible.md) · [Phase index](README.md) · [Next: Kubernetes basics →](02-kubernetes-basics.md)

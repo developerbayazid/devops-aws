@@ -1125,6 +1125,8 @@ Name branches by type: `feature/...`, `fix/...`, `docs/...`. Keep `main` always 
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/bash-and-git/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/bash-and-git/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: Linux commands for AWS EC2 servers](02-linux-commands-for-ec2.md) · [Phase index](README.md) · [Next: Nginx on public and private servers →](../02-website-on-ec2/01-nginx-public-and-private.md)

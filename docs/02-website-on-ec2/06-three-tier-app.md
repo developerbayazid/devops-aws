@@ -784,6 +784,8 @@ Order to remember: security group, instance, data tier on localhost, app tier as
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/three-tier-one-server/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/three-tier-one-server/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: Application Load Balancer setup](05-load-balancer.md) · [Phase index](README.md) · [Next: S3 and CloudFront →](../03-storage-databases-monitoring/01-s3-and-cloudfront.md)

@@ -371,6 +371,8 @@ You can keep the free parts (lab-vpc, subnets, route tables, security groups, la
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/billing-alerts/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/billing-alerts/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: AWS console build steps: IAM to EC2](../00-start-here/02-aws-console-build-steps.md) · [Phase index](README.md) · [Next: Linux commands for AWS EC2 servers →](02-linux-commands-for-ec2.md)

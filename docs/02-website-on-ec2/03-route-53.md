@@ -302,6 +302,8 @@ For a small lab with one domain, the Route 53 part is usually under $1 a month p
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/route-53-domain/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/route-53-domain/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: AWS Session Manager: zero-trust access to EC2](02-session-manager.md) · [Phase index](README.md) · [Next: SSL certificate setup →](04-ssl-certificates.md)

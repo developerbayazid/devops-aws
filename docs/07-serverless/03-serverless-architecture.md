@@ -1673,6 +1673,8 @@ Order to remember: design the flow (API, events, queue, workflow, schedule), wri
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: SQS and SNS](02-sqs-and-sns.md) · [Phase index](README.md) · [Next: Prometheus and Grafana →](../08-observability-reliability/01-prometheus-and-grafana.md)

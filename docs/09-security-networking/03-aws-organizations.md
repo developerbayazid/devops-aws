@@ -653,6 +653,8 @@ aws organizations delete-organization --profile mgmt
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: DevSecOps](02-devsecops.md) · [Phase index](README.md) · [Next: Advanced networking: peering, Transit Gateway, VPN and endpoints →](04-advanced-networking.md)

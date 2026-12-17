@@ -553,6 +553,8 @@ Order to remember: decide RPO and RTO, tag the resources, build the vault and th
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/aws-backup/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/aws-backup/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: ElastiCache](05-elasticache.md) · [Phase index](README.md) · [Next: CloudWatch monitoring →](07-cloudwatch.md)

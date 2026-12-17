@@ -377,6 +377,8 @@ For general Linux commands on the servers, see your Linux commands for AWS serve
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/load-balancer/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/load-balancer/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: SSL certificate setup](04-ssl-certificates.md) · [Phase index](README.md) · [Next: Three-tier app on a single EC2 instance →](06-three-tier-app.md)

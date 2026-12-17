@@ -9,3 +9,4 @@
 - Added page descriptions, social meta tags, canonical links and a sitemap to the site.
 - Documentation site: shell commands appear in a terminal window, files and code in an editor window with line numbers.
 - Linked the quick-setup practice guides from the website: a line at the top of each guide, a Quick setup column in every table, a navigation link and a home page card.
+- Added LICENSING.md (which license applies to which file, how to give credit) and a full CONTRIBUTING.md; both are also pages on the documentation site. Added a license line to every guide, SPDX headers, issue template config, CODEOWNERS and Dependabot.

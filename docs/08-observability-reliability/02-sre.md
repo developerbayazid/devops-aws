@@ -587,6 +587,8 @@ Order to remember: write the SLO down, measure it at the load balancer, alert on
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: Prometheus and Grafana](01-prometheus-and-grafana.md) · [Phase index](README.md) · [Next: AWS WAF and Shield →](../09-security-networking/01-waf-and-shield.md)

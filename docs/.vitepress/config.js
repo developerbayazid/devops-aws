@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import { readFileSync } from 'node:fs'
 import { posix } from 'node:path'
 import { defineConfig } from 'vitepress'
@@ -55,7 +56,7 @@ export default defineConfig({
   head: [['meta', { name: 'google-site-verification', content: 'JE3RGaJHieWPM0YbEef_RwHpwVwJu-yIB8l7WXenhJk' }]],
   transformPageData(pageData) {
     const [folder, file] = pageData.filePath.split('/')
-    const key = file === 'README.md' ? folder : file?.replace(/^\d\d-|\.md$/g, '')
+    const key = !file ? folder.replace(/\.md$/, '') : file === 'README.md' ? folder : file.replace(/^\d\d-|\.md$/g, '')
     const meta = seo[key]
     if (!meta) return
     pageData.title = meta.title
@@ -78,6 +79,23 @@ export default defineConfig({
   rewrites: { ':phase/README.md': ':phase/index.md' },
   vite: {
     plugins: [
+      {
+        // docs/contributing.md and docs/licensing.md show the root files, so there is one source for each.
+        name: 'include-root-files',
+        enforce: 'pre',
+        transform(code, id) {
+          const match = id.endsWith('.md') && code.match(/<!-- include: (\S+) -->/)
+          if (!match) return
+          const file = new URL(match[1], `file://${id}`)
+          const pages = { 'CONTRIBUTING.md': 'contributing', 'LICENSING.md': 'licensing' }
+          const text = readFileSync(file, 'utf8').replace(/\]\(([^)\s]+)\)/g, (all, href) => {
+            if (/^([a-z]+:|#)/i.test(href)) return all
+            const [path, hash = ''] = href.split('#')
+            return pages[path] ? `](${pages[path]}${hash && '#' + hash})` : `](${repo}/blob/main/${path}${hash && '#' + hash})`
+          })
+          return code.replace(match[0], text)
+        },
+      },
       {
         name: 'hide-github-only',
         enforce: 'pre',
@@ -105,6 +123,8 @@ export default defineConfig({
     nav: [
       { text: 'Guides', link: '/00-start-here/' },
       { text: 'Quick setup', link: `${data.site}/practice/` },
+      { text: 'Contribute', link: '/contributing' },
+      { text: 'License', link: '/licensing' },
       { text: 'Visual lessons', link: `${data.site}/` },
     ],
     sidebar,
@@ -112,6 +132,6 @@ export default defineConfig({
     search: { provider: 'local' },
     socialLinks: [{ icon: 'github', link: repo }],
     editLink: { pattern: `${repo}/edit/main/docs/:path`, text: 'Suggest a change on GitHub' },
-    footer: { message: 'Text: CC BY 4.0. Code: MIT.', copyright: 'Copyright © 2026 Bayazid Hasan' },
+    footer: { message: 'Text: CC BY 4.0. Code: MIT. <a href="/devops-aws/licensing">Licensing</a> · <a href="/devops-aws/contributing">Contributing</a>', copyright: 'Copyright © 2026 Bayazid Hasan' },
   },
 })

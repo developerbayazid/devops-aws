@@ -819,6 +819,8 @@ Order to remember: role and security groups, exporters on each server, Prometheu
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: Serverless architecture](../07-serverless/03-serverless-architecture.md) · [Phase index](README.md) · [Next: Site reliability engineering (SRE) →](02-sre.md)

@@ -1000,6 +1000,8 @@ The ECS and EKS guide comes next in this series. Before it, make sure you can do
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: Docker on AWS](01-docker.md) · [Phase index](README.md) · [Next: ECS and EKS →](03-ecs-and-eks.md)

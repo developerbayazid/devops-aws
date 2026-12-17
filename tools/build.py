@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Build the handbook pages from Word exports of the source documents.
 
 Usage: python tools/build.py SOURCE_DIR
@@ -377,6 +378,8 @@ def build_guide(index, source):
         + (f"Want only the short steps? [Quick setup]({practice_url(guide)}). " if practice_url(guide) else "")
         + f"Found a mistake? "
         f"See [Contributing]({rel(ROOT / 'CONTRIBUTING.md', page)}).",
+        f"License: text [CC BY 4.0]({rel(ROOT / 'LICENSE', page)}), commands and code "
+        f"[MIT]({rel(ROOT / 'LICENSE-CODE', page)}). See [Licensing]({rel(ROOT / 'LICENSING.md', page)}).",
         site_hidden(nav(index, page)),
     ]
     page.parent.mkdir(parents=True, exist_ok=True)

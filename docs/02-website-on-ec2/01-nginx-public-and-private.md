@@ -489,6 +489,8 @@ Order to remember: security group, install, check locally, test from the laptop,
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/nginx-public-private/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/nginx-public-private/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: Bash scripting and Git](../01-foundations/03-bash-scripting-and-git.md) · [Phase index](README.md) · [Next: AWS Session Manager: zero-trust access to EC2 →](02-session-manager.md)

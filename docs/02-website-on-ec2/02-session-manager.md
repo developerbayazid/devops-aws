@@ -603,6 +603,8 @@ This guide covers admin access only. Separate guides cover installing Nginx, add
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/session-manager/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/session-manager/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: Nginx on public and private servers](01-nginx-public-and-private.md) · [Phase index](README.md) · [Next: Route 53 setup guide →](03-route-53.md)

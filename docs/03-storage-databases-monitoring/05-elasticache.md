@@ -508,6 +508,8 @@ DBSIZE
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/elasticache/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/elasticache/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: DynamoDB](04-dynamodb.md) · [Phase index](README.md) · [Next: AWS Backup and snapshots →](06-aws-backup-and-snapshots.md)

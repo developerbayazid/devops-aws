@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Wraps code blocks in a terminal window (shell commands) or an editor window (files and code).
 // The guides are generated from Google Docs, so most blocks carry no language; the kind is detected here.
 

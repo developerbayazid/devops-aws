@@ -676,6 +676,8 @@ Order to remember: explicit deny first, then the ceilings (SCP, RCP, boundary, s
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/iam-in-depth/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/iam-in-depth/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: CloudWatch monitoring](../03-storage-databases-monitoring/07-cloudwatch.md) · [Phase index](README.md) · [Next: Terraform on AWS →](02-terraform.md)

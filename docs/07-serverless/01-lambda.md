@@ -600,6 +600,8 @@ No prices are quoted here; check the AWS Lambda pricing page for ap-south-1 befo
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: Helm and Argo CD on EKS](../06-cicd-gitops/03-helm-and-argo-cd.md) · [Phase index](README.md) · [Next: SQS and SNS →](02-sqs-and-sns.md)

@@ -644,6 +644,8 @@ The Cost Optimization pillar in your [Well-Architected Framework guide](01-well-
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: AWS Well-Architected Framework](01-well-architected.md) · [Phase index](README.md) · [Next: MLOps on AWS →](../11-specialised/01-mlops.md)

@@ -258,6 +258,8 @@ More detail in the study guide: section 13, "Install Nginx", and section 14, "Ma
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/account-setup/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/account-setup/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: AWS networking and EC2 study guide](01-aws-networking-and-ec2-study-guide.md) · [Phase index](README.md) · [Next: Billing alerts and cost control on AWS →](../01-foundations/01-billing-alerts-and-cost-control.md)

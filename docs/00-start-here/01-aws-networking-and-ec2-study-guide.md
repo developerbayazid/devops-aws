@@ -1539,6 +1539,8 @@ Prices and limits were checked against AWS pages on 14 December 2026:
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/vpc-and-ec2/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/vpc-and-ec2/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [Phase index](README.md) · [Next: AWS console build steps: IAM to EC2 →](02-aws-console-build-steps.md)

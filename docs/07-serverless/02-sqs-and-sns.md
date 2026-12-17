@@ -676,6 +676,8 @@ purge-queue deletes every message in the queue and cannot be undone.
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: AWS Lambda](01-lambda.md) · [Phase index](README.md) · [Next: Serverless architecture →](03-serverless-architecture.md)

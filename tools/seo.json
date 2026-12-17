@@ -206,5 +206,13 @@
   "aiops-and-agentic-devops": {
     "title": "AIOps and agentic DevOps on AWS | AWS DevOps Handbook",
     "description": "Use AI in operations on AWS: anomaly alarms, log analysis, root cause help and AI agents with guardrails that change nothing without approval."
+  },
+  "contributing": {
+    "title": "Contribute to the AWS and DevOps Handbook",
+    "description": "How to fix a typo, report a wrong command or add a guide to the free AWS and DevOps Handbook, and what a good pull request looks like."
+  },
+  "licensing": {
+    "title": "License: which files are CC BY 4.0 and which are MIT",
+    "description": "The AWS and DevOps Handbook uses CC BY 4.0 for text and MIT for code. See what you can reuse, and how to give credit to Bayazid Hasan."
   }
 }

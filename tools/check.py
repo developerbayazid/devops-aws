@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Fail on broken relative links, private Google links or likely secrets."""
 import re
 import sys

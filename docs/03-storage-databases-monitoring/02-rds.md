@@ -480,6 +480,8 @@ These topics have their own guides, so this one only touches them:
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/rds/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/rds/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: S3 and CloudFront](01-s3-and-cloudfront.md) · [Phase index](README.md) · [Next: Secrets Manager →](03-secrets-manager.md)

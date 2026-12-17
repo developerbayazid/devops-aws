@@ -741,7 +741,12 @@ Corrections and improvements are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md
 
 Copyright © 2026 Bayazid Hasan.
 
-- Guides, diagrams and other text: [Creative Commons Attribution 4.0](LICENSE). Share and adapt them, and credit Bayazid Hasan.
-- Code, commands, configuration and scripts: [MIT](LICENSE-CODE).
+- Guides and other written text: [Creative Commons Attribution 4.0](LICENSE). Share and adapt them, and credit Bayazid Hasan.
+- Commands, code blocks, configuration, scripts and the build tools: [MIT](LICENSE-CODE).
+- A guide page mixes both: its text is CC BY 4.0 and its code blocks are MIT. [Licensing](LICENSING.md) lists which license applies to which file and how to give credit.
+
+## Contributing
+
+Anyone can help, from fixing a typo to adding a missing step. Use **Suggest a change on GitHub** at the bottom of any documentation page, or read [CONTRIBUTING.md](CONTRIBUTING.md). Please also read the [Code of Conduct](CODE_OF_CONDUCT.md) and report security problems as described in [SECURITY.md](SECURITY.md).
 
 AWS and the names of other products are trademarks of their owners. This project is not affiliated with or endorsed by Amazon Web Services.

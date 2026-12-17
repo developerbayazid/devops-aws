@@ -1155,6 +1155,8 @@ Order to remember: versions and provider, network, security groups, IAM, servers
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/terraform/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/terraform/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: AWS IAM in depth](01-iam-in-depth.md) · [Phase index](README.md) · [Next: Ansible on AWS →](03-ansible.md)

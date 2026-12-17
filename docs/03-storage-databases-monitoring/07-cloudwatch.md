@@ -633,6 +633,8 @@ Order to remember: role permission, install the agent, write the config, start a
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/cloudwatch/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/cloudwatch/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: AWS Backup and snapshots](06-aws-backup-and-snapshots.md) · [Phase index](README.md) · [Next: AWS IAM in depth →](../04-iam-and-iac/01-iam-in-depth.md)

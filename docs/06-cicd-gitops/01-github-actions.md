@@ -882,6 +882,8 @@ sudo docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Status}}"
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: ECS and EKS](../05-containers/03-ecs-and-eks.md) · [Phase index](README.md) · [Next: Jenkins →](02-jenkins.md)

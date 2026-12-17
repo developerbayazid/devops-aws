@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 name: Publish documentation site
 on:
   push:

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/developerbayazid/devops-aws/security/policy
+    about: A leaked credential or an instruction that exposes an AWS account. Do not open a public issue.
+  - name: Quick setup and visual lessons
+    url: https://devops-aws-handbooks.vercel.app/
+    about: Short practice guides and animated lessons on the handbook website.

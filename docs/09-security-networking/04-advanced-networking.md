@@ -557,6 +557,8 @@ aws ec2 describe-vpn-connections --region ap-south-1 \
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: AWS Organizations and multi-account setup](03-aws-organizations.md) · [Phase index](README.md) · [Next: AWS Well-Architected Framework →](../10-architecture-cost/01-well-architected.md)

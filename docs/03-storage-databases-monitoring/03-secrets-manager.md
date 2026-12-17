@@ -573,6 +573,8 @@ Order to remember: create the secret, allow one role to read one secret, read it
 
 Prefer pictures? [Open the handbook website](https://devops-aws-handbooks.vercel.app/lessons/secrets-manager/). Want only the short steps? [Quick setup](https://devops-aws-handbooks.vercel.app/practice/secrets-manager/). Found a mistake? See [Contributing](../../CONTRIBUTING.md).
 
+License: text [CC BY 4.0](../../LICENSE), commands and code [MIT](../../LICENSE-CODE). See [Licensing](../../LICENSING.md).
+
 <!-- github-only -->
 
 [← Previous: RDS](02-rds.md) · [Phase index](README.md) · [Next: DynamoDB →](04-dynamodb.md)
