@@ -93,12 +93,12 @@ Terraform keeps a **state file** (terraform.tfstate) that records which real AWS
 ```bash
 sudo apt update && sudo apt install -y gnupg software-properties-common wget
 wget -O- https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com noble main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(grep -oP '(?<=UBUNTU_CODENAME=).*' /etc/os-release || lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
 sudo apt update && sudo apt install -y terraform
 terraform -version
 ```
 
-The line with noble is for Ubuntu 24.04 on an Intel or AMD processor. On Ubuntu 22.04 write jammy instead of noble, and on an Arm machine write arm64 instead of amd64.
+The line reads your processor type and Ubuntu release by itself, so it works on Ubuntu 24.04 and 22.04, on Intel, AMD and Arm.
 
 **macOS (Homebrew):**
 
@@ -186,7 +186,7 @@ A provider is the plugin that talks to one platform's API. For AWS it is hashico
 
 **versions.tf:**
 
-```bash
+```hcl
 terraform {
   required_version = ">= 1.10"
 
@@ -698,7 +698,7 @@ resource "aws_instance" "app_private" {
 }
 ```
 
-The private server has no public IP because its subnet does not turn on auto-assign. Changing user_data later does not rerun it on a running server; Terraform replaces the server instead (Step 22 explains how to see that in the plan).
+The private server has no public IP because its subnet does not turn on auto-assign. Changing user_data later does not rerun it on a running server: cloud-init runs user data only on the first boot. By default Terraform stops and starts the server to apply the change, and the new script still does not run. To get a fresh server instead, set `user_data_replace_on_change = true` on the instance.
 
 ### Step 16. Application Load Balancer
 
@@ -827,7 +827,7 @@ mkdir -p ~/terraform/state-bootstrap && cd ~/terraform/state-bootstrap
 
 main.tf in that folder (bucket names are global, so add something unique such as your account ID or a date):
 
-```bash
+```hcl
 terraform {
   required_providers {
     aws = { source = "hashicorp/aws", version = "~> 6.0" }
@@ -869,6 +869,11 @@ resource "aws_s3_bucket_public_access_block" "state" {
   ignore_public_acls      = true
   restrict_public_buckets = true
 }
+```
+
+Then run:
+
+```bash
 terraform init
 terraform apply
 ```
@@ -877,7 +882,7 @@ Versioning keeps every old copy of the state, so you can recover from a bad appl
 
 **21.2 Point the lab at the bucket.** Back in ~/terraform/aws-lab, create backend.tf:
 
-```bash
+```hcl
 terraform {
   backend "s3" {
     bucket       = "bayazid-tfstate-lab-2026"

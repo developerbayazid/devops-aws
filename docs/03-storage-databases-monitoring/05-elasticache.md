@@ -93,7 +93,7 @@ ElastiCache offers three engines. Valkey is the open-source fork of Redis, run b
 
 | Engine | Newest version on ElastiCache | Good for | Notes |
 | --- | --- | --- | --- |
-| Valkey | 9.1 | New caches, sessions, query caching, counters, pub/sub, replicas and failover | Where AWS puts new features. Priced lower than Redis OSS on AWS's pricing page. |
+| Valkey | 9.2 (the newest the console offers; check it when you create the cache) | New caches, sessions, query caching, counters, pub/sub, replicas and failover | Where AWS puts new features. Priced lower than Redis OSS on AWS's pricing page. |
 | Redis OSS | 7.1 | Existing apps already on ElastiCache for Redis | Standard support for Redis OSS 4 and 5 ended on January 31, 2026, and for 6 it ends on January 31, 2027. Older caches can be upgraded to Valkey. |
 | Memcached | 1.6.22 | Plain key-value caching with many threads | No replicas, no backups, no persistence, no data types beyond strings. |
 

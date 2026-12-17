@@ -254,7 +254,7 @@ aws ec2 create-tags --resources <WEB_INSTANCE_ID> <APP_INSTANCE_ID> --tags Key=S
 7. Optional: tick Copy tags from source, and add Cross-Region copy to ap-southeast-1 with its own retention.
 8. Review policy, Create policy.
 
-Next day, EC2, Snapshots shows new snapshots for each disk of both servers, tagged by DLM. After the eighth day the oldest one is deleted each time. A policy can hold up to four schedules, for example daily kept 7, weekly kept 4, monthly kept 12.
+Next day, EC2, Snapshots shows new snapshots for each disk of both servers, tagged by DLM. After the eighth day the oldest one is deleted each time. A policy can hold several schedules (check the current limit on the DLM quotas page), for example daily kept 7, weekly kept 4, monthly kept 12.
 
 For whole-server images instead of disk snapshots, choose EBS-backed AMI policy in step 2. DLM also offers default policies: one switch per region that snapshots every volume or server that no other policy covers. They are quick, but for learning a tagged custom policy shows you more.
 
@@ -268,7 +268,7 @@ The RDS guide sets up lab-db and its backup settings. This part covers the resto
 | --- | --- | --- |
 | **How it starts** | On by default: a daily snapshot in the backup window, plus transaction logs every few minutes | You take it, or AWS Backup takes it |
 | **Kept for** | 1 to 35 days (the retention period); 0 turns them off | Until you delete it |
-| **Restore to** | Any second in the retention period, usually up to about 5 minutes ago | Only the moment it was taken |
+| **Restore to** | Any second in the retention period, usually a few minutes ago (the latest restorable time is shown on the instance) | Only the moment it was taken |
 | **When you delete the database** | Deleted with it, unless you tick Retain automated backups | Kept |
 
 Check the settings: RDS, Databases, lab-db, Maintenance and backups tab. Automated backups should be Enabled, with a retention period of 7 days for the lab. To change it: Modify, Backup retention period, Continue, Apply immediately.

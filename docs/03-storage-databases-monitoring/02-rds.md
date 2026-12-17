@@ -322,7 +322,7 @@ These solve two different problems. Multi-AZ keeps the database running when a z
 | **What it creates** | One standby in another zone | Two readable standbys in two other zones | One or more extra copies, in this or another region |
 | **Copying** | Synchronous | Semi-synchronous | Asynchronous; a few seconds behind is normal |
 | **Can you read from it** | No, the standby is idle | Yes, through a reader endpoint | Yes, through its own endpoint |
-| **Failover** | Automatic, same endpoint, usually one to two minutes | Automatic, usually faster | Manual: you promote it to a standalone database |
+| **Failover** | Automatic, same endpoint, usually a minute or two (the time varies) | Automatic, usually faster | Manual: you promote it to a standalone database |
 | **Use it for** | Production uptime | Production uptime plus read scaling | Reports, heavy reads, a copy in another region |
 
 **Turn on Multi-AZ for an existing database:**
@@ -344,7 +344,7 @@ To turn a replica into a normal database, select it, **Actions**, **Promote**. I
 
 ## 6. Backups and snapshots
 
-**Automated backups** run every day in your backup window and keep transaction logs, so you can restore to any second in the retention period (1 to 35 days). Setting retention to 0 turns them off and deletes them, so don't.
+**Automated backups** run every day in your backup window and keep transaction logs, so you can restore to any second in the retention period (1 to 35 days, see [Working with backups](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html)). Setting retention to 0 turns them off and deletes them, so don't.
 
 **Restore to a point in time:**
 

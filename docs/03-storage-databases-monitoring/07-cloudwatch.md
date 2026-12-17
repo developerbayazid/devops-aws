@@ -379,7 +379,7 @@ A metric filter counts matching log lines and publishes the count as a metric, s
 [ip, ident, user, timestamp, request, status_code=5*, bytes, referrer, agent]
 ```
 
-The pattern splits the line on spaces, treating text in \[ \] and " " as one field, and matches lines whose seventh field starts with 5. The metric only counts lines that arrive after the filter is created.
+The pattern splits the line on spaces, treating text in \[ \] and " " as one field, and matches lines whose sixth field (the status code) starts with 5. The metric only counts lines that arrive after the filter is created.
 
 ### Step 10. Set log retention
 

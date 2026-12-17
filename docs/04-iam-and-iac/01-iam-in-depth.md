@@ -175,7 +175,7 @@ The trust policy of EC2-SSM-Role looks like this:
 }
 ```
 
-When something assumes a role, AWS STS returns temporary credentials: an access key ID, a secret access key and a session token. They expire, by default after one hour. A role's maximum session duration can be set from 1 to 12 hours. If you use one role's credentials to assume a second role (role chaining), that second session is limited to one hour.
+When something assumes a role, AWS STS returns temporary credentials: an access key ID, a secret access key and a session token. They expire, by default after one hour. A role's maximum session duration can be set from 1 to 12 hours. If you use one role's credentials to assume a second role (role chaining), that second session is limited to one hour ([Roles terms and concepts](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html)).
 
 For a person or another account to assume a role, two things must be true: the role's trust policy must name them, and their own identity policy must allow sts:AssumeRole on that role's ARN (unless they are in the same account and the trust policy names them directly as an IAM user or role ARN).
 
@@ -530,7 +530,7 @@ One IAM idea to add on top of that guide: scope StartSession by tag instead of b
   "Effect": "Allow",
   "Action": "ssm:StartSession",
   "Resource": "arn:aws:ec2:ap-south-1:<ACCOUNT_ID>:instance/*",
-  "Condition": { "StringEquals": { "aws:ResourceTag/Env": "lab" } }
+  "Condition": { "StringEquals": { "ssm:resourceTag/Env": "lab" } }
 }
 ```
 

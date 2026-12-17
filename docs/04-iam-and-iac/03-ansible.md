@@ -167,11 +167,16 @@ collections:
     version: ">=12.0.0"
   - name: community.aws
     version: ">=12.0.0"
+```
+
+Then run:
+
+```bash
 ansible-galaxy collection install -r collections/requirements.yml --upgrade
 ansible-galaxy collection list amazon.aws
 ```
 
-On December 15, 2026 the Ansible docs site documents amazon.aws 12.1.0 and community.aws 12.0.0. Run the list command to see what you have.
+Run the list command to see which versions you have.
 
 ### Step 5. Lay out the project and write ansible.cfg
 
@@ -365,7 +370,7 @@ Whoever runs Ansible (your IAM user now, the GitHub Actions role later) needs to
       "Action": "ssm:StartSession",
       "Resource": "arn:aws:ec2:ap-south-1:123456789012:instance/*",
       "Condition": {
-        "StringEquals": { "aws:ResourceTag/Environment": "lab" }
+        "StringEquals": { "ssm:resourceTag/Environment": "lab" }
       }
     },
     {
@@ -736,6 +741,11 @@ Now the main playbook, site.yml, is short:
   become: true
   roles:
     - nginx
+```
+
+Then run:
+
+```bash
 ansible-playbook site.yml --check --diff
 ansible-playbook site.yml
 ```

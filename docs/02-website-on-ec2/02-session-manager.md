@@ -171,7 +171,7 @@ aws ec2 create-security-group --group-name ssm-endpoint-sg \
 aws ec2 authorize-security-group-ingress --group-id sg-endpoint-xxxx \
   --protocol tcp --port 443 --cidr 10.0.0.0/16
 
-for svc in ssm ssmmessages; do
+for svc in ssm ssmmessages ec2messages; do
   aws ec2 create-vpc-endpoint --vpc-id vpc-xxxx \
     --vpc-endpoint-type Interface \
     --service-name com.amazonaws.ap-south-1.$svc \
@@ -558,7 +558,7 @@ Work through these on the server side first:
 | --- | --- |
 | No role, or the role lacks AmazonSSMManagedInstanceCore | Attach EC2-SSM-Role, then restart the agent. |
 | Agent stopped or not installed | Use the status, start and install commands from the agent step. |
-| No network path | Add the NAT route or the ssm and ssmmessages endpoints. |
+| No network path | Add the NAT route or the ssm, ssmmessages and ec2messages endpoints. |
 | Endpoints exist but the server is still offline | Turn on private DNS on each endpoint and DNS hostnames and resolution on the VPC. Allow inbound 443 from 10.0.0.0/16 on ssm-endpoint-sg. |
 | Network ACL changed from the default | Allow outbound 443 and inbound return traffic on ports 1024 to 65535. |
 | Instance metadata turned off | Turn IMDS back on in the instance metadata options. |

@@ -501,6 +501,11 @@ const profile = await client.send(new GetCommand({
   TableName: TABLE, Key: { PK: "CUSTOMER#c1", SK: "PROFILE" }
 }));
 console.log(profile.Item);
+```
+
+Run it:
+
+```bash
 node orders.mjs
 ```
 
@@ -827,7 +832,7 @@ With PITR on, you can also export the table to S3 for analytics (Exports and str
 
 ### Global tables, in a line
 
-A global table keeps full read-write copies of a table in several Regions, for example Mumbai and Singapore, replicated within seconds. Since 2025 you can choose multi-Region strong consistency, and since 2026 replicas can live in different AWS accounts. It is for apps that must keep running if a whole Region fails; the lab doesn't need it.
+A global table keeps full read-write copies of a table in several Regions, for example Mumbai and Singapore, replicated within seconds. You can also choose multi-Region strong consistency, and replicas can live in different AWS accounts. Check the [global tables documentation](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html) for the limits of each mode, for example that multi-Region strong consistency works within one account. It is for apps that must keep running if a whole Region fails; the lab doesn't need it.
 
 ## Part I: Monitoring and throttling
 
@@ -951,7 +956,7 @@ aws ec2 delete-vpc-endpoints --vpc-endpoint-ids vpce-0123456789abcdef0
 - **PartiQL:** SQL-like syntax over the same API (`aws dynamodb execute-statement`). It still needs a key to be efficient.
 - **Standard-Infrequent Access table class:** for big tables that are rarely read.
 - **Import from S3 and bulk put items from S3:** load large data sets without writing a loader.
-- **Vector search:** generally available since August 2026, for storing and searching embeddings next to your items.
+- **Vector search:** for storing and searching embeddings next to your items.
 - **Zero-ETL integrations:** to analytics services such as OpenSearch and Redshift.
 
 ## Related guides
