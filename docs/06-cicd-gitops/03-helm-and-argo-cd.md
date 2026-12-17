@@ -1034,7 +1034,7 @@ In the CI/CD guide, the build job pushes myapp:COMMIT_ID to ECR and outputs imag
       cancel-in-progress: false
     steps:
       - name: Check out myapp-deploy
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: YOUR-GITHUB-USER/myapp-deploy
           token: ${{ secrets.GITOPS_TOKEN }}

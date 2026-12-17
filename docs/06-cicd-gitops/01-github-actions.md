@@ -127,9 +127,6 @@ node --check only checks the syntax. In a real project, use ESLint for lint (npm
 const { test } = require("node:test");
 const assert = require("node:assert");
 const { spawn } = require("node:child_process");
-```
-
-```
 test("GET /health returns ok", async () => {
   const server = spawn("node", ["server.js"], {
     env: { ...process.env, PORT: "3099" },
@@ -171,57 +168,33 @@ This workflow runs on every pull request and every push. It does not touch AWS, 
 
 ```
 name: CI
-```
-
-```
 on:
   pull_request:
   push:
     branches-ignore: [main] # main is tested by the deploy workflow
-```
-
-```
 permissions:
   contents: read
-```
-
-```
 jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v6
-```
-
-```
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm # reuses downloaded packages between runs
-```
-
-```
       - run: npm ci
       - run: npm run lint
       - run: npm test
-```
-
-```
   docker-build:
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
-```
-
-```
+      - uses: actions/checkout@v7
       - name: Build the image
         run: docker build -t myapp:ci .
-```
-
-```
       - name: Run it and check /health
         run: |
           docker run -d --name myapp -p 8080:3000 myapp:ci
@@ -233,7 +206,7 @@ jobs:
           exit 1
 ```
 
-Version tags such as @v6 move forward over time. Before you copy a workflow, open each action's page on GitHub (for example github.com/actions/checkout) and use its newest major version.
+Version tags such as @v7 move forward over time. Before you copy a workflow, open each action's page on GitHub (for example github.com/actions/checkout) and use its newest major version.
 
 Push it on a branch and open a pull request:
 
@@ -320,6 +293,14 @@ Older guides ask for a thumbprint. AWS no longer needs it for GitHub's provider;
 
 **What the sub lines mean.** GitHub puts the place the run comes from into the token's sub claim. A job on the main branch sends repo:USER/myapp:ref:refs/heads/main. A job that uses an environment sends repo:USER/myapp:environment:production instead, so you need both lines (the deploy job in Step 11 uses the production environment). Pull requests and other branches match neither line, so they can never get these credentials.
 
+**New repositories use a longer sub format.** GitHub says repositories created after 15 July 2026 send an immutable form that includes the numeric owner and repository IDs, for example repo:YOUR-GITHUB-USER@OWNER-ID/myapp@REPO-ID:ref:refs/heads/main. Older repositories keep the short form unless they opt in ([GitHub OIDC reference](https://docs.github.com/en/actions/reference/security/oidc)). If your repository is new, use the long form in both sub lines. Find the two IDs with the GitHub CLI:
+
+```bash
+gh api repos/YOUR-GITHUB-USER/myapp --jq '{repo_id: .id, owner_id: .owner.id}'
+```
+
+If you are not sure which form your repository sends, try the short form first. When the test in Step 9 fails with "Not authorized to perform sts:AssumeRoleWithWebIdentity", switch to the long form (see the troubleshooting table).
+
 Never use a wildcard such as repo:\* or a sub condition left out. That would let any GitHub repository in the world use your role.
 
 Copy the role ARN from the role's Summary, for example arn:aws:iam::123456789012:role/github-actions-deploy.
@@ -403,20 +384,11 @@ Create .github/workflows/aws-test.yml on main (through a pull request), then run
 
 ```
 name: AWS connection test
-```
-
-```
 on:
   workflow_dispatch:
-```
-
-```
 permissions:
   id-token: write # lets the job ask GitHub for an OIDC token
   contents: read
-```
-
-```
 jobs:
   whoami:
     runs-on: ubuntu-latest
@@ -425,9 +397,6 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
-```
-
-```
       - run: aws sts get-caller-identity
 ```
 
@@ -449,17 +418,11 @@ Test Run Command from your laptop before GitHub uses it:
 ID=$(aws ec2 describe-instances --region ap-south-1 \
   --filters "Name=tag:Name,Values=app-private" "Name=instance-state-name,Values=running" \
   --query "Reservations[0].Instances[0].InstanceId" --output text)
-```
-
-```
 CMD=$(aws ssm send-command --region ap-south-1 \
   --instance-ids "$ID" \
   --document-name AWS-RunShellScript \
   --parameters 'commands=["docker ps","aws --version"]' \
   --query Command.CommandId --output text)
-```
-
-```
 sleep 5
 aws ssm get-command-invocation --region ap-south-1 \
   --command-id "$CMD" --instance-id "$ID" \
@@ -472,11 +435,8 @@ Run Command runs as root, so docker works without sudo. If aws is not found but 
 
 This is the full sample. Create .github/workflows/deploy.yml and merge it into main through a pull request. It runs on every push to main, and also has a Run workflow button with an optional image tag for rollbacks (Step 14).
 
-```
+```yaml
 name: Deploy to app-private
-```
-
-```
 on:
   push:
     branches: [main]
@@ -486,46 +446,31 @@ on:
         description: "Existing image tag to deploy (leave empty to build this commit)"
         required: false
         type: string
-```
-
-```
 permissions:
   id-token: write
   contents: read
-```
-
-```
 # Only one deploy at a time; a new one waits for the running one
 concurrency:
   group: deploy-production
   cancel-in-progress: false
-```
-
-```
 env:
   AWS_REGION: ${{ vars.AWS_REGION }}
   ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
   APP_INSTANCE_NAME: ${{ vars.APP_INSTANCE_NAME }}
-```
-
-```
 jobs:
   test:
     if: inputs.image_tag == ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run lint
       - run: npm test
-```
-
-```
   build:
     needs: test
     if: ${{ !failure() && !cancelled() }} # also runs when test was skipped
@@ -534,10 +479,7 @@ jobs:
     outputs:
       image_tag: ${{ steps.tag.outputs.image_tag }}
     steps:
-      - uses: actions/checkout@v6
-```
-
-```
+      - uses: actions/checkout@v7
       - name: Choose the image tag
         id: tag
         env:
@@ -547,22 +489,13 @@ jobs:
           if [ -z "$TAG" ]; then TAG="${GITHUB_SHA::12}"; fi
           echo "image_tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "Image tag: $TAG"
-```
-
-```
       - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
-```
-
-```
       - name: Log in to ECR
         id: ecr
         uses: aws-actions/amazon-ecr-login@v2
-```
-
-```
       - name: Check whether the image is already in ECR
         id: exists
         env:
@@ -574,25 +507,16 @@ jobs:
           else
             echo "found=false" >> "$GITHUB_OUTPUT"
           fi
-```
-
-```
       - name: Stop if a requested tag is missing
         if: inputs.image_tag != '' && steps.exists.outputs.found == 'false'
         run: |
           echo "That image tag is not in ECR. Pick one from the repository's Images list."
           exit 1
-```
-
-```
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
         if: steps.exists.outputs.found == 'false'
-```
-
-```
       - name: Build and push
         if: steps.exists.outputs.found == 'false'
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           platforms: linux/amd64
@@ -601,9 +525,6 @@ jobs:
           tags: ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ steps.tag.outputs.image_tag }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
-```
-
-```
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -616,9 +537,6 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
-```
-
-```
       - name: Find app-private
         id: instance
         run: |
@@ -629,9 +547,6 @@ jobs:
             echo "No running server named $APP_INSTANCE_NAME"; exit 1
           fi
           echo "id=$ID" >> "$GITHUB_OUTPUT"
-```
-
-```
       - name: Deploy with SSM Run Command
         env:
           INSTANCE_ID: ${{ steps.instance.outputs.id }}
@@ -640,9 +555,6 @@ jobs:
           ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
           REGISTRY="$ACCOUNT.dkr.ecr.$AWS_REGION.amazonaws.com"
           IMAGE="$REGISTRY/$ECR_REPOSITORY:$TAG"
-```
-
-```bash
           cat > commands.json <<EOF
           {"commands": [
             "set -e",
@@ -654,9 +566,6 @@ jobs:
             "for i in 1 2 3 4 5 6 7 8 9 10; do curl -fsS http://localhost/health && exit 0; sleep 3; done; docker logs --tail 50 myapp; exit 1"
           ]}
           EOF
-```
-
-```
           CMD_ID=$(aws ssm send-command \
             --instance-ids "$INSTANCE_ID" \
             --document-name AWS-RunShellScript \
@@ -665,9 +574,6 @@ jobs:
             --parameters file://commands.json \
             --query Command.CommandId --output text)
           echo "SSM command: $CMD_ID"
-```
-
-```
           for i in $(seq 1 60); do
             STATUS=$(aws ssm get-command-invocation --command-id "$CMD_ID" \
               --instance-id "$INSTANCE_ID" --query Status --output text 2>/dev/null || echo Pending)
@@ -676,14 +582,8 @@ jobs:
               *) break ;;
             esac
           done
-```
-
-```bash
           aws ssm get-command-invocation --command-id "$CMD_ID" --instance-id "$INSTANCE_ID" \
             --query "[StandardOutputContent, StandardErrorContent]" --output text
-```
-
-```
           if [ "$STATUS" != "Success" ]; then
             echo "Deploy failed with status $STATUS"; exit 1
           fi
@@ -811,7 +711,7 @@ I did not check current prices for this guide, so check each service's pricing p
 | What you see | Likely cause | Fix |
 | --- | --- | --- |
 | Credentials could not be loaded, or Could not load credentials from any providers | The job has no permission to ask for an OIDC token | Add permissions: id-token: write (and contents: read) to the workflow or the job. |
-| Not authorized to perform sts:AssumeRoleWithWebIdentity | The token's sub or aud does not match the trust policy | Check the repository name and owner spelling, the branch, and that jobs with environment: production have the environment line in the trust policy (Step 6). |
+| Not authorized to perform sts:AssumeRoleWithWebIdentity | The token's sub or aud does not match the trust policy | Check the repository name and owner spelling, the branch, that the repository is new and needs the long sub form with owner and repository IDs (Step 6), and that jobs with environment: production have the environment line in the trust policy (Step 6). |
 | No OpenIDConnect provider found in your account | Step 5 not done, or done in another AWS account | Add the provider in the account that owns github-actions-deploy. |
 | denied: User ... is not authorized to perform ecr:InitiateLayerUpload | The role policy is missing ECR actions or names the wrong repository or region | Check the EcrPushMyapp statement in Step 7: region ap-south-1, repository myapp, your account ID. |
 | tag invalid: The image tag ... already exists ... immutable | Pushing a tag that is already in ECR | Use the workflow from Step 11, which skips the build when the tag exists. Never reuse tags such as latest with an immutable repository. |
@@ -863,15 +763,9 @@ myapp/
 # Which images are in ECR
 aws ecr describe-images --repository-name myapp --region ap-south-1 \
   --query "sort_by(imageDetails,&imagePushedAt)[-5:].imageTags" --output text
-```
-
-```
 # Last deploy commands on app-private
 aws ssm list-commands --region ap-south-1 --max-results 5 \
   --query "Commands[].[CommandId,Comment,Status]" --output table
-```
-
-```
 # What is running on app-private (in a Session Manager shell)
 sudo docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Status}}"
 ```

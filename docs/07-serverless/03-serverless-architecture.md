@@ -1408,9 +1408,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
 
@@ -1447,7 +1447,7 @@ jobs:
 - **setup-sam with use-installer** installs the SAM CLI from AWS's installer, which is faster than pip.
 - **--role-arn** makes CloudFormation create resources with the CloudFormation execution role, not with the GitHub role.
 - **--no-fail-on-empty-changeset** keeps the job green when a push changes nothing in the stack.
-- **Version tags** such as @v6 move forward over time. Before you copy the workflow, check each action's GitHub page for its newest major version.
+- **Version tags** such as @v7 move forward over time. Before you copy the workflow, check each action's GitHub page for its newest major version.
 
 Commit everything, push to main, and watch the run in the Actions tab. The first run creates the lab-orders-prod stack, a second copy of the whole app with its own table, user pool and website. To add a test stage that runs before prod, or a manual approval, follow Steps 12 and 13 of the CI/CD guide; remember to add the environment's sub line to the role's trust policy.
 
