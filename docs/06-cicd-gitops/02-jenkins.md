@@ -807,9 +807,12 @@ aws s3 ls s3://bayazid-lab-jenkins-backups/
 
 4. Run it every night at 02:00 server time (UTC on a new Ubuntu server): sudo crontab -e and add this line:
 
-```
+```text
+PATH=/usr/local/bin:/usr/bin:/bin:/snap/bin
 0 2 * * * /usr/local/bin/jenkins-backup.sh
 ```
+
+The PATH line matters when the AWS CLI is installed with snap, because cron's default PATH does not include /snap/bin.
 
 Workspaces are left out because each build checks the code out again. The archive holds the credential keys, so treat the bucket like a password store: private, encrypted and readable by few.
 
@@ -853,7 +856,7 @@ To remove everything from this guide, in this order:
 | Unable to locate credentials in a build | No IAM role on the instance, or the build runs on a node without one | Attach jenkins-role (Actions, Security, Modify IAM role) and check sudo -u jenkins aws sts get-caller-identity. |
 | denied: not authorized to perform ecr:InitiateLayerUpload | The role policy names the wrong repository, region or account | Check the EcrPushMyapp statement in Step 2. |
 | tag invalid: The image tag already exists and is immutable | Pushing a tag that is already in ECR | Use the Jenkinsfile from Step 10, which skips the build when the tag exists. Never reuse tags such as latest. |
-| InvalidInstanceId or AccessDenied on ssm SendCommand | app-private is offline in SSM, or its Name tag is not exactly app-private | Check Fleet Manager and the tag; see your Session Manager guide. |
+| InvalidInstanceId or AccessDenied on ssm SendCommand | app-private is offline in SSM, or its Name tag is not exactly app-private | Check Fleet Manager and the tag; see the [Session Manager guide](../02-website-on-ec2/02-session-manager.md). |
 | EACCES errors in Test, or the next checkout can't delete node_modules | npm ran as root inside the container | Keep -u with id -u and id -g as in Step 10; clean once with sudo rm -rf the job's workspace folder under /var/lib/jenkins/workspace. |
 | Scripts not permitted to use method | The Groovy sandbox blocked a method | Move the logic into an sh step, or approve it under Manage Jenkins, In-process Script Approval if you understand it. |
 | The build doesn't start after a push | Webhook not delivered, trigger not ticked, or wrong branch | GitHub webhook Recent Deliveries; tick GitHub hook trigger for GITScm polling; Branches to build \*/main. |
@@ -873,8 +876,8 @@ To remove everything from this guide, in this order:
 - [Docker on AWS](../05-containers/01-docker.md): the Dockerfile, ECR repository myapp and the container flags the deploy uses.
 - [Nginx on AWS](../02-website-on-ec2/01-nginx-public-and-private.md): if Nginx still holds port 80 on app-private, stop it before deploying the container.
 - [AWS load balancer setup guide](../02-website-on-ec2/05-load-balancer.md): lab-alb, alb-sg, listeners and target groups.
-- [SSL certificate setup on AWS](../02-website-on-ec2/04-ssl-certificates.md) and your Route 53 guide: the certificate and the jenkins record for Step 12.
-- Session Manager guide: getting servers online in SSM, which port forwarding and Run Command need.
+- [SSL certificate setup on AWS](../02-website-on-ec2/04-ssl-certificates.md) and the [Route 53 guide](../02-website-on-ec2/03-route-53.md): the certificate and the jenkins record for Step 12.
+- [Session Manager](../02-website-on-ec2/02-session-manager.md): getting servers online in SSM, which port forwarding and Run Command need.
 - [AWS Backup and snapshots](../03-storage-databases-monitoring/06-aws-backup-and-snapshots.md): the daily backup plan for jenkins-private.
 - [ECS and EKS on AWS](../05-containers/03-ecs-and-eks.md): a cluster for Kubernetes agents.
 
