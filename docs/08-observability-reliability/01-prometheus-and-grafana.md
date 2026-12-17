@@ -59,7 +59,7 @@ This guide sets up metrics and dashboards for your AWS lab: Prometheus collects 
 - **Load balancer:** lab-alb in front of app-private
 - **New in this guide:** a monitoring server called monitoring in private-subnet-1a (10.0.2.20 in the examples), with the security group monitoring-sg and the role EC2-Monitoring-Role
 
-Commands are for Ubuntu 24.04. Replace IPs and instance IDs with your own. Versions were checked on the official download pages on December 15, 2026: Prometheus 3.17.0 (long-term support line 3.13.7), Alertmanager 0.35.1, node_exporter 1.13.1, NGINX Prometheus Exporter 1.5.3, and Grafana 13 from the Grafana apt repository. When a newer version is out, change the version number in the download commands.
+Commands are for Ubuntu 24.04. Replace IPs and instance IDs with your own. Versions were checked on the official download pages on December 15, 2026: Prometheus 3.17.0 (long-term support line 3.13.7), Alertmanager 0.35.1, node_exporter 1.13.1, NGINX Prometheus Exporter 1.5.4, and Grafana 13 from the Grafana apt repository. When a newer version is out, change the version number in the download commands.
 
 CloudWatch is covered in its own guide, [CloudWatch on AWS](../03-storage-databases-monitoring/07-cloudwatch.md), and Kubernetes in [Kubernetes](../05-containers/02-kubernetes-basics.md). This guide links to them instead of repeating them.
 
@@ -230,8 +230,8 @@ The reply starts with "Active connections:". Because it listens on 127.0.0.1 onl
 
 ```bash
 cd /tmp
-wget https://github.com/nginx/nginx-prometheus-exporter/releases/download/v1.5.3/nginx-prometheus-exporter_1.5.3_linux_amd64.tar.gz
-tar xzf nginx-prometheus-exporter_1.5.3_linux_amd64.tar.gz
+wget https://github.com/nginx/nginx-prometheus-exporter/releases/download/v1.5.4/nginx-prometheus-exporter_1.5.4_linux_amd64.tar.gz
+tar xzf nginx-prometheus-exporter_1.5.4_linux_amd64.tar.gz
 sudo mv nginx-prometheus-exporter /usr/local/bin/
 sudo useradd --system --no-create-home --shell /usr/sbin/nologin nginx_exporter
 nginx-prometheus-exporter --version

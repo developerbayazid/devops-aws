@@ -437,7 +437,7 @@ Write it within a day or two, while people remember. Here is a sample for the dr
 
 **Title:** Lab website returned errors for 18 minutes because Nginx was stopped on the only target
 
-**Status:** Complete. **Severity:** SEV1 (drill). **Author:** Bayazid. **Date of incident:** day of the drill, 20:05 to 20:23 IST.
+**Status:** Complete (example report with example times). **Severity:** SEV1 (drill). **Author:** Bayazid. **Date of incident:** day of the drill, 20:05 to 20:23 IST.
 
 **Summary.** From 20:05 to 20:23 IST every request to the lab website through lab-alb returned 502 or 503. Nginx on app-private, the only target in web-tg, was stopped. The fast-burn alarm emailed the on-call at 20:11. Nginx was started at 20:22 and errors stopped at 20:23.
 
@@ -478,11 +478,19 @@ The systemd override for the first action:
 
 ```bash
 sudo systemctl edit nginx
-# add these lines in the editor, then save:
+```
+
+Add these lines in the editor, then save:
+
+```ini
 [Service]
 Restart=on-failure
 RestartSec=5s
+```
 
+Then reload systemd and check the setting:
+
+```bash
 sudo systemctl daemon-reload
 sudo systemctl show nginx -p Restart
 ```
