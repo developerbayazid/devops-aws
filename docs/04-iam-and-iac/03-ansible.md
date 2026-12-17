@@ -82,7 +82,7 @@ Ansible is a configuration management tool. You describe the state a server shou
 | **Dry run** | terraform plan | ansible-playbook --check --diff |
 | **In your lab** | Builds lab-vpc, app-private, lab-alb (your Terraform guide) | Installs and configures Nginx and the app on app-private (this guide) |
 
-The usual pairing: Terraform creates the servers and tags them, then Ansible finds them by tag and configures them. Terraform is covered in your [Terraform guide](02-terraform.md).
+The usual pairing: Terraform creates the servers and tags them, then Ansible finds them by tag and configures them. Terraform is covered in the [Terraform guide](02-terraform.md).
 
 ### 2. Three ways Ansible can reach your servers
 
@@ -121,7 +121,7 @@ boto3 and botocore are the AWS SDK for Python. The AWS inventory plugin and the 
 
 ### Step 3. Install the AWS CLI and the Session Manager plugin
 
-Ansible uses the same AWS credentials as the AWS CLI. If you followed your [Session Manager guide](../02-website-on-ec2/02-session-manager.md), both are already installed. Check:
+Ansible uses the same AWS credentials as the AWS CLI. If you followed the [Session Manager guide](../02-website-on-ec2/02-session-manager.md), both are already installed. Check:
 
 ```bash
 aws --version
@@ -313,7 +313,7 @@ The IAM identity running Ansible needs ec2:DescribeInstances for this (Step 10 i
 
 ## Part C: Reach app-private with no SSH keys and no port 22
 
-The aws_ssm connection plugin runs each Ansible step through a Session Manager session, the same kind you open with aws ssm start-session. app-private keeps no inbound rules at all for management. The full picture of the SSM Agent, EC2-SSM-Role and VPC endpoints is in your [Session Manager guide](../02-website-on-ec2/02-session-manager.md).
+The aws_ssm connection plugin runs each Ansible step through a Session Manager session, the same kind you open with aws ssm start-session. app-private keeps no inbound rules at all for management. The full picture of the SSM Agent, EC2-SSM-Role and VPC endpoints is in the [Session Manager guide](../02-website-on-ec2/02-session-manager.md).
 
 How a run works:
 
@@ -523,7 +523,7 @@ ansible-playbook nginx.yml
 
 The recap at the end shows ok, changed and failed counts for each host. Run it a second time: everything should say ok and changed=0. That is idempotency (Step 22).
 
-The test page is not served yet, because the default Nginx site still answers. Step 17 replaces it with your own server block, as in your [Nginx guide](../02-website-on-ec2/01-nginx-public-and-private.md), Part A, Step 6.
+The test page is not served yet, because the default Nginx site still answers. Step 17 replaces it with your own server block, as in the [Nginx guide](../02-website-on-ec2/01-nginx-public-and-private.md), Part A, Step 6.
 
 ### Step 16. Variables
 
@@ -800,7 +800,7 @@ ansible-playbook site.yml --vault-password-file ~/.ansible-lab-vault-pass
 
 ### Step 21. Or read secrets from AWS Secrets Manager
 
-If the secret already lives in Secrets Manager (your [Secrets Manager guide](../03-storage-databases-monitoring/03-secrets-manager.md)), Ansible can read it at run time and nothing secret sits in Git, not even encrypted. Use the name of your own secret in place of lab/app/db:
+If the secret already lives in Secrets Manager (the [Secrets Manager guide](../03-storage-databases-monitoring/03-secrets-manager.md)), Ansible can read it at run time and nothing secret sits in Git, not even encrypted. Use the name of your own secret in place of lab/app/db:
 
 ```
 - name: Read the database secret

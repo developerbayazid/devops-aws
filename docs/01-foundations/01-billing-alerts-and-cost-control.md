@@ -83,7 +83,7 @@ If the DevOps-Lab group has AdministratorAccess, nothing more is needed. If it o
 
 ### Step 2: Create a zero-spend budget
 
-This budget emails you the first time your account is charged anything at all. On a learning account that should stay free, it is the earliest warning you can get.
+AWS describes this template as a budget that notifies you when your spending goes above the Free Tier limits, that is, as soon as you would be charged anything. On a learning account that should stay free, it is the earliest warning you can get.
 
 1. **Billing and Cost Management**, **Budgets**, **Create budget**.
 2. **Budget setup:** choose **Use a template (simplified)**.
@@ -137,7 +137,7 @@ A budget action can stop EC2 or RDS instances when a threshold is reached. Stopp
 
 1. **IAM**, **Roles**, **Create role**.
 2. **Trusted entity type:** AWS service. **Use case:**  **Budgets**. Click **Next**.
-3. Tick AWSBudgetsActions_RolePolicyForResourceAdministrationWithSSM, click **Next**.
+3. Search for the AWS managed policy that AWS names for budget actions on EC2 and RDS (it starts with AWSBudgetsActions_RolePolicyForResourceAdministration), tick it, click **Next**. Check the exact name in the console.
 4. **Role name:** lab-budgets-action-role, click **Create role**.
 
 **Attach the action to the budget:**
@@ -190,7 +190,7 @@ aws cloudwatch put-metric-alarm --region us-east-1 --alarm-name billing-over-5us
 
 Which alerts you get depends on when the account was opened.
 
-- **Accounts opened on or after 15 July 2025** start on the free plan with credits (up to 200 USD) for 6 months or until the credits run out. On the free plan you are not charged until you upgrade. AWS emails you when 50%, 25% and 10% of your credits are left, and 15, 7 and 2 days before the free period ends. Setting up an AWS Budgets alert is one of the activities that earns extra credits (AWS News Blog, July 2025). See **Billing and Cost Management**, **Credits**.
+- **Accounts opened on or after 15 July 2025** start on the free plan: a 100 USD credit at sign-up, plus up to 100 USD more for completing activities, for 6 months or until the credits run out. No charges are made during the free plan, and AWS emails you as your credits run low and before the plan ends ([Free and paid plans](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html)). Check the Credits page for which activities earn credits. See **Billing and Cost Management**, **Credits**.
 - **Older accounts** stay on the legacy Free Tier with 12-month and always-free offers. The **Receive AWS Free Tier alerts** setting from Step 1 emails you when a service gets close to its free limit.
 
 To see usage against the limits: **Billing and Cost Management**, **Free Tier**. The table shows each offer, how much you used this month, and a forecast. Anything forecast above 100% will start costing money.
@@ -204,7 +204,7 @@ Credits are used up by the NAT gateway, public IPv4 addresses and the load balan
 1. **Billing and Cost Management**, **Cost Explorer**. The first time, AWS turns it on for you; data can take up to 24 hours to appear.
 2. **Date range:** Month to date. **Granularity:** Daily. **Group by:** Service.
 3. In **Filters**, set **Region** to ap-south-1 to see only the lab.
-4. Change **Group by** to **Usage type**. Names that start with APS3- are Mumbai. Look for NatGateway-Hours, NatGateway-Bytes and the PublicIPv4 usage types (in use and idle addresses).
+4. Change **Group by** to **Usage type**. The usage type starts with a Region code, so the Mumbai items carry the code for ap-south-1 (look at which prefix your Mumbai resources use). Look for NatGateway-Hours, NatGateway-Bytes and the PublicIPv4 usage types (in use and idle addresses).
 5. Click **Save to report library**, name it lab-daily-by-service.
 
 For the month's bill by service and region: **Billing and Cost Management**, **Bills**. Expand a service to see each region and usage line.
@@ -234,19 +234,19 @@ For new resources, add the same tag in the **Tags** section when you create them
 2. **User-defined cost allocation tags** tab. Tick Project, click **Activate**, confirm.
 3. Wait up to 24 hours. Then in Cost Explorer, **Group by**, **Tag**, Project.
 
-A tag key appears in this list only after at least one resource carries it, and costs are tagged only from the day you activate it, not backwards.
+A tag key appears in this list only after at least one resource carries it, and by default costs count from the day you activate it. To include earlier months, use **Backfill tags** on the Cost allocation tags page (up to 12 months back). A backfill does not add tags to old usage; it only works for usage that already had the tag ([Backfill cost allocation tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-allocation-backfill.html)).
 
 ### Step 9: Turn on Cost Anomaly Detection
 
 Cost Anomaly Detection learns your normal daily spend and emails you when a service suddenly costs much more, for example a NAT gateway moving a lot of data.
 
 1. **Billing and Cost Management**, **Cost Anomaly Detection**.
-2. Open the **Cost monitors** tab. Newer accounts often already have a default monitor for AWS services. If one is there, skip to step 5.
+2. Open the **Cost monitors** tab. Your account may already have a default monitor for AWS services. If one is there, skip to step 5.
 3. Click **Create monitor**. **Monitor type:** AWS services. **Monitor name:** lab-services-monitor. Click **Next**.
 4. Under **Alert subscription**, choose **Create a new subscription**. **Name:** lab-anomaly-alerts. **Alerting frequency:** Daily summaries. **Threshold:** total impact above 5 USD. **Recipients:** your email. Click **Create monitor**.
 5. If a default monitor already existed, open **Alert subscriptions** and check that it sends to an email you read.
 
-It needs some days of history before it can tell what is unusual, so it stays quiet at first. Budgets and the billing alarm cover you in the meantime.
+It needs about 10 days of history for a service before it can tell what is unusual, so it stays quiet at first ([AWS docs](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html)). Budgets and the billing alarm cover you in the meantime.
 
 ## Part C: Cost traps in a learning lab
 
@@ -260,7 +260,7 @@ Most of the lab is free: the VPC, subnets, route tables, internet gateway, secur
 | Unattached EBS volumes | A volume left in the **Available** state after its server is gone is still billed per GB-month. | **EC2**, **Volumes**, filter State = available, delete the ones you don't need. |
 | EBS snapshots and AMIs | Snapshots are billed for the data they hold. An AMI keeps its snapshots alive. Lifecycle or backup policies keep making new ones. | Deregister old AMIs first, then delete their snapshots. Check lifecycle and backup plans (AWS Backup guide). |
 | Stopped EC2 servers | No compute charge while stopped, but the EBS disk is still billed, and an Elastic IP on a stopped server counts as idle. | Terminate servers you can rebuild. Stop only the ones you want to keep. |
-| Load balancer lab-alb | Billed per hour plus for the capacity it uses, with or without traffic. | Delete the load balancer after practice; target groups cost nothing on their own. |
+| Load balancer lab-alb | Billed for every hour it exists, even with no traffic, plus for the capacity (LCUs) that traffic uses. | Delete the load balancer after practice; target groups cost nothing on their own. |
 | EKS cluster | The control plane is billed per hour, and the worker nodes are normal EC2 servers with disks. Clusters often add NAT gateways and load balancers of their own. | Delete node groups, then the cluster, the same day. Check for leftover load balancers and volumes. |
 | RDS database lab-db | Billed per hour while running, plus storage and backups. A stopped database starts again by itself after 7 days. | Take a snapshot if you want the data, then delete the database. Delete old manual snapshots too. |
 | VPC interface endpoints for Session Manager | If you used endpoints instead of the NAT gateway, each one is billed per hour in each Availability Zone, plus per GB. | **VPC**, **Endpoints**: delete them after practice. |

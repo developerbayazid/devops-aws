@@ -166,7 +166,7 @@ aws ec2 wait image-available --image-ids <AMI_ID>
 3. Instance type: the same as the original, for example t3.micro. Key pair: lab-key.
 4. Network settings, Edit: VPC lab-vpc, Subnet public-subnet-1a, Auto-assign public IP Enable, Select existing security group public-web-sg.
 5. Advanced details, IAM instance profile: EC2-SSM-Role. The AMI does not keep the role, the security group or the subnet: you choose those again at launch.
-6. Launch instance. When it shows 2/2 checks passed, open http://\<NEW_PUBLIC_IP\>. The site from the original server answers.
+6. Launch instance. When all status checks have passed, open http://\<NEW_PUBLIC_IP\>. The site from the original server answers.
 
 The new server gets a new instance ID, a new private IP and a new public IP. Anything that pointed at the old server, such as an Elastic IP, a Route 53 record or a load balancer target group, has to be moved to the new one.
 

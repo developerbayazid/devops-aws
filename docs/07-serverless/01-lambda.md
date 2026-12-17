@@ -394,7 +394,7 @@ Rules for VPC functions:
 - Use private subnets only. A function never gets a public IP, so in a public subnet it has no internet at all, even with an internet gateway.
 - Pick at least two subnets in different Availability Zones, so the function keeps working if one zone has trouble.
 - Without a NAT gateway, a VPC function can't reach the internet or public AWS APIs such as Secrets Manager. Either keep lab-nat, or add VPC endpoints: a gateway endpoint for S3 (no hourly charge) and interface endpoints for services such as Secrets Manager.
-- To reach RDS, add an inbound rule on db-sg for MySQL port 3306 from lambda-sg, as in your [RDS guide](../03-storage-databases-monitoring/02-rds.md). Many functions opening connections at once can use up the database's connection limit; RDS Proxy pools them.
+- To reach RDS, add an inbound rule on db-sg for MySQL port 3306 from lambda-sg, as in the [RDS guide](../03-storage-databases-monitoring/02-rds.md). Many functions opening connections at once can use up the database's connection limit; RDS Proxy pools them.
 - Deleting a VPC function can leave its network interfaces for a while. Lambda removes them itself. Wait before you delete lambda-sg or the subnets.
 
 ## Part E: Packaging and releases

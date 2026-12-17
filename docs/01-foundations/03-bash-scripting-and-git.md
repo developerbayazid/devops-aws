@@ -222,15 +222,15 @@ fi
 
 | Test | True when |
 | --- | --- |
-| \[\[ -f "$F" \]\] | F is a file that exists |
-| \[\[ -d "$D" \]\] | D is a folder that exists |
-| \[\[ -x "$F" \]\] | F can be executed |
-| \[\[ -z "$V" \]\] | V is empty |
-| \[\[ -n "$V" \]\] | V is not empty |
-| \[\[ "$A" == "$B" \]\] | two strings are the same |
-| \[\[ "$A" != "$B" \]\] | two strings differ |
-| \[\[ "$N" -eq 5 \]\] | number equals 5 (also -ne, -lt, -le, -gt, -ge) |
-| \[\[ "$S" == \*.log \]\] | S ends in .log (pattern match) |
+| `[[ -f "$F" ]]` | F is a file that exists |
+| `[[ -d "$D" ]]` | D is a folder that exists |
+| `[[ -x "$F" ]]` | F can be executed |
+| `[[ -z "$V" ]]` | V is empty |
+| `[[ -n "$V" ]]` | V is not empty |
+| `[[ "$A" == "$B" ]]` | two strings are the same |
+| `[[ "$A" != "$B" ]]` | two strings differ |
+| `[[ "$N" -eq 5 ]]` | number equals 5 (also -ne, -lt, -le, -gt, -ge) |
+| `[[ "$S" == *.log ]]` | S ends in .log (pattern match) |
 
 3. Use `case` when one value can have many choices:
 
@@ -490,10 +490,10 @@ sudo crontab -e
 
 | Schedule | Cron line |
 | --- | --- |
-| Every 5 minutes | \*/5 \* \* \* \* /usr/local/bin/health-check.sh |
-| Every day at 02:30 | 30 2 \* \* \* /usr/local/bin/backup-to-s3.sh |
-| Every Sunday at 03:00 | 0 3 \* \* 0 /usr/local/bin/log-cleanup.sh |
-| Weekdays at 09:00 (Sun to Thu) | 0 9 \* \* 0-4 /usr/local/bin/report.sh |
+| Every 5 minutes | `*/5 * * * * /usr/local/bin/health-check.sh` |
+| Every day at 02:30 | `30 2 * * * /usr/local/bin/backup-to-s3.sh` |
+| Every Sunday at 03:00 | `0 3 * * 0 /usr/local/bin/log-cleanup.sh` |
+| Weekdays at 09:00 (Sun to Thu) | `0 9 * * 0-4 /usr/local/bin/report.sh` |
 | At every reboot | @reboot /usr/local/bin/startup-note.sh |
 
 5. Always use full paths and send output to a log, because cron runs with almost no PATH and no screen:
@@ -562,15 +562,20 @@ else
 fi
 ```
 
-3. Make it executable, test it, then schedule it every 5 minutes with `sudo crontab -e`:
+3. Make it executable and test it:
 
 ```bash
 sudo chmod +x /usr/local/bin/health-check.sh
 sudo /usr/local/bin/health-check.sh && tail -1 /var/log/lab-health.log
+```
+
+4. Open root's crontab with `sudo crontab -e` and add this line to run it every 5 minutes:
+
+```text
 */5 * * * * /usr/local/bin/health-check.sh >/dev/null 2>&1
 ```
 
-Your CloudWatch guide covers alarms that watch the server from outside. This script is the simple self-repair on the server itself.
+The [CloudWatch guide](../03-storage-databases-monitoring/07-cloudwatch.md) covers alarms that watch the server from outside. This script is the simple self-repair on the server itself.
 
 ### Step 13: Log clean-up script
 
@@ -661,7 +666,7 @@ sudo /usr/local/bin/backup-to-s3.sh
 aws s3 ls s3://bayazid-lab-backups-2026/app-private/
 ```
 
-6. Schedule it daily and let an S3 lifecycle rule delete old copies (your S3 and CloudFront guide shows lifecycle rules):
+6. Schedule it daily and let an S3 lifecycle rule delete old copies (the [S3 and CloudFront guide](../03-storage-databases-monitoring/01-s3-and-cloudfront.md) shows lifecycle rules):
 
 ```
 30 2 * * * /usr/local/bin/backup-to-s3.sh >> /var/log/lab-backup.log 2>&1
@@ -922,7 +927,7 @@ git push -u origin feature/about-page
 
 2. On GitHub, open the repository. Click **Compare & pull request** (or **Pull requests**, **New pull request**).
 3. Set **base** to `main` and **compare** to `feature/about-page`. Write what changed and how you tested it. Click **Create pull request**.
-4. Your CI checks run (see your CI/CD guide). Read the **Files changed** tab and fix anything with new commits on the same branch.
+4. Your CI checks run (see the [CI/CD guide](../06-cicd-gitops/01-github-actions.md)). Read the **Files changed** tab and fix anything with new commits on the same branch.
 5. Click **Merge pull request**, then **Delete branch**.
 6. Update your local copy:
 
@@ -1078,7 +1083,7 @@ Name branches by type: `feature/...`, `fix/...`, `docs/...`. Keep `main` always 
 | Cron job never runs | Wrong time zone, or a typo in the line | Check timedatectl, crontab -l, grep CRON /var/log/syslog |
 | unbound variable | set -u and a variable that was never set | Set it, or use a default: "${VAR:-}" |
 | Script stops with no message | set -e stopped it on a failing command | Run bash -x script.sh to see the last command; add a trap on ERR |
-| \[: too many arguments | Unquoted variable with spaces | Quote it: \[\[ "$VAR" == "x" \]\] |
+| `[: too many arguments` | Unquoted variable with spaces | Quote it: `[[ "$VAR" == "x" ]]` |
 | aws: Unable to locate credentials | Instance role missing | Attach EC2-SSM-Role to app-private and give it the S3 policy |
 | AccessDenied on aws s3 cp | Policy lacks s3:PutObject on that bucket | Fix the bucket name in the lab-backup-s3 inline policy |
 | Session Manager shell has no colours or history | You are in sh as ssm-user | Run sudo su - ubuntu |

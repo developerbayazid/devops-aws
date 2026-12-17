@@ -60,7 +60,7 @@
 
 <!-- /github-only -->
 
-This guide sets up AWS Organizations for your Mumbai lab (ap-south-1): one management account, a few member accounts sorted into organizational units, single sign-on with IAM Identity Center, service control policies as guardrails, one bill, and org-wide logging. Each step has numbered console clicks, the matching CLI commands, and a check that it worked. Cost alerts are in your [Billing alerts and cost control guide](../01-foundations/01-billing-alerts-and-cost-control.md), and reaching EC2 servers without SSH is in your [Session Manager guide](../02-website-on-ec2/02-session-manager.md), so this guide points to them instead of repeating them.
+This guide sets up AWS Organizations for your Mumbai lab (ap-south-1): one management account, a few member accounts sorted into organizational units, single sign-on with IAM Identity Center, service control policies as guardrails, one bill, and org-wide logging. Each step has numbered console clicks, the matching CLI commands, and a check that it worked. Cost alerts are in the [Billing alerts and cost control guide](../01-foundations/01-billing-alerts-and-cost-control.md), and reaching EC2 servers without SSH is in the [Session Manager guide](../02-website-on-ec2/02-session-manager.md), so this guide points to them instead of repeating them.
 
 Feature names and limits were checked on AWS's own documentation on December 15, 2026. No prices are quoted. Check the AWS pricing pages before you turn on anything that records or stores data, such as AWS Config or a CloudTrail trail with extra event types.
 

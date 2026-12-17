@@ -606,7 +606,7 @@ IAM users are fine for one lab account. Once you have several accounts, people s
 - **Assignments** give a group a permission set in an account. Behind the scenes Identity Center creates a role in that account, and signing in assumes it.
 - **Sign-in** is one portal with MFA, and the CLI gets short-lived credentials with aws configure sso and aws sso login. No access keys.
 
-Setting it up, creating permission sets and the CLI login are step by step in your [AWS Organizations guide](../09-security-networking/03-aws-organizations.md) (the Identity Center steps). The same guide covers SCPs and RCPs, the organization-level ceilings from section 4.
+Setting it up, creating permission sets and the CLI login are step by step in the [AWS Organizations guide](../09-security-networking/03-aws-organizations.md) (the Identity Center steps). The same guide covers SCPs and RCPs, the organization-level ceilings from section 4.
 
 ### Step 15. Clean up
 

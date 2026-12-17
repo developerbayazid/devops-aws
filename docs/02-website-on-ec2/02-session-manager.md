@@ -150,7 +150,7 @@ sudo snap restart amazon-ssm-agent           # Ubuntu
 | --- | --- | --- |
 | com.amazonaws.ap-south-1.ssm | Interface | Always |
 | com.amazonaws.ap-south-1.ssmmessages | Interface | Always (carries the session itself) |
-| com.amazonaws.ap-south-1.ec2messages | Interface | Only if the SSM Agent is older than 3.3.40.0 |
+| com.amazonaws.ap-south-1.ec2messages | Interface | AWS still lists it. From SSM Agent 3.3.40.0, `ssmmessages` is used instead whenever possible, but create it to be safe |
 | com.amazonaws.ap-south-1.logs | Interface | If you stream session logs to CloudWatch Logs |
 | com.amazonaws.ap-south-1.kms | Interface | If you encrypt sessions with a KMS key |
 | com.amazonaws.ap-south-1.s3 | Gateway (free) | If you write session logs to S3 or want agent updates |

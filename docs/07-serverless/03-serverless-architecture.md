@@ -1473,7 +1473,7 @@ You can mix them: for example Terraform for the network and shared resources, SA
 - **Metrics.** Powertools Metrics writes custom metrics (OrdersCreated, OrdersLastDay) in the namespace LabOrders through the log stream, with no extra API calls. Lambda, API Gateway, SQS and Step Functions publish their own metrics too.
 - **X-Ray SDK status.** AWS put the X-Ray SDKs and daemon into maintenance mode on February 25, 2026 (security fixes only) and recommends OpenTelemetry for new instrumentation. Powertools Tracer uses the X-Ray SDK, so it is fine for learning; for new production work, look at the AWS Distro for OpenTelemetry (ADOT) Lambda layer or CloudWatch Application Signals.
 
-Add alarms for the things that mean a user is affected. The dead-letter queue is the most important one: any message there is a job that failed 3 times. This sends to the lab-alerts SNS topic from your [CloudWatch guide](../03-storage-databases-monitoring/07-cloudwatch.md):
+Add alarms for the things that mean a user is affected. The dead-letter queue is the most important one: any message there is a job that failed 3 times. This sends to the lab-alerts SNS topic from the [CloudWatch guide](../03-storage-databases-monitoring/07-cloudwatch.md):
 
 ```bash
 aws cloudwatch put-metric-alarm --region ap-south-1 \
@@ -1511,7 +1511,7 @@ done
 - **Check tokens at the edge.** The JWT authorizer rejects bad or expired tokens before any function runs, so you pay nothing for them and the code never sees them.
 - **Never trust IDs from the client.** The user ID comes from the verified token (sub), never from the request body or a query string.
 - **Validate input.** create-order checks every field and limits the list size. Powertools also has a Parser utility (Pydantic models) when inputs get bigger.
-- **Secrets.** Never put API keys or passwords in environment variables in the template, because anyone who can read the function's configuration sees them. Store them in Secrets Manager (your [Secrets Manager guide](../03-storage-databases-monitoring/03-secrets-manager.md)), give the function AWSSecretsManagerGetSecretValuePolicy for that one secret, and read it with Powertools Parameters, which caches it between requests:
+- **Secrets.** Never put API keys or passwords in environment variables in the template, because anyone who can read the function's configuration sees them. Store them in Secrets Manager (the [Secrets Manager guide](../03-storage-databases-monitoring/03-secrets-manager.md)), give the function AWSSecretsManagerGetSecretValuePolicy for that one secret, and read it with Powertools Parameters, which caches it between requests:
 
 ```
 # template.yaml, under the function's Policies:
@@ -1524,7 +1524,7 @@ payment_key = parameters.get_secret("lab-orders/payment-key", max_age=300) # cac
 ```
 
 - **Throttling.** DefaultRouteSettings in the HttpApi limits requests per second for the whole API. Reserved concurrency on a function (ReservedConcurrentExecutions) caps how many copies of it can run, which also protects anything behind it.
-- **Protect the website.** Attach an AWS WAF web ACL to the CloudFront distribution (your [WAF and Shield guide](../09-security-networking/01-waf-and-shield.md)) for rate limits and common attack rules.
+- **Protect the website.** Attach an AWS WAF web ACL to the CloudFront distribution (the [WAF and Shield guide](../09-security-networking/01-waf-and-shield.md)) for rate limits and common attack rules.
 - **Protect production data.** For the prod table, set DeletionProtectionEnabled: true and add DeletionPolicy: Retain, so deleting the stack can't delete the data. Point-in-time recovery is already on.
 - **Remove lab shortcuts.** Take ALLOW_USER_PASSWORD_AUTH and the localhost URLs out of the app client before real users arrive.
 

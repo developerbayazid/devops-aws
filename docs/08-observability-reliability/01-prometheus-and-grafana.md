@@ -648,7 +648,7 @@ Self sign-up and anonymous access are off by default. Keep them off.
 3. Default region: ap-south-1.
 4. Save and test.
 
-Now one dashboard can show your server metrics from Prometheus next to AWS metrics from CloudWatch, such as lab-alb request counts, RDS CPU or NAT gateway traffic. What each CloudWatch metric means is in your [CloudWatch guide](../03-storage-databases-monitoring/07-cloudwatch.md).
+Now one dashboard can show your server metrics from Prometheus next to AWS metrics from CloudWatch, such as lab-alb request counts, RDS CPU or NAT gateway traffic. What each CloudWatch metric means is in the [CloudWatch guide](../03-storage-databases-monitoring/07-cloudwatch.md).
 
 ### Step 16. Build your first dashboard
 
@@ -683,7 +683,7 @@ For Nginx, search the dashboards site for "NGINX Prometheus Exporter" and pick o
 
 ### Step 18. kube-prometheus-stack on Kubernetes
 
-On a Kubernetes cluster you don't install each part by hand. The kube-prometheus-stack Helm chart installs the Prometheus Operator, Prometheus, Alertmanager, Grafana, node_exporter on every node (as a DaemonSet), kube-state-metrics (objects such as pods and deployments) and a set of ready dashboards and alerts. Cluster setup, kubectl and Helm are in your [Kubernetes guide](../05-containers/02-kubernetes-basics.md).
+On a Kubernetes cluster you don't install each part by hand. The kube-prometheus-stack Helm chart installs the Prometheus Operator, Prometheus, Alertmanager, Grafana, node_exporter on every node (as a DaemonSet), kube-state-metrics (objects such as pods and deployments) and a set of ready dashboards and alerts. Cluster setup, kubectl and Helm are in the [Kubernetes guide](../05-containers/02-kubernetes-basics.md).
 
 ```bash
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts

@@ -51,7 +51,7 @@ This guide puts a web application firewall in front of your lab website and expl
 
 **What you will have at the end:** every request to lab-alb first passes through an AWS WAF web ACL. Known attacks (SQL injection, cross-site scripting, Log4j-style exploits), requests from IP addresses with a bad reputation and clients that send too many requests are blocked with a 403 before they ever reach Nginx. You can see every blocked request in CloudWatch Logs, and you know how to test each rule with curl.
 
-**Related guides:** this guide does not repeat how to build the load balancer, CloudFront or CloudWatch. See your [AWS load balancer setup guide](../02-website-on-ec2/05-load-balancer.md), your [S3 and CloudFront guide](../03-storage-databases-monitoring/01-s3-and-cloudfront.md) and your [CloudWatch monitoring guide](../03-storage-databases-monitoring/07-cloudwatch.md).
+**Related guides:** this guide does not repeat how to build the load balancer, CloudFront or CloudWatch. See the [AWS load balancer setup guide](../02-website-on-ec2/05-load-balancer.md), the [S3 and CloudFront guide](../03-storage-databases-monitoring/01-s3-and-cloudfront.md) and the [CloudWatch monitoring guide](../03-storage-databases-monitoring/07-cloudwatch.md).
 
 ## Part A: What WAF and Shield do
 

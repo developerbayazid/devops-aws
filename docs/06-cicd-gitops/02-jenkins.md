@@ -768,7 +768,7 @@ Then Manage Jenkins, Plugins, Updates: update all plugins and restart when no jo
 
 Everything Jenkins knows lives in /var/lib/jenkins: settings, jobs, build history, users, plugins and the encrypted credentials with the keys to decrypt them (the secrets folder and secret.key). Two layers of backup work well:
 
-**19.1 EBS snapshots of the whole server.** Tag jenkins-private with Backup = daily. The plan from your [AWS Backup and snapshots guide](../03-storage-databases-monitoring/06-aws-backup-and-snapshots.md) (lab-daily-plan) then snapshots it every day. To restore, create a volume or a new instance from the latest recovery point.
+**19.1 EBS snapshots of the whole server.** Tag jenkins-private with Backup = daily. The plan from the [AWS Backup and snapshots guide](../03-storage-databases-monitoring/06-aws-backup-and-snapshots.md) (lab-daily-plan) then snapshots it every day. To restore, create a volume or a new instance from the latest recovery point.
 
 **19.2 A nightly archive of JENKINS_HOME to S3.** Smaller, and easy to restore onto a new server.
 

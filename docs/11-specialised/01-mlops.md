@@ -1148,7 +1148,7 @@ Then, if you are done with the lab: delete the CloudWatch alarms (ml-api-latency
 | ECS task cannot pull the image | No route to ECR from the private subnets, or the execution role lacks ECR permissions | Check lab-nat and private-rt, or add ECR and S3 VPC endpoints; check ecsTaskExecutionRole |
 | ml-tg targets unhealthy | ml-api-sg does not allow 8080 from alb-sg, or wrong health check path | Allow TCP 8080 from alb-sg; health check path /health on port 8080 |
 | ALB returns 404 for /predict | No listener rule, or the rule is on the other listener | Add the /predict rule on the listener you are calling (443 or 80) |
-| /predict returns 400 "Each row needs 13 numbers" | Wrong input shape | Send {"instances": \[\[13 numbers\], ...\]} in the feature order of metrics.json |
+| /predict returns 400 "Each row needs 13 numbers" | Wrong input shape | Send `{"instances": [[13 numbers], ...]}` in the feature order of metrics.json |
 | Pipeline stops at "Quality gate failed" | The new model is worse than the threshold | Working as designed. Check the data version and the run in MLflow before lowering the threshold |
 | GitHub Actions: "Not authorized to perform sts:AssumeRoleWithWebIdentity" | Trust policy does not match this repository or branch | Fix the sub condition on github-actions-deploy (CI/CD guide) |
 | ECR push fails with "tag invalid: already exists" | Immutable tags and the same commit was pushed twice | Use a new commit, or skip the push when the tag exists |

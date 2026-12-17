@@ -78,7 +78,7 @@ Replace these with your own values wherever they differ. Commands are given for 
 
 ### 2. Before you start
 
-1. Both servers are running and show **2/2 checks passed**.
+1. Both servers are running and show all status checks passed.
 2. Both have the instance profile EC2-SSM-Role attached (EC2, select the server, **Security** tab, **IAM Role**).
 3. Nginx is installed and serving on web-public (and on app-private if you followed Part B of the Nginx guide).
 4. The private server can reach the internet through lab-nat. The agent needs that path, or VPC endpoints, to send data (see the troubleshooting table).

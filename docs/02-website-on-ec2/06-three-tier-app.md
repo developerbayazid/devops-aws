@@ -105,7 +105,7 @@ Session Manager works over an outbound connection from the agent on the server, 
 5. Network settings, Edit: VPC lab-vpc, subnet public-subnet-1a, Auto-assign public IP Enable, Select existing security group tier-lab-sg.
 6. Configure storage: 20 GiB gp3, so logs and backups have room.
 7. Advanced details, IAM instance profile: EC2-SSM-Role.
-8. Launch instance and wait for Running and 2/2 checks passed.
+8. Launch instance and wait for Running and all status checks passed.
 9. Optional: allocate an Elastic IP and associate it with tier-lab, so the address stays the same after a stop and start. You need this for a domain.
 
 ### Step 3. Connect and prepare the server
@@ -473,7 +473,7 @@ slow_query_log_file = /var/log/mysql/mysql-slow.log
 long_query_time     = 1
 ```
 
-To keep logs after the server is gone and set alarms on them, send them to CloudWatch Logs with the CloudWatch agent, as your [CloudWatch guide](../03-storage-databases-monitoring/07-cloudwatch.md) shows.
+To keep logs after the server is gone and set alarms on them, send them to CloudWatch Logs with the CloudWatch agent, as the [CloudWatch guide](../03-storage-databases-monitoring/07-cloudwatch.md) shows.
 
 ### Step 13. Back up the database
 
@@ -523,7 +523,7 @@ sudo mysql -e 'SELECT COUNT(*) FROM appdb_restore_test.visits;'
 sudo mysql -e 'DROP DATABASE appdb_restore_test;'
 ```
 
-**13.4 Get the backup off the disk.** A dump on the same disk is lost with the server. Turn on the S3 copy at the end of the script, or take daily EBS snapshots of tier-lab with AWS Backup, as your [AWS Backup guide](../03-storage-databases-monitoring/06-aws-backup-and-snapshots.md) shows. Doing both is better.
+**13.4 Get the backup off the disk.** A dump on the same disk is lost with the server. Turn on the S3 copy at the end of the script, or take daily EBS snapshots of tier-lab with AWS Backup, as the [AWS Backup guide](../03-storage-databases-monitoring/06-aws-backup-and-snapshots.md) shows. Doing both is better.
 
 ### Step 14. Health check
 
@@ -538,13 +538,13 @@ sudo systemctl start mysql
 
 Watch it from outside the server:
 
-- **CloudWatch alarms** on the instance's StatusCheckFailed metric, sent to an SNS topic, as in your [CloudWatch guide](../03-storage-databases-monitoring/07-cloudwatch.md).
+- **CloudWatch alarms** on the instance's StatusCheckFailed metric, sent to an SNS topic, as in the [CloudWatch guide](../03-storage-databases-monitoring/07-cloudwatch.md).
 - **A Route 53 health check** on http://app.example.com/health, which calls the URL from several places and can alarm when it fails.
 - **Later, the load balancer:** an ALB target group calls /health on each app server and stops sending traffic to a server that fails (Part C).
 
 ## Part B: The same stack with Docker Compose
 
-Compose runs each tier in its own container on the same instance. The layout is the same: only the web container publishes a port, and the database sits on a private network that the web container cannot reach. Install Docker and the Compose plugin as your [Docker guide](../05-containers/01-docker.md) shows.
+Compose runs each tier in its own container on the same instance. The layout is the same: only the web container publishes a port, and the database sits on a private network that the web container cannot reach. Install Docker and the Compose plugin as the [Docker guide](../05-containers/01-docker.md) shows.
 
 Use a fresh instance, or stop the native services first (sudo systemctl disable --now nginx app mysql), because both setups want port 80.
 
@@ -770,7 +770,7 @@ curl -i http://localhost/health            # through Nginx
 | App log: EACCES or Permission denied | Files not owned by app. Run sudo chown -R app:app /srv/app. The env file must be root:app 640. |
 | MySQL killed, or npm install dies | Out of memory on a small instance. Check sudo dmesg \| grep -i oom, add swap (Step 3) or move to a larger type. |
 | Port 3000 or 3306 reachable from the internet | A service binds to 0.0.0.0 and the security group has a rule for that port. Fix the binding (Step 11) and delete the rule. |
-| Session Manager shows the instance as not connected | EC2-SSM-Role not attached, or no outbound internet route. See your [Session Manager guide](02-session-manager.md). |
+| Session Manager shows the instance as not connected | EC2-SSM-Role not attached, or no outbound internet route. See the [Session Manager guide](02-session-manager.md). |
 | Compose: app restarts and cannot reach db | DB_HOST must be db, not 127.0.0.1, inside Compose. Check docker compose ps shows db as healthy. |
 | Worked yesterday, not today | The instance was stopped and started, so its public IP changed. Attach an Elastic IP. |
 

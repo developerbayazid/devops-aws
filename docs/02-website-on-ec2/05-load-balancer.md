@@ -150,7 +150,7 @@ Then:
 
 1. Click **Launch instance**.
 2. Repeat for `app-1b` with **Subnet**  `private-subnet-1b`. Everything else is the same.
-3. Wait until both show **Running** and **2/2 checks passed**.
+3. Wait until both show **Running** and all status checks passed.
 
 The `/health` file gives the load balancer a small, fast page to check. A real app usually has its own health endpoint that also checks its database.
 

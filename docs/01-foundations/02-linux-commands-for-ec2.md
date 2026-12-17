@@ -143,7 +143,7 @@ Needs the instance role with AmazonSSMManagedInstanceCore, the SSM Agent running
 | `tar -czf backup.tar.gz /var/www/html` | Packs and compresses a folder into one file. |
 | `tar -xzf backup.tar.gz` | Unpacks a .tar.gz file into the current folder. |
 | `curl -LO https://example.com/file.zip` | Downloads a file into the current folder. |
-| `wget URL` | Downloads a file. Not installed on Amazon Linux 2023 by default; curl -LO URL does the same. |
+| `wget URL` | Downloads a file. curl -LO URL does the same. |
 | `zip -r site.zip site/` | Packs a folder into a zip file. Install zip and unzip with apt or dnf if missing. |
 | `unzip site.zip -d site/` | Extracts a zip file into a folder. |
 | `gzip big.log` | Compresses a file to big.log.gz. gunzip big.log.gz restores it. |
@@ -305,7 +305,7 @@ WantedBy=multi-user.target
 | `ping -c 4 10.0.2.15` | Checks reachability. Security groups block ping unless you allow ICMP, so no reply is not always a problem. |
 | `nc -zv 10.0.2.15 22` | Checks whether one TCP port is open. Better than ping for testing security group rules. |
 | `dig example.com +short` | Looks up a domain's IP. Install dnsutils on Ubuntu or bind-utils on Amazon Linux. |
-| `cat /etc/resolv.conf` | The DNS server in use. In a VPC this is the Amazon resolver. |
+| `cat /etc/resolv.conf` | The DNS server in use. On Ubuntu this shows 127.0.0.53, a local cache; run `resolvectl status` to see the Amazon resolver it forwards to. On Amazon Linux it shows the VPC resolver. |
 | `tracepath example.com` | Shows the hops to a host. Useful when traffic leaves but never arrives. |
 | `hostname -I` | All IP addresses of this server on one line. |
 

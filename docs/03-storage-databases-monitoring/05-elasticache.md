@@ -247,7 +247,7 @@ GET page:views
 
 ### Step 7: Reach the cache from your laptop (optional)
 
-For a quick look with a desktop tool, forward a local port through app-private with Session Manager, the same way your [RDS guide](02-rds.md) does for the database. Use the cache endpoint as the remote host and 6379 as both ports, then connect to localhost:
+For a quick look with a desktop tool, forward a local port through app-private with Session Manager, the same way the [RDS guide](02-rds.md) does for the database. Use the cache endpoint as the remote host and 6379 as both ports, then connect to localhost:
 
 ```bash
 redis-cli -h localhost -p 6379 --tls --sni YOUR-CACHE-ENDPOINT --user appuser --askpass
