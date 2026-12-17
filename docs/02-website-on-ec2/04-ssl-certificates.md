@@ -167,7 +167,7 @@ Look at your server block again and you will see lines marked # managed by Certb
 
 ### Step 5: Check that automatic renewal works
 
-Let's Encrypt certificates are short-lived, and they are getting shorter: 90 days today, 64 days from 10 February 2027, and 45 days from 16 February 2028. Let's Encrypt also no longer emails you before a certificate expires, so the renewal timer must work.
+Let's Encrypt certificates are short-lived, and they are getting shorter: 90 days today, 64 days from 10 February 2027, and 45 days from 16 February 2028. Check that the renewal timer works, because an expired certificate shows a browser warning.
 
 **Ubuntu (snap):** the snap installs a timer for you. Check it and do a test run:
 
@@ -284,7 +284,7 @@ In Route 53, create an **A record** for example.com (and www) with **Alias** tur
 ### How renewal works with ACM
 
 - ACM public certificates are free and valid for 198 days.
-- ACM renews them automatically about 45 days before they expire and puts the new one on the ALB or CloudFront for you.
+- ACM renews them automatically well before they expire and puts the new one on the ALB or CloudFront for you.
 - Renewal only works while the validation CNAME is still in DNS and the certificate is attached to something.
 
 ### The CloudFront version, in short
@@ -298,7 +298,7 @@ In Route 53, create an **A record** for example.com (and www) with **Alias** tur
 
 Since June 2025, ACM can issue public certificates whose private key you may export and install on any server, including EC2. AWS's pricing page lists these at no additional charge. Only certificates requested with export turned on can be exported; older ACM certificates can't.
 
-**Step 1:** Request a public certificate as in Method B, but turn on the export option, and validate it by DNS. From the CLI, add --options Export=ENABLED to the request.
+**Step 1:** Request a public certificate as in Method B, but turn on the export option, and validate it by DNS. In the CLI, check `aws acm request-certificate help` for the export option on your CLI version.
 
 **Step 2:** Export it. In the console, select the certificate, then **More actions**, then **Export**, and set a passphrase. From the CLI, keep the passphrase in a file so it doesn't land in your shell history:
 
@@ -334,9 +334,9 @@ server {
 }
 ```
 
-**The catch is renewal.** ACM renews the certificate 45 days before it expires and sends an Amazon EventBridge event, but it can't put the new one on your server. You have to export it again and repeat steps 2 to 4, ideally with a script that runs on that event. This is why Method A is usually simpler on a single server.
+**The catch is renewal.** ACM renews the certificate before it expires and sends an Amazon EventBridge event, but it can't put the new one on your server. You have to export it again and repeat steps 2 to 4, ideally with a script that runs on that event. This is why Method A is usually simpler on a single server.
 
-ACM also added an ACME endpoint in July 2026, which lets Certbot request certificates from Amazon instead of Let's Encrypt. It needs an administrator to set up the endpoint first, so it is more for teams than for a single lab server.
+ACM also supports ACME, which lets Certbot request certificates from Amazon instead of Let's Encrypt. It needs an administrator to set up the endpoint first, so it is more for teams than for a single lab server. ACME certificates are valid for 45 days and are not covered by ACM managed renewal, and AWS says ACM ACME rejects ECDSA P-256 certificate requests from 6 January 2027 ([ACM ACME](https://docs.aws.amazon.com/acm/latest/userguide/acm-acme.html)).
 
 ## Common errors and fixes
 

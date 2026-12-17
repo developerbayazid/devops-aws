@@ -255,7 +255,10 @@ Then give people a policy like this one. It allows sessions only on servers tagg
       "Sid": "EndOwnSessions",
       "Effect": "Allow",
       "Action": ["ssm:TerminateSession", "ssm:ResumeSession"],
-      "Resource": "arn:aws:ssm:*:*:session/${aws:username}-*"
+      "Resource": "arn:aws:ssm:*:*:session/*",
+      "Condition": {
+        "StringLike": { "ssm:resourceTag/aws:ssmmessages:session-id": "${aws:userid}" }
+      }
     },
     {
       "Sid": "SeeServersInConsole",
@@ -273,7 +276,7 @@ Then give people a policy like this one. It allows sessions only on servers tagg
 }
 ```
 
-- **${aws:username}** works for IAM users. For Identity Center or assumed roles, check how session IDs start in Session Manager's **Session history** and match that.
+- **EndOwnSessions** uses the session tag `aws:ssmmessages:session-id`, which Session Manager sets on each session. It works for IAM users, roles and Identity Center users, because `${aws:userid}` is matched against the session ID ([AWS example policies](https://docs.aws.amazon.com/systems-manager/latest/userguide/getting-started-restrict-access-examples.html)). Test it: one person should not be able to end another person's session.
 - To require MFA for IAM users, add **"Bool": {"aws:MultiFactorAuthPresent": "true"}** to the first statement's condition.
 - Remove a session type from the second statement to forbid it, for example drop AWS-StartSSHSession if nobody should use SSH at all.
 
@@ -302,6 +305,7 @@ Replace ACCOUNT_ID with your account ID and 203.0.113.10 with the person's publi
       "Resource": "arn:aws:ec2:ap-south-1:ACCOUNT_ID:instance/*",
       "Condition": {
         "StringEquals": { "ssm:resourceTag/Environment": "lab" },
+        "BoolIfExists": { "ssm:SessionDocumentAccessCheck": "true" },
         "IpAddress": { "aws:SourceIp": "203.0.113.10/32" }
       }
     },
@@ -318,7 +322,10 @@ Replace ACCOUNT_ID with your account ID and 203.0.113.10 with the person's publi
       "Sid": "EndOwnSessions",
       "Effect": "Allow",
       "Action": ["ssm:TerminateSession", "ssm:ResumeSession"],
-      "Resource": "arn:aws:ssm:*:*:session/${aws:username}-*"
+      "Resource": "arn:aws:ssm:*:*:session/*",
+      "Condition": {
+        "StringLike": { "ssm:resourceTag/aws:ssmmessages:session-id": "${aws:userid}" }
+      }
     },
     {
       "Sid": "SeeServersInConsole",
@@ -356,7 +363,6 @@ Ways to adjust it:
 - **Allow two IPs (home and office):** use a list, "aws:SourceIp": \["203.0.113.10/32", "198.51.100.25/32"\], in every place the IP appears.
 - **Allow port forwarding or SSH over Session Manager:** add the AWS-StartPortForwardingSession or AWS-StartSSHSession document ARNs (shown in the policy in the section above) to the ShellSessionsOnly statement.
 - **Require MFA for an IAM user:** add "Bool": { "aws:MultiFactorAuthPresent": "true" } inside the Condition of the first two statements. On the CLI, the person then needs temporary MFA credentials from aws sts get-session-token. With Identity Center, turn on MFA in its settings instead.
-- **Identity Center users:** ${aws:username} doesn't match their session IDs. Use ${aws:userid}, or check how their session IDs start in Session Manager's Session history and match that.
 
 #### Create the policy (console)
 
@@ -376,7 +382,7 @@ Ways to adjust it:
 #### Or give it through IAM Identity Center (console)
 
 1. IAM Identity Center console, Users, Add user (or use an existing user).
-2. Permission sets, Create permission set, Custom permission set, then under Inline policy paste the policy (with the ${aws:userid} change noted above).
+2. Permission sets, Create permission set, Custom permission set, then under Inline policy paste the policy.
 3. Name it SessionManager-OneIP-Lab, keep the session duration short (for example 1 hour), and create it.
 4. AWS accounts, tick your account, Assign users or groups, choose the person, choose the permission set, then Submit.
 5. The person signs in at your AWS access portal URL, picks the account and the permission set, and opens the console or copies CLI credentials.
@@ -477,7 +483,7 @@ sudo dpkg -i session-manager-plugin.deb
 sudo dnf install -y https://s3.amazonaws.com/session-manager-downloads/plugin/latest/linux_64bit/session-manager-plugin.rpm
 
 # macOS
-brew install --cask session-manager-plugin
+brew install --cask session-manager-plugin   # community cask; AWS documents the signed .pkg installer
 
 # Check it
 session-manager-plugin

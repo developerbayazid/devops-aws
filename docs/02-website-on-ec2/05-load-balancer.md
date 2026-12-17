@@ -343,10 +343,10 @@ For general Linux commands on the servers, see your Linux commands for AWS serve
 
 ## Cost notes and clean-up
 
-- **The ALB bills every hour it exists**, even with no traffic, plus a charge for Load Balancer Capacity Units (LCUs) that grows with new connections, active connections, bytes processed and rule evaluations. The hourly charge alone comes to roughly US$16 to 20 a month for an idle lab ALB, before LCU and public IPv4 charges. Check the Elastic Load Balancing pricing page for ap-south-1 before you leave one running.
+- **The ALB bills every hour it exists**, even with no traffic, plus a charge for Load Balancer Capacity Units (LCUs) that grows with new connections, active connections, bytes processed and rule evaluations. AWS's US East example is $0.0225 per hour, about $16.4 a month, before LCU and public IPv4 charges; check the Mumbai price on the [pricing page](https://aws.amazon.com/elasticloadbalancing/pricing/). Check the Elastic Load Balancing pricing page for ap-south-1 before you leave one running.
 - **Public IPv4 addresses** are charged per hour, and an internet-facing ALB uses one per AZ.
 - **The NAT gateway** also bills hourly plus per GB processed, and is often the biggest cost in this lab.
-- **Data between AZs:** the ALB sending traffic to a target in another AZ is free, but traffic from a private subnet in 1b to the NAT gateway in 1a is charged as cross-AZ data.
+- **Data between AZs:** for the ALB sending traffic to a target in another AZ, see the data transfer section of the pricing page; traffic from a private subnet in 1b to the NAT gateway in 1a is charged as cross-AZ data.
 - **Free tier:** AWS accounts on the older free tier included 750 ALB hours a month for the first 12 months; newer accounts get credits instead. Check **Billing and Cost Management**, **Free Tier** for your account.
 - **ACM public certificates** and Route 53 alias queries to the ALB are free. The hosted zone itself costs a small monthly fee.
 - Set a budget alert in **Billing and Cost Management**, **Budgets** so a forgotten ALB doesn't surprise you.

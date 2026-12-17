@@ -109,7 +109,7 @@ If you register the domain inside Route 53, AWS creates this zone for you, so sk
 3. Choose the registration length and whether it renews automatically.
 4. Fill in the contact details. Privacy protection is on by default for most endings, which hides your details from public WHOIS lookups.
 5. Review and submit. This charges your AWS account for the first year.
-6. Check the registrant email inbox. For a new registration AWS sends a verification email, and the domain can be suspended if you don't confirm it within 15 days.
+6. Check the registrant email inbox. For a new registration AWS sends a verification email, and AWS can suspend the domain if you don't confirm it, as ICANN requires. Confirm the email soon.
 7. Registration usually finishes within minutes to a few hours. Route 53 creates the hosted zone and sets its name servers for you.
 
 ### Option B: keep a domain bought elsewhere and use Route 53 for DNS
@@ -264,7 +264,7 @@ Prices below are AWS list prices at the time of writing and can change; check th
 - **Hosted zone:** $0.50 per zone per month for the first 25 zones. A zone deleted within 12 hours of creating it is not charged, which helps when you are practising.
 - **Queries:** $0.40 per million standard queries. Latency and geolocation queries cost a little more. Queries to alias records that point at AWS resources such as a load balancer are free.
 - **Health checks:** $0.50 per month for a basic check on an AWS endpoint (the first 50 are free), $0.75 for a non-AWS endpoint, more for HTTPS, string matching or fast intervals.
-- **Domain registration:** a yearly fee that depends on the ending; a .com is usually around $15 a year. It isn't refunded if you delete the domain.
+- **Domain registration:** a yearly fee that depends on the ending; check the price for your ending on the [Route 53 pricing page](https://aws.amazon.com/route53/pricing/). It isn't refunded if you delete the domain.
 - **Elastic IP:** every public IPv4 address costs about $0.005 an hour, about $3.65 a month, whether it is attached or not.
 - **ACM public certificates:** free when used with a load balancer or CloudFront.
 
