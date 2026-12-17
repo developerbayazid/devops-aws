@@ -366,7 +366,7 @@ Work in this order: first remove waste (idle and oversized), then change how you
 
 Cost Optimization Hub collects rightsizing, idle resource deletion, Savings Plans and Reserved Instance recommendations in one list, with estimated monthly savings that take your existing discounts into account and do not double-count overlapping actions. It covers EC2, Auto Scaling groups, EBS, Lambda, ECS on Fargate, RDS, Aurora storage, ElastiCache, DynamoDB, NAT gateways and more. Its rightsizing and idle findings come from Compute Optimizer, which is why you opt in to both.
 
-AWS also has a FinOps Agent in preview that investigates anomalies and answers cost questions in plain language. It is worth a look once your tags and exports are in place, but do not build your process around a preview service.
+AWS may offer AI help for investigating cost anomalies. It is worth a look once your tags and exports are in place, but do not build your process around a preview service.
 
 ### 15. Rightsize compute
 
@@ -434,9 +434,9 @@ These change the rate you pay, not the amount you use. All discounts below are A
 
 | Option | What you promise | What you get | Best for |
 | --- | --- | --- | --- |
-| Compute Savings Plan | A fixed spend per hour for 1 or 3 years | Up to 66 percent off EC2 (any family, size or Region), Fargate and Lambda | Most teams. Flexible if you change instance types or Regions. |
-| EC2 Instance Savings Plan | A fixed spend per hour on one instance family in one Region | Up to 72 percent off that family (any size) | Steady servers you are sure will stay on, say, m7g in Mumbai |
-| Database Savings Plan | A fixed spend per hour on databases | Up to 35 percent off RDS, Aurora, DynamoDB, ElastiCache and other database services | Steady database spend across engines |
+| Compute Savings Plan | A fixed spend per hour for 1 or 3 years | Savings vary; AWS says up to 66 percent off EC2 (any family, size or Region), Fargate and Lambda | Most teams. Flexible if you change instance types or Regions. |
+| EC2 Instance Savings Plan | A fixed spend per hour on one instance family in one Region | AWS says up to 72 percent off that family (any size) | Steady servers you are sure will stay on, say, m7g in Mumbai |
+| Database Savings Plan | A fixed spend per hour on databases | AWS says up to 35 percent off supported database services; check the [Savings Plans page](https://aws.amazon.com/savingsplans/) for which services and discounts apply | Steady database spend across engines |
 | Reserved Instances | A specific instance type (Standard) or a changeable one (Convertible) for 1 or 3 years | A discount on that exact usage | Services Savings Plans do not cover, and some RDS, OpenSearch and Redshift cases |
 | Spot Instances | Nothing. AWS can take the instance back with a two-minute warning. | Up to 90 percent off EC2 | Stateless, interruption-tolerant work: CI runners, batch jobs, EKS worker nodes with several types |
 
@@ -527,7 +527,7 @@ Other container savings: rightsize requests to real use, run worker nodes on Gra
 
 ### 24. Trusted Advisor checks
 
-Open **Trusted Advisor** and choose **Cost optimization**. On the Basic and Developer support plans, Trusted Advisor only gives the service limit checks and six security and fault tolerance checks, so the cost optimization checks will be locked. That is fine: Cost Optimization Hub and Compute Optimizer (Step 14) cover the same ground and more. With Business Support+ or higher, the full checks refresh weekly and are worth adding to the monthly review.
+Open **Trusted Advisor** and choose **Cost optimization**. On the Basic and Developer support plans, Trusted Advisor only gives the service limit checks and a small set of security and fault tolerance checks, so the cost optimization checks will be locked. That is fine: Cost Optimization Hub and Compute Optimizer (Step 14) cover the same ground and more. With Business Support+ or higher, the full checks refresh weekly and are worth adding to the monthly review.
 
 ## Part E: Operate, make it a monthly habit
 

@@ -57,9 +57,10 @@ The Well-Architected Framework is AWS's set of best practices for building workl
 AWS updated the framework on November 16, 2026. If you read older blog posts or courses, these are the differences you will notice:
 
 1. The six pillar whitepapers are now one document.
-2. The framework is split into two parts. **Cloud Foundations** covers account and organization-level practices in seven capabilities: multi-account environment, identity and access management, central observability, resource and inventory management, security and compliance, cloud financial management, and networking and connectivity. **Cloud Workloads** covers what you check for each workload.
+2. The framework is split into two parts. **Cloud Foundations** covers account and organization-level practices, such as the multi-account environment, identity and access management, central observability, security and compliance, cloud financial management, and networking. Check the framework page for the current list of capabilities. **Cloud Workloads** covers what you check for each workload.
 3. Each pillar is now organized into capabilities, and each capability holds a question such as "REL10: How do you use fault isolation to protect your workload?" with its best practices under it (REL10-BP01, BP02 and so on).
-4. Workload best practices went from 307 to 216 by merging overlaps, and practices about business strategy and people were retired.
+4. Overlapping workload best practices were merged, and practices about business strategy and people were retired. Read AWS's release notes for the details.
+5. The capability names and IDs in this guide (OPS01, REL10, COST10 and so on) may change when AWS updates the framework. Check them against the [current framework pages](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) before you rely on an ID.
 
 The Tool shows the current question set, so if a question in the Tool reads differently from this guide, follow the Tool. AWS also offers automated reviews (the Well-Architected Agent and Well-Architected optimization). This guide uses the manual Tool, because answering the questions yourself is how you learn them.
 
