@@ -40,7 +40,7 @@ Short click steps for the whole lab, in build order. Pick your region at the top
 
 1. **IAM**, **User groups**, **Create group**.
 2. **User group name:**  `DevOps-Lab`.
-3. **Attach permissions policies:** tick `AmazonEC2FullAccess` and `AmazonVPCFullAccess` (or `AdministratorAccess` for a lab).
+3. **Attach permissions policies:** tick `AdministratorAccess` for the lab. (`AmazonEC2FullAccess` and `AmazonVPCFullAccess` alone are not enough: they lack `iam:PassRole`, which you need in step 9 to attach `EC2-SSM-Role`.)
 4. Click **Create user group**.
 
 **Create a user and put it in the group:**
@@ -86,14 +86,11 @@ More detail in the study guide: section 1, "Create an IAM user and give it permi
 3. Click **Create key pair**. The browser downloads `lab-key.pem`, and only this once.
 4. On your laptop, move it and lock it:
 
-`mkdir -p ~/.ssh`
-
 ```
+mkdir -p ~/.ssh
 mv ~/Downloads/lab-key.pem ~/.ssh/
 chmod 400 ~/.ssh/lab-key.pem
 ```
-
-
 
 **To edit or change it:** a key pair can't be edited or downloaded again. Create a new one, or use **Actions**, **Import key pair** for your own public key. To delete one, select it, **Actions**, **Delete**; servers already using it keep working.
 
@@ -166,7 +163,7 @@ More detail in the study guide: section 6, "Create the public route table" and "
 
 1. **VPC**, **Elastic IPs**, **Allocate Elastic IP address**, **Allocate**. Name it `nat-eip`.
 2. **NAT gateways**, **Create NAT gateway**.
-3. **Name:**  `lab-nat`. **Subnet:**  `public-subnet-1a`. **Connectivity type:** Public. **Elastic IP allocation ID:**  `nat-eip`.
+3. **Name:**  `lab-nat`. If the console asks for an **Availability mode**, choose **Zonal**. **Subnet:**  `public-subnet-1a`. **Connectivity type:** Public. **Elastic IP allocation ID:**  `nat-eip`.
 4. Click **Create NAT gateway**. Wait until **State** is **Available**.
 5. **Route tables**, select `private-rt`, **Routes**, **Edit routes**, **Add route**. **Destination:**  `0.0.0.0/0`. **Target:** NAT Gateway, `lab-nat`. **Save changes**.
 
@@ -212,7 +209,7 @@ More detail in the study guide: section 8, "Create a security group".
 9. **Auto-assign public IP:** Enable.
 10. **Firewall (security groups):**  **Select existing security group**, `public-web-sg`.
 11. **Advanced details**, **IAM instance profile:**  `EC2-SSM-Role`.
-12. Click **Launch instance**. Wait for **Running** and **2/2 checks passed**.
+12. Click **Launch instance**. Wait for **Running** and for the status checks to pass.
 
 **Private server:**
 

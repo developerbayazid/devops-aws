@@ -43,8 +43,6 @@
 
 <!-- /github-only -->
 
-Dec 14, 2026 · @Bayazid Hasan
-
 ## Start here: how this notebook works
 
 **In one line:** you build a private network (VPC) in AWS, split it into a public part and a private part, put a web server in the public part and an internal server in the private part, and connect to both safely.
@@ -179,9 +177,8 @@ IAM (Identity and Access Management) decides **who** can do **what** in your AWS
 
 A policy has statements. Each statement says `Effect` (Allow or Deny), `Action` (which API calls), and `Resource` (which things). By default everything is denied; an explicit `Deny` always beats an `Allow`.
 
-`{`
-
-```
+```json
+{
   "Version": "2012-10-17",
   "Statement": [
     {
@@ -192,8 +189,6 @@ A policy has statements. Each statement says `Effect` (Allow or Deny), `Action` 
   ]
 }
 ```
-
-
 
 Three kinds of policy:
 
@@ -209,7 +204,7 @@ First create a group, so permissions live in one place:
 
 1. Open the **IAM** console, then **User groups** and **Create group**.
 2. Name it, for example `Admins` or `DevOps-Lab`.
-3. Under **Attach permissions policies**, tick the policies (for a lab: `AdministratorAccess`, or `AmazonEC2FullAccess` + `AmazonVPCFullAccess`).
+3. Under **Attach permissions policies**, tick the policies (for a lab: `AdministratorAccess`). `AmazonEC2FullAccess` and `AmazonVPCFullAccess` are not enough on their own: they do not allow `iam:PassRole`, so the user could not attach the `EC2-SSM-Role` to an instance.
 4. Click **Create user group**.
 
 Then create the user:
@@ -223,7 +218,7 @@ Then create the user:
 
 If a tool needs CLI access, open the user, **Security credentials**, **Create access key**. Keys are permanent secrets: never commit them to Git, and delete ones you no longer use.
 
-AWS now suggests **IAM Identity Center** for human sign-in in bigger setups (short-lived credentials, one login for many accounts). For a single learning account, IAM users are what your class uses and are fine.
+AWS now suggests **IAM Identity Center** for human sign-in in bigger setups (short-lived credentials, one login for many accounts). For a single learning account, an IAM user is fine.
 
 ### Change permissions later (existing users and groups)
 
@@ -287,7 +282,7 @@ An IPv4 address is 32 bits, written as four numbers from 0 to 255 separated by d
 
 ### IPv6
 
-An IPv6 address is 128 bits, written as eight groups of hex: `2600:1f18:abcd:1200::25`. There are so many that every device can have its own public address. In AWS, IPv6 is optional: a VPC can get an AWS-provided `/56` block and each subnet a `/64`. IPv6 addresses in AWS are all globally unique (public by nature), and there is no NAT for them; to let private servers reach out over IPv6 without being reachable, you use an **egress-only internet gateway**. For your class, you can stay IPv4-only.
+An IPv6 address is 128 bits, written as eight groups of hex: `2600:1f18:abcd:1200::25`. There are so many that every device can have its own public address. In AWS, IPv6 is optional: a VPC can get an AWS-provided `/56` block and each subnet a `/64`. IPv6 addresses in AWS are all globally unique (public by nature), and there is no NAT for them; to let private servers reach out over IPv6 without being reachable, you use an **egress-only internet gateway**. For this lab, you can stay IPv4-only.
 
 |  | IPv4 | IPv6 |
 | --- | --- | --- |
@@ -361,11 +356,11 @@ A **VPC** (Virtual Private Cloud) is your own private network inside AWS, cut of
 - A VPC lives in **one region** (for example Mumbai, `ap-south-1`) but spans all of that region's **Availability Zones** (AZs), which are separate data centers.
 - The **VPC CIDR** is the address range for the whole VPC, such as `10.0.0.0/16` (65,536 addresses). Every subnet must take its range from inside it.
 - You can add more CIDR blocks later, but you can't shrink or change the first one, so pick a roomy one. `10.0.0.0/16` is the usual choice.
-- Every region already has a **default VPC** (`172.31.0.0/16`) with public subnets, so a beginner can launch EC2 without building anything. Don't delete it; in class you build your own **custom VPC** to learn how the parts fit.
+- Every region already has a **default VPC** (`172.31.0.0/16`) with public subnets, so a beginner can launch EC2 without building anything. Don't delete it; in this guide you build your own **custom VPC** to learn how the parts fit.
 - A new custom VPC comes with a **main route table**, a **default network ACL** (allows everything) and a **default security group**. It does **not** come with an internet gateway, so nothing in it can reach the internet yet.
 - A VPC itself costs nothing. You pay for things inside it, such as NAT gateways, public IPv4 addresses and EC2.
 
-### Create a VPC (console, the "VPC only" way you learn in class)
+### Create a VPC (console, the "VPC only" way)
 
 1. Pick your region at the top right (for example **Asia Pacific (Mumbai)**). Everything you build next must be in the same region.
 2. Open the **VPC** console, then **Your VPCs**, then **Create VPC**.
@@ -458,13 +453,10 @@ An **internet gateway** is the door between your VPC and the public internet. It
 
 CLI equivalent, for reference:
 
-`IGW_ID=$(aws ec2 create-internet-gateway --query 'InternetGateway.InternetGatewayId' --output text)`
-
 ```bash
+IGW_ID=$(aws ec2 create-internet-gateway --query 'InternetGateway.InternetGatewayId' --output text)
 aws ec2 attach-internet-gateway --internet-gateway-id "$IGW_ID" --vpc-id vpc-0123456789abcdef0
 ```
-
-
 
 **Recap:** create → attach to VPC · one IGW per VPC · free · useless until a route table points `0.0.0.0/0` at it.
 
@@ -553,10 +545,11 @@ Cheaper options while learning: skip internet access for private servers and rea
 
 1. **VPC** console, **NAT gateways**, **Create NAT gateway**.
 2. **Name:**  `lab-nat`.
-3. **Subnet:**  `public-subnet-1a` (the public one, not the private one).
-4. **Connectivity type:** Public.
-5. **Elastic IP allocation ID:** click **Allocate Elastic IP** (or pick one you already allocated).
-6. Click **Create NAT gateway**. Wait until **State** is **Available** (a minute or two).
+3. If the console asks for an **Availability mode**, choose **Zonal**. This lab uses one NAT gateway in one Availability Zone. (The **Regional** mode needs no subnet and AWS manages the IP addresses; it is billed per Availability Zone it covers, see [Regional NAT gateways](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html).)
+4. **Subnet:**  `public-subnet-1a` (the public one, not the private one).
+5. **Connectivity type:** Public.
+6. **Elastic IP allocation ID:** click **Allocate Elastic IP** (or pick one you already allocated).
+7. Click **Create NAT gateway**. Wait until **State** is **Available** (a minute or two).
 
 ### Point the private subnet at it
 
@@ -593,7 +586,7 @@ Both lead to the internet, so they are easy to mix up. The IGW is the VPC's only
 
 Rule of thumb: if the internet must reach the server, use the IGW and a public subnet. If the server only needs to reach the internet, keep it private and use the NAT gateway.
 
-**Recap:** EIP = static public IPv4, ~$3.65/month each, release when unused · NAT goes in the **public** subnet with an EIP · private route table points to it · ~$33/month + data, delete after class · deleting NAT doesn't release its EIP.
+**Recap:** EIP = static public IPv4, ~$3.65/month each, release when unused · NAT goes in the **public** subnet with an EIP · private route table points to it · ~$33/month + data, delete when you finish · deleting NAT doesn't release its EIP.
 
 ## 8. Security groups and network ACLs
 
@@ -670,20 +663,17 @@ AWS shows you the private key **only once**, at creation. Lose it and you can't 
 
 Move it somewhere safe and lock its permissions, or SSH refuses to use it ("UNPROTECTED PRIVATE KEY FILE"):
 
-`mkdir -p ~/.ssh`
-
-```
+```bash
+mkdir -p ~/.ssh
 mv ~/Downloads/lab-key.pem ~/.ssh/
 chmod 400 ~/.ssh/lab-key.pem
 ```
 
-
-
 On Windows PowerShell, the equivalent is to remove inherited permissions:
 
-`icacls $env:USERPROFILE\.ssh\lab-key.pem /inheritance:r /grant:r "$($env:USERNAME):(R)"`
-
-
+```powershell
+icacls $env:USERPROFILE\.ssh\lab-key.pem /inheritance:r /grant:r "$($env:USERNAME):(R)"
+```
 
 You can also import your own existing public key (`~/.ssh/id_ed25519.pub`) with **Actions**, **Import key pair**, so you never download a private key from AWS at all.
 
@@ -721,18 +711,15 @@ Default login users by AMI: **Ubuntu** → `ubuntu`, **Amazon Linux 2023** → `
 8. **Advanced details**, **IAM instance profile:**  `EC2-SSM-Role`.
 9. Optional, **User data** (runs once at first boot; this installs Nginx for you on Ubuntu):
 
-`#!/bin/bash`
-
-```
+```bash
+#!/bin/bash
 apt-get update -y
 apt-get install -y nginx
 systemctl enable --now nginx
 echo "<h1>Hello from $(hostname -f)</h1>" > /var/www/html/index.html
 ```
 
-
-
-10. Click **Launch instance**. In **Instances**, wait for **Instance state: Running** and **Status check: 2/2 checks passed**.
+10. Click **Launch instance**. In **Instances**, wait for **Instance state: Running** and **Status check:** all checks passed (the console may show 2/2 or 3/3, depending on the account).
 11. Select it and note its **Public IPv4 address** and **Private IPv4 address**.
 
 ### Launch the private server (console)
@@ -765,38 +752,31 @@ The **AWS CLI** lets you do from a terminal everything you click in the console.
 
 Linux (x86_64):
 
-`curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o awscliv2.zip`
-
 ```
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o awscliv2.zip
 unzip awscliv2.zip
 sudo ./aws/install
 aws --version
 ```
 
-
-
 macOS:
 
-`curl "https://awscli.amazonaws.com/AWSCLIV2.pkg" -o AWSCLIV2.pkg`
-
 ```bash
+curl "https://awscli.amazonaws.com/AWSCLIV2.pkg" -o AWSCLIV2.pkg
 sudo installer -pkg AWSCLIV2.pkg -target /
 aws --version
 ```
 
-
-
 Windows (PowerShell or Command Prompt):
 
-`msiexec.exe /i https://awscli.amazonaws.com/AWSCLIV2.msi`
-
-```bash
+```powershell
+msiexec.exe /i https://awscli.amazonaws.com/AWSCLIV2.msi
 aws --version
 ```
 
-### Set up an AWS CLI profile for your IAM user
+### Set up an AWS CLI profile for your IAM user
 
-A **profile** is a named set of credentials plus a default region and output format, saved on your computer. You can keep several side by side, for example `default` for your own account, `lab` for class and `work` for your job, and pick one per command.
+A **profile** is a named set of credentials plus a default region and output format, saved on your computer. You can keep several side by side, for example `default` for your own account, `lab` for practice and `work` for your job, and pick one per command.
 
 **Step 1. Create an access key for the IAM user** (in the console, after you created the user in section 1):
 
@@ -953,63 +933,48 @@ For a personal learning account, an IAM user with access keys is fine if you pro
 
 ### Useful EC2 commands
 
-`# All instances: ID, name, state, private IP, public IP`
-
 ```bash
+# All instances: ID, name, state, private IP, public IP
 aws ec2 describe-instances \
   --query 'Reservations[].Instances[].[InstanceId, Tags[?Key==`Name`]|[0].Value, State.Name, PrivateIpAddress, PublicIpAddress]' \
   --output table
-```
 
-```
 # Just the public IP of web-public
 aws ec2 describe-instances \
   --filters "Name=tag:Name,Values=web-public" "Name=instance-state-name,Values=running" \
   --query 'Reservations[].Instances[].PublicIpAddress' --output text
-```
 
-```
 # Start / stop
 aws ec2 start-instances --instance-ids i-0123456789abcdef0
 aws ec2 stop-instances  --instance-ids i-0123456789abcdef0
-```
 
-```
 # Your VPCs and subnets
 aws ec2 describe-vpcs --query 'Vpcs[].[VpcId, CidrBlock, Tags[?Key==`Name`]|[0].Value]' --output table
 aws ec2 describe-subnets --filters "Name=vpc-id,Values=vpc-0123456789abcdef0" \
   --query 'Subnets[].[SubnetId, CidrBlock, AvailabilityZone, MapPublicIpOnLaunch]' --output table
 ```
 
-### SSH into the public server
+### SSH into the public server
 
 The CLI manages AWS; plain `ssh` logs into the server. You need: the public IP, the key, the right user, and port 22 open to your IP in `public-web-sg`.
 
-`PUBLIC_IP=$(aws ec2 describe-instances \`
-
 ```
+PUBLIC_IP=$(aws ec2 describe-instances \
   --filters "Name=tag:Name,Values=web-public" "Name=instance-state-name,Values=running" \
   --query 'Reservations[].Instances[].PublicIpAddress' --output text)
-```
 
-```bash
 ssh -i ~/.ssh/lab-key.pem ubuntu@"$PUBLIC_IP"      # Ubuntu
 ssh -i ~/.ssh/lab-key.pem ec2-user@"$PUBLIC_IP"    # Amazon Linux
 ```
 
-
-
 Type `yes` the first time to trust the server's fingerprint. Save typing with `~/.ssh/config`:
 
-`Host bastion`
-
-```
+```text
+Host bastion
     HostName 13.233.10.20        # the public IP or Elastic IP
     User ubuntu
     IdentityFile ~/.ssh/lab-key.pem
 ```
-
-
 
 Then just `ssh bastion`. If you attach an Elastic IP, this entry never needs updating.
 
@@ -1027,22 +992,19 @@ The private server has no public IP and no route in from the internet, so you ca
 
 Your key stays on your laptop. SSH opens a tunnel through the bastion and logs into the private server from your machine.
 
-`ssh -i ~/.ssh/lab-key.pem -o "ProxyCommand=ssh -i ~/.ssh/lab-key.pem -W %h:%p ubuntu@BASTION_PUBLIC_IP" ubuntu@10.0.2.15`
-
-
+```
+ssh -i ~/.ssh/lab-key.pem -o "ProxyCommand=ssh -i ~/.ssh/lab-key.pem -W %h:%p ubuntu@BASTION_PUBLIC_IP" ubuntu@10.0.2.15
+```
 
 Cleaner with `~/.ssh/config` (add under the `bastion` entry above):
 
-`Host app-private`
-
 ```
+Host app-private
     HostName 10.0.2.15           # the private server's private IP
     User ubuntu
     IdentityFile ~/.ssh/lab-key.pem
     ProxyJump bastion
 ```
-
-
 
 Then `ssh app-private`. Needs: `private-app-sg` allows port 22 from `public-web-sg`.
 
@@ -1050,31 +1012,25 @@ Then `ssh app-private`. Needs: `private-app-sg` allows port 22 from `public-web-
 
 You SSH to the bastion with `-A`, and the bastion borrows your laptop's key (via the agent) to reach the private server.
 
-`ssh-add ~/.ssh/lab-key.pem          # load the key into your local agent`
-
 ```bash
+ssh-add ~/.ssh/lab-key.pem          # load the key into your local agent
 ssh -A ubuntu@BASTION_PUBLIC_IP     # -A forwards the agent
 # now on the bastion:
 ssh ubuntu@10.0.2.15
 ```
 
-
-
 The key file never lands on the bastion, but while you're connected, anyone with root on the bastion can use your agent. ProxyJump is safer.
 
 ### Way 3: copy the key onto the bastion (works, but avoid)
 
-`scp -i ~/.ssh/lab-key.pem ~/.ssh/lab-key.pem ubuntu@BASTION_PUBLIC_IP:~/.ssh/`
-
 ```bash
+scp -i ~/.ssh/lab-key.pem ~/.ssh/lab-key.pem ubuntu@BASTION_PUBLIC_IP:~/.ssh/
 ssh -i ~/.ssh/lab-key.pem ubuntu@BASTION_PUBLIC_IP
 chmod 400 ~/.ssh/lab-key.pem
 ssh -i ~/.ssh/lab-key.pem ubuntu@10.0.2.15
 ```
 
-
-
-If the public server is ever hacked, the attacker now holds the key to every private server. Fine for a five-minute class demo; never in real work.
+If the public server is ever hacked, the attacker now holds the key to every private server. Fine for a five-minute demo; never in real work.
 
 ### Way 4: AWS Systems Manager Session Manager (recommended)
 
@@ -1088,10 +1044,10 @@ If the public server is ever hacked, the attacker now holds the key to every pri
 2. **IAM instance role** with `AmazonSSMManagedInstanceCore` (the `EC2-SSM-Role` from section 1) attached to the instance.
 3. **A network path to SSM over HTTPS**, one of:
    - **through the NAT gateway** (private subnet route `0.0.0.0/0 → nat`), simplest if you already have one; or
-   - **through VPC interface endpoints**, so the private subnet needs no internet at all. Create endpoints for `com.amazonaws.<region>.ssm` and `com.amazonaws.<region>.ssmmessages`; also `ec2messages` if your SSM Agent is older than 3.3.40.0. Turn on **Enable private DNS** on each, keep the VPC's DNS hostnames and DNS resolution on, and give the endpoints a security group that allows **inbound TCP 443 from the VPC CIDR** (`10.0.0.0/16`).
+   - **through VPC interface endpoints**, so the private subnet needs no internet at all. Create endpoints for `com.amazonaws.<region>.ssm`, `com.amazonaws.<region>.ssmmessages` and `com.amazonaws.<region>.ec2messages`. AWS still lists all three. From SSM Agent 3.3.40.0, Systems Manager uses `ssmmessages` instead of `ec2messages` whenever it can. Turn on **Enable private DNS** on each, keep the VPC's DNS hostnames and DNS resolution on, and give the endpoints a security group that allows **inbound TCP 443 from the VPC CIDR** (`10.0.0.0/16`).
 4. **Your own IAM user** allowed to start sessions (`AdministratorAccess` covers it; a narrow policy allows `ssm:StartSession` on the instance).
 
-**Cost of the endpoint path:** interface endpoints are billed per endpoint per AZ per hour plus per GB. AWS's pricing example uses **$0.01 per hour** per endpoint and **$0.01 per GB** ([PrivateLink pricing](https://aws.amazon.com/privatelink/pricing/)), so two endpoints in one AZ is about $15 a month and three about $22. Cheaper than a NAT gateway (~$33), not free, so delete them after class too.
+**Cost of the endpoint path:** interface endpoints are billed per endpoint per AZ per hour plus per GB. AWS's pricing example uses **$0.01 per hour** per endpoint and **$0.01 per GB** ([PrivateLink pricing](https://aws.amazon.com/privatelink/pricing/)), so three endpoints in one AZ is about $22 a month. Cheaper than a NAT gateway (~$33), not free, so delete them when you finish too.
 
 Create the endpoints (console):
 
@@ -1101,7 +1057,7 @@ Create the endpoints (console):
 4. **VPC:**  `lab-vpc`. Under **Additional settings**, keep **Enable DNS name** ticked.
 5. **Subnets:** tick `ap-south-1a`, choose `private-subnet-1a`.
 6. **Security groups:**  `ssm-endpoint-sg`. Click **Create endpoint**.
-7. Repeat for `ssmmessages` (and `ec2messages` if needed).
+7. Repeat for `ssmmessages` and `ec2messages`.
 
 Connect from the console:
 
@@ -1111,75 +1067,55 @@ Connect from the console:
 
 Connect from the CLI. First install the **Session Manager plugin** for the AWS CLI:
 
-`# Ubuntu / Debian`
-
 ```bash
+# Ubuntu / Debian
 curl "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb" -o session-manager-plugin.deb
 sudo dpkg -i session-manager-plugin.deb
-```
 
-```
 # macOS (Homebrew)
-brew install --cask session-manager-plugin
-```
+brew install --cask session-manager-plugin   # community cask; AWS documents the signed .pkg installer instead
 
-```
 session-manager-plugin   # prints a success message if installed
 ```
-
-
 
 (Windows: download and run `SessionManagerPluginSetup.exe` from the AWS Session Manager plugin page.)
 
 Then:
 
-`# A shell on the private server`
-
 ```bash
+# A shell on the private server
 aws ssm start-session --target i-0123456789abcdef0
-```
 
-```
 # Forward the server's port 80 to your laptop's 8080, then open http://localhost:8080
 aws ssm start-session --target i-0123456789abcdef0 \
   --document-name AWS-StartPortForwardingSession \
   --parameters '{"portNumber":["80"],"localPortNumber":["8080"]}'
-```
 
-```
 # Reach something behind the server (for example a database) through it
 aws ssm start-session --target i-0123456789abcdef0 \
   --document-name AWS-StartPortForwardingSessionToRemoteHost \
   --parameters '{"host":["10.0.2.50"],"portNumber":["5432"],"localPortNumber":["5432"]}'
 ```
 
-
-
 **SSH over SSM** (lets you use `ssh`, `scp` and VS Code Remote-SSH with no port 22 open in any security group). Add to `~/.ssh/config`:
 
-`Host i-* mi-*`
-
-```
+```text
+Host i-* mi-*
     ProxyCommand sh -c "aws ssm start-session --target %h --document-name AWS-StartSSHSession --parameters 'portNumber=%p'"
 ```
 
-
-
 Then:
 
-`ssh -i ~/.ssh/lab-key.pem ubuntu@i-0123456789abcdef0`
-
 ```bash
+ssh -i ~/.ssh/lab-key.pem ubuntu@i-0123456789abcdef0
 scp -i ~/.ssh/lab-key.pem ./app.tar.gz ubuntu@i-0123456789abcdef0:/tmp/
 ```
-
-
 
 You still need the key for SSH-over-SSM, but the SSH rule in `private-app-sg` can be deleted.
 
 ### Way 5: EC2 Instance Connect Endpoint (EICE)
 
-**What it is:** an AWS-managed endpoint you place in your VPC. It opens a private tunnel from AWS to an instance's private IP on port 22, after checking IAM. No public IP, no bastion, no agent needed on the server. There is **no additional charge** for EICE itself; cross-AZ data transfer is billed if the endpoint and instance are in different AZs ([AWS docs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-with-ec2-instance-connect-endpoint.html)). Limits: one endpoint per VPC and subnet, 20 concurrent connections, and each connection lasts at most 1 hour.
+**What it is:** an AWS-managed endpoint you place in your VPC. It opens a private tunnel from AWS to an instance's private IP on port 22, after checking IAM. No public IP, no bastion, no agent needed on the server. There is **no additional charge** for EICE itself; cross-AZ data transfer is billed if the endpoint and instance are in different AZs ([AWS docs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-with-ec2-instance-connect-endpoint.html)). Limits: one endpoint per VPC and per subnet, up to five per account per Region, 20 concurrent connections per endpoint, and each connection lasts at most 1 hour ([quotas](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/eice-quotas.html)).
 
 Set it up:
 
@@ -1190,19 +1126,16 @@ Set it up:
 
 Or from your terminal (AWS CLI v2, your IAM user needs `ec2-instance-connect:OpenTunnel`):
 
-`# Simplest`
-
 ```bash
+# Simplest
 aws ec2-instance-connect ssh --instance-id i-0123456789abcdef0 --os-user ubuntu --connection-type eice
-```
 
-```
 # Using your own key with normal ssh
 ssh -i ~/.ssh/lab-key.pem ubuntu@i-0123456789abcdef0 \
   -o ProxyCommand='aws ec2-instance-connect open-tunnel --instance-id i-0123456789abcdef0'
 ```
 
-### Which one to use
+### Which one to use
 
 | Way | Needs a bastion | Inbound port 22 | Key on bastion | Extra cost | Verdict |
 | --- | --- | --- | --- | --- | --- |
@@ -1224,16 +1157,13 @@ Sources: [Session Manager VPC endpoints](https://docs.aws.amazon.com/systems-man
 
 ### Ubuntu (24.04 / 22.04)
 
-`sudo apt update`
-
 ```bash
+sudo apt update
 sudo apt install -y nginx
 sudo systemctl enable --now nginx     # start now and at every boot
 systemctl status nginx --no-pager     # should say active (running)
 curl -I http://localhost              # should return HTTP/1.1 200 OK
 ```
-
-
 
 - Web root: `/var/www/html/`
 - Site config: `/etc/nginx/sites-available/default` (enabled via the link in `/etc/nginx/sites-enabled/`)
@@ -1242,15 +1172,12 @@ curl -I http://localhost              # should return HTTP/1.1 200 OK
 
 ### Amazon Linux 2023
 
-`sudo dnf install -y nginx`
-
 ```bash
+sudo dnf install -y nginx
 sudo systemctl enable --now nginx
 systemctl status nginx --no-pager
 curl -I http://localhost
 ```
-
-
 
 - Web root: `/usr/share/nginx/html/`
 - Config: `/etc/nginx/nginx.conf`, plus your own files in `/etc/nginx/conf.d/*.conf`
@@ -1258,29 +1185,26 @@ curl -I http://localhost
 
 ### Change the page
 
-`echo '<h1>Hello from my AWS public server</h1>' | sudo tee /var/www/html/index.html        # Ubuntu`
-
 ```bash
+echo '<h1>Hello from my AWS public server</h1>' | sudo tee /var/www/html/index.html        # Ubuntu
 echo '<h1>Hello from my AWS public server</h1>' | sudo tee /usr/share/nginx/html/index.html # Amazon Linux
 ```
 
-### Everyday commands
-
-`sudo nginx -t                  # check config syntax before reloading`
+### Everyday commands
 
 ```bash
+sudo nginx -t                  # check config syntax before reloading
 sudo systemctl reload nginx    # apply config changes without downtime
 sudo systemctl restart nginx   # full restart
 sudo tail -f /var/log/nginx/access.log /var/log/nginx/error.log
 ```
 
-### Optional: public Nginx in front of an app on the private server
+### Optional: public Nginx in front of an app on the private server
 
 A common real pattern: only the public server faces the internet, and it forwards requests to an app running on the private server (for example on port 8080). `private-app-sg` must allow port 8080 from `public-web-sg` (section 8). On the public Ubuntu server, replace the `location /` block in `/etc/nginx/sites-available/default`:
 
-`location / {`
-
 ```
+location / {
     proxy_pass http://10.0.2.15:8080;   # the private server's private IP
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
@@ -1288,8 +1212,6 @@ A common real pattern: only the public server faces the internet, and it forward
     proxy_set_header X-Forwarded-Proto $scheme;
 }
 ```
-
-
 
 Then `sudo nginx -t && sudo systemctl reload nginx`. In production this job is usually done by an Application Load Balancer instead.
 
@@ -1311,15 +1233,15 @@ For anyone in the world to open `http://<your-ip>`, **five things must all be tr
 
 From the server itself (proves Nginx works):
 
-`curl -I http://localhost`
-
-
+```
+curl -I http://localhost
+```
 
 From your laptop (proves the whole path works):
 
-`curl -I http://13.233.10.20     # your public IP or Elastic IP`
-
-
+```
+curl -I http://13.233.10.20     # your public IP or Elastic IP
+```
 
 Or open `http://13.233.10.20` in a browser. Use `http://`, not `https://`: HTTPS only works after you install a TLS certificate.
 
@@ -1329,14 +1251,13 @@ Or open `http://13.233.10.20` in a browser. Use `http://`, not `https://`: HTTPS
 - Point a domain at it: create an **A record** (for example `app.example.com → 13.233.10.20`) in Route 53 or your domain registrar's DNS.
 - Add HTTPS with a free Let's Encrypt certificate (needs the domain to point at the server first, and port 80 and 443 open):
 
-`# Ubuntu`
-
 ```bash
+# Ubuntu
 sudo apt install -y certbot python3-certbot-nginx
 sudo certbot --nginx -d app.example.com
 ```
 
-### Common mistakes
+### Common mistakes
 
 | Symptom | Usual cause |
 | --- | --- |
@@ -1367,7 +1288,7 @@ The NAT gateway is the one item in this lab that quietly runs up a bill. Everyth
 | EC2 `t3.micro` | Per second while running | Depends on region; check the console |
 | EBS disk (8 GiB gp3) | Per GB-month, even when the instance is stopped | Under $1 |
 
-New AWS accounts opened since mid-2025 get a free plan with up to $200 in credits for 6 months instead of the old 12-month free tier ([AWS announcement](https://aws.amazon.com/about-aws/whats-new/2025/07/aws-free-tier-credits-month-free-plan)). Credits are used up by things like the NAT gateway too. Check **Billing and Cost Management**, **Free Tier** and **Bills** after each class, and set a **budget alert** (Billing, **Budgets**, **Create budget**, for example $5).
+New AWS accounts opened since mid-2025 get a free plan instead of the old 12-month free tier. You get $100 in credits at sign-up and can earn up to $100 more by completing activities. The plan ends after 6 months or when the credits run out, whichever comes first ([AWS announcement](https://aws.amazon.com/about-aws/whats-new/2025/07/aws-free-tier-credits-month-free-plan)). Credits are used up by things like the NAT gateway too. Check **Billing and Cost Management**, **Free Tier** and **Bills** each time you finish practising, and set a **budget alert** (Billing, **Budgets**, **Create budget**, for example $5).
 
 ### Cleanup order after practice
 
@@ -1381,7 +1302,7 @@ Delete in this order, because AWS won't delete something another resource still 
 6. Delete custom **route tables**, **subnets** and **security groups**.
 7. Delete the **VPC** (deleting the VPC from the console also offers to remove what's left inside it).
 
-Or keep the free parts (VPC, subnets, route tables, SGs, IGW) for next class and only delete the NAT gateway, EIPs and endpoints, and stop the instances.
+Or keep the free parts (VPC, subnets, route tables, SGs, IGW) for next time and only delete the NAT gateway, EIPs and endpoints, and stop the instances.
 
 ## 16. Troubleshooting
 
@@ -1415,15 +1336,12 @@ Find the row that matches what you see, check the likely cause in the middle col
 
 Useful checks on the server:
 
-`ip addr                       # shows only the private IP, that's normal`
-
 ```bash
+ip addr                       # shows only the private IP, that's normal
 curl -s https://checkip.amazonaws.com   # shows the public IP the internet sees (EIP or NAT's EIP)
 sudo ss -tlnp                 # which ports are listening
 ping -c 3 8.8.8.8             # outbound internet works? (ICMP must be allowed outbound, it is by default)
 ```
-
-
 
 The **VPC Reachability Analyzer** (VPC console, **Reachability Analyzer**) can trace a path between, say, the internet gateway and an instance on port 80 and tell you exactly which route or rule blocks it. Each analysis has a small charge.
 
@@ -1498,7 +1416,7 @@ The **VPC Reachability Analyzer** (VPC console, **Reachability Analyzer**) can t
 | Private subnet | `10.0.2.0/24`, `ap-south-1a` | Auto-assign off; `private-rt` |
 | Internet gateway | `lab-igw` | Attached to `lab-vpc` |
 | `public-rt` | `0.0.0.0/0 → lab-igw` | Associated with public subnet |
-| NAT gateway | `lab-nat` in public subnet | Elastic IP; delete after class |
+| NAT gateway | `lab-nat` in public subnet | Elastic IP; delete when you finish |
 | `private-rt` | `0.0.0.0/0 → lab-nat` | Associated with private subnet |
 | `public-web-sg` | 22 from My IP; 80, 443 from `0.0.0.0/0` | On `web-public` |
 | `private-app-sg` | 22 from `public-web-sg` | On `app-private` |
@@ -1506,9 +1424,8 @@ The **VPC Reachability Analyzer** (VPC console, **Reachability Analyzer**) can t
 
 Commands you'll use most:
 
-`aws sts get-caller-identity                                   # who am I`
-
 ```bash
+aws sts get-caller-identity                                   # who am I
 aws ec2 describe-instances --query 'Reservations[].Instances[].[InstanceId,State.Name,PrivateIpAddress,PublicIpAddress]' --output table
 ssh -i ~/.ssh/lab-key.pem ubuntu@<public-ip>                   # public server
 ssh -J ubuntu@<public-ip> ubuntu@10.0.2.15                     # private server via bastion (key loaded with ssh-add)
@@ -1518,8 +1435,6 @@ sudo apt install -y nginx && sudo systemctl enable --now nginx  # Ubuntu web ser
 sudo dnf install -y nginx && sudo systemctl enable --now nginx  # Amazon Linux web server
 curl -I http://<public-ip>                                    # test from your laptop
 ```
-
-
 
 Before you log off: delete the NAT gateway, release Elastic IPs, delete VPC endpoints, stop or terminate the instances.
 
