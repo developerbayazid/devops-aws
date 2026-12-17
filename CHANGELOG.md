@@ -7,3 +7,4 @@
 - Documentation site on GitHub Pages and a full clickable contents in the README.
 - Published Phases 2 to 11: the handbook is complete, with all 40 guides.
 - Added page descriptions, social meta tags, canonical links and a sitemap to the site.
+- Documentation site: shell commands appear in a terminal window, files and code in an editor window with line numbers.

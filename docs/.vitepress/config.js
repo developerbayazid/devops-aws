@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { posix } from 'node:path'
 import { defineConfig } from 'vitepress'
+import { codeWindows } from './code-windows.js'
 
 const repo = 'https://github.com/developerbayazid/devops-aws'
 const data = JSON.parse(readFileSync(new URL('../../tools/guides.json', import.meta.url), 'utf8'))
@@ -89,6 +90,7 @@ export default defineConfig({
   markdown: {
     config: (md) => {
       siteLinks(md)
+      codeWindows(md)
       // Guides show template syntax such as {{ .Values }}; stop Vue from reading it.
       const text = md.renderer.rules.text || ((tokens, i) => md.utils.escapeHtml(tokens[i].content))
       md.renderer.rules.text = (tokens, i, ...rest) => {

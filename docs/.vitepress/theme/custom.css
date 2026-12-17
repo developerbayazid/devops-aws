@@ -1,0 +1,84 @@
+/* Code windows: shell commands sit in a terminal, files and code in an editor. */
+.vp-doc .win {
+  margin: 16px 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.vp-doc .win div[class*='language-'] {
+  margin: 0;
+  border-radius: 0;
+}
+
+.vp-doc .win .lang {
+  display: none;
+}
+
+.win-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.win-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.win-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.win-dots i:nth-child(2) {
+  background: #febc2e;
+}
+
+.win-dots i:nth-child(3) {
+  background: #28c840;
+}
+
+/* Terminal: always dark, in light and dark mode */
+.win-terminal {
+  border-color: #2b2f36;
+}
+
+.win-terminal .win-bar {
+  background: #2b2f36;
+  color: #9aa3b2;
+}
+
+.win-terminal div[class*='language-'] {
+  background-color: #15181d !important;
+}
+
+.win-terminal .vp-code span {
+  color: var(--shiki-dark) !important;
+}
+
+.win-terminal .copy {
+  background-color: #15181d;
+  border-color: #2b2f36;
+}
+
+/* Editor: a file tab above the code, with line numbers */
+.win-editor .win-bar {
+  background: var(--vp-c-bg-alt);
+  border-bottom: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-2);
+}
+
+.win-editor .win-title {
+  padding: 5px 10px;
+  margin: -5px 0;
+  border-radius: 6px 6px 0 0;
+  background: var(--vp-code-block-bg);
+  color: var(--vp-c-text-1);
+}
