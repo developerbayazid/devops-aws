@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Build the handbook pages from Word exports of the source documents.
+"""LEGACY: build the first version of the guide pages from Word exports.
 
-Usage: python tools/build.py SOURCE_DIR
+The guides were first generated from the author's Google Docs. Since December
+2026 the Markdown files in docs/ are the source of truth and are edited by hand.
+Running this script overwrites them, so it refuses to run unless you pass
+--overwrite-guides. Do not use it on the published guides.
+
+Usage: python tools/build.py SOURCE_DIR --overwrite-guides
 
 SOURCE_DIR holds one <google-doc-id>.docx for every guide in tools/guides.json
 that is marked "published". The script writes the guide pages, the phase index
@@ -436,7 +441,7 @@ def build_indexes():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 3 or sys.argv[2] != "--overwrite-guides":
         sys.exit(__doc__)
     src = Path(sys.argv[1])
     for n, (_, g) in enumerate(FLAT):

@@ -6,43 +6,51 @@ Instructions for AI agents and maintainers working in this repository.
 
 The AWS and DevOps Handbook by Bayazid Hasan: an open source, step-by-step learning path.
 
-- This repository: the full, detailed guides (Markdown, English).
-- Website: https://devops-aws-handbooks.vercel.app/ — short visual lessons built from the same source documents. Link to it from every page.
-- Quick setup: the website also has short practice guides at `/practice/<lesson>/`, one for every guide that has a `lesson` in `tools/guides.json` (same slug). `tools/build.py` links them from each guide, phase index and the README. Guides say they are the full A to Z; the practice guides are for readers who want only the steps.
-- Source of truth: the author's Google Docs. `tools/guides.json` lists each one by document ID.
+- This repository: the full, detailed guides (Markdown, English). **The Markdown files in `docs/` are the source of truth.** Edit them directly.
+- Documentation site: https://developerbayazid.github.io/devops-aws/ (built from `docs/` with VitePress).
+- Website: https://devops-aws-handbooks.vercel.app/ — short visual lessons and quick-setup practice guides. Its facts come from these guides, so a wrong fact here ends up there too. Link to it from every guide.
+- Quick setup: the website has practice guides at `/practice/<lesson>/`, one for every guide that has a `lesson` in `tools/guides.json` (same slug). Guides say they are the full A to Z; the practice guides are for readers who want only the steps.
+- History: the first version of the guides was generated from the author's Google Docs. Those documents are no longer used. Do not read from them or write to them.
 
 ## Layout
 
 | Path | What it holds |
 | --- | --- |
 | `docs/<phase>/` | Guide pages (`NN-slug.md`) and the phase index (`README.md`) |
-| `docs/.vitepress/` | Documentation site (GitHub Pages) |
-| `tools/guides.json` | Reading order, document IDs, lesson links, published flags |
+| `docs/.vitepress/` | Documentation site (GitHub Pages): config, theme, code-window styling |
+| `docs/contributing.md`, `docs/licensing.md` | Site pages that show `CONTRIBUTING.md` and `LICENSING.md` |
+| `tools/guides.json` | Reading order, titles, lesson links, published flags |
 | `tools/seo.json` | Search title (60 characters at most) and description (160 at most) for every page |
-| `tools/build.py` | Builds guide pages, phase indexes and the README roadmap |
-| `tools/check.py` | Checks links and looks for secrets |
+| `tools/check.py` | Checks links, search titles and descriptions, and looks for secrets |
+| `tools/build.py` | Legacy generator. Overwrites the guides. Do not run it (see below) |
 
 ## Guide order and status
 
 The order of `tools/guides.json` is the reading order. All 40 guides, Step 0 and Phases 1 to 11, are published. A new guide goes into that file at its place in the order, with `published` set to `false` until its page is ready.
 
-## How to publish or update guides
+## How to change a guide
 
-1. Export each changed document from Google Drive as `.docx`, named `<document-id>.docx`, into a folder outside the repository. Export the documents of published phases too: the build regenerates every published page.
-2. If the website has a lesson for the guide, set `lesson` in `tools/guides.json`. Check that `/practice/<lesson>/` exists too; the build links it as the quick setup.
-- A new guide also needs an entry in `tools/seo.json`: a unique title and a full-sentence description of what the reader learns.
-3. Set `published` to `true` and fill in `know_first` from the reading-order document.
-4. `python tools/build.py <export-folder>`
-5. `python tools/check.py` and `npm run docs:build`, then read the new pages.
-6. Update `CHANGELOG.md`.
+1. Edit the Markdown page in `docs/<phase>/`.
+2. Check every technical statement you add or change against the official documentation (AWS, HashiCorp, Kubernetes and so on). Put the reference URL next to anything that can go out of date: a price, a limit, a version, a default.
+3. If you change the title or what a guide teaches, update `tools/seo.json` too.
+4. `python tools/check.py` and `npm run docs:build`, then read the changed pages on the site (`npm run docs:dev`).
+5. Add a line to `CHANGELOG.md` for changes readers will notice.
+
+A new guide: add it to `tools/guides.json` and `tools/seo.json`, create `docs/<phase>/NN-slug.md`, and add it to the phase index and the README roadmap by hand.
 
 ## Rules
 
-- Guide pages are generated. Fix content in the source document or the build script, not by hand, unless the fix is also made at the source.
-- Keep the technical content as the author wrote it. Change only formatting, links and navigation.
-- Keep the author's lab names and credit Bayazid Hasan.
+- Keep the author's lab names (`lab-vpc`, `app-private`, `bayazid-admin` and so on) and credit Bayazid Hasan.
+- Write for beginners: simple, natural English, short sentences, numbered steps. Keep AWS and tool names in English and explain them in plain words.
+- Say what the reader should see after a step.
+- Technical accuracy comes first. Never invent AWS behaviour, command output, prices or references. If you could not verify a statement, check it or say it is not verified.
+- Code blocks: one block per file, and put the commands that use a file in a separate block. Add a language label (`bash`, `json`, `yaml`, `hcl`, `ini`, `nginx`, `text`). The site shows shell blocks in a terminal frame and everything else in an editor frame.
 - Guides are text only. Diagrams live on the website; link to the lesson, do not copy images.
 - Write everything in English.
-- Never commit secrets, real account IDs, personal email addresses or private Google Docs and Drive links.
-- Do not commit the exported `.docx` files.
+- Never commit secrets, real account IDs, personal email addresses or private Google Docs and Drive links. Use `123456789012` as the example account ID.
+- Do not push to GitHub until the maintainer says so.
 - Text between `<!-- github-only -->` markers is hidden on the documentation site.
+
+## About `tools/build.py`
+
+`tools/build.py` made the first version of the guide pages from Word exports of the Google Docs. The Markdown has been edited by hand since then, so running it would overwrite the fixes. It refuses to run without `--overwrite-guides`. The phase index pages and the README roadmap were generated by it; edit them by hand from now on.

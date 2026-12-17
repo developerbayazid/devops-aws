@@ -10,3 +10,8 @@
 - Documentation site: shell commands appear in a terminal window, files and code in an editor window with line numbers.
 - Linked the quick-setup practice guides from the website: a line at the top of each guide, a Quick setup column in every table, a navigation link and a home page card.
 - Added LICENSING.md (which license applies to which file, how to give credit) and a full CONTRIBUTING.md; both are also pages on the documentation site. Added a license line to every guide, SPDX headers, issue template config, CODEOWNERS and Dependabot.
+- The Markdown guides are now the source of truth (AGENTS.md and CONTRIBUTING.md updated; the old generator needs `--overwrite-guides`).
+- Step 0: repaired 31 code blocks that had lost their first line; `AmazonEC2FullAccess` plus `AmazonVPCFullAccess` no longer offered without `iam:PassRole`; NAT gateway availability mode, `ec2messages` endpoint, status check and free plan wording updated.
+- Code blocks: files and commands are in separate blocks; files that were split into pieces are joined; about 220 blocks got a language label.
+- GitHub Actions: current action versions; the new GitHub OIDC `sub` format for repositories created after 15 July 2026 is explained.
+- Prometheus alert text uses the documented `$labels` and `$value` templating.
