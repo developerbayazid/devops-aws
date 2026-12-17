@@ -86,7 +86,7 @@ A server shows up in Session Manager only when all of these are in place:
 
 The agent comes preinstalled on Amazon Linux 2023, Amazon Linux 2, AWS's Ubuntu Server AMIs (as a snap) and Windows Server AMIs. Check that it is running:
 
-```
+```bash
 # Amazon Linux
 sudo systemctl status amazon-ssm-agent
 sudo systemctl enable --now amazon-ssm-agent
@@ -98,7 +98,7 @@ sudo snap start amazon-ssm-agent
 
 If it is missing, install it:
 
-```
+```bash
 # Ubuntu
 sudo snap install amazon-ssm-agent --classic
 
@@ -192,7 +192,7 @@ Once Session Manager works, SSH no longer needs to be open anywhere.
 - Stop or terminate the bastion once you no longer need it.
 - New servers can be launched with no key pair at all.
 
-```
+```bash
 # Rule that allowed SSH from the public server's security group
 aws ec2 revoke-security-group-ingress --group-id sg-private-xxxx \
   --protocol tcp --port 22 --source-group sg-public-xxxx
@@ -387,7 +387,7 @@ Ways to adjust it:
 - **Web console:** sign in, EC2 console, select a tagged server, Connect, Session Manager tab, Connect.
 - **Terminal:** install AWS CLI v2 and the Session Manager plugin (see Connect from your terminal below), set up a profile, then start a session:
 
-```
+```bash
 # IAM user with access keys
 aws configure --profile lab-ssm
 
@@ -468,7 +468,7 @@ Notes on logging:
 
 Install the Session Manager plugin for the AWS CLI:
 
-```
+```bash
 # Ubuntu / Debian
 curl "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb" -o session-manager-plugin.deb
 sudo dpkg -i session-manager-plugin.deb
@@ -487,7 +487,7 @@ On Windows, download and run SessionManagerPluginSetup.exe from AWS's Session Ma
 
 Start a shell:
 
-```
+```bash
 # Find the instance ID by its Name tag
 aws ec2 describe-instances \
   --filters "Name=tag:Name,Values=app-private" "Name=instance-state-name,Values=running" \
@@ -505,7 +505,7 @@ aws ssm terminate-session --session-id SESSION_ID
 
 Port forwarding lets you open a private web page or database on your laptop with no port open to the internet.
 
-```
+```bash
 # The server's port 80 on your laptop's 8080, then open http://localhost:8080
 aws ssm start-session --target i-0123456789abcdef0 \
   --document-name AWS-StartPortForwardingSession \
@@ -560,7 +560,7 @@ Work through these on the server side first:
 
 Commands to run on the server (use EC2 Instance Connect or the serial console if Session Manager can't reach it yet):
 
-```
+```bash
 # Does the endpoint name resolve to a private 10.0.x.x address (endpoints) or a public one (NAT)?
 nslookup ssm.ap-south-1.amazonaws.com
 

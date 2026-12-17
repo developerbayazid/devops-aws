@@ -274,7 +274,7 @@ The root user cannot switch roles, which is one more reason not to use it.
 
 CLI profile in ~/.aws/config:
 
-```
+```ini
 [profile lab-dev-admin]
 role_arn = arn:aws:iam::222222222222:role/OrganizationAccountAccessRole
 source_profile = mgmt

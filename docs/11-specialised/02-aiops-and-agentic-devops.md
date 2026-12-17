@@ -99,7 +99,7 @@ The rule for the whole guide: **the agent reads freely, proposes changes, and a 
 
 Some steps need traffic. This loop on your laptop sends one request a second to the site. Leave it running in a second terminal and stop it with Ctrl+C:
 
-```
+```bash
 while true; do curl -s -o /dev/null http://YOUR-ALB-DNS-NAME/; sleep 1; done
 ```
 
@@ -122,7 +122,7 @@ Open the alarm and look at the graph: the grey band is what CloudWatch expects, 
 
 **The same alarm with the CLI.** The load balancer's metric dimension is the end of its ARN, after loadbalancer/:
 
-```
+```bash
 LB_ARN=$(aws elbv2 describe-load-balancers --names lab-alb \
   --query "LoadBalancers[0].LoadBalancerArn" --output text --region ap-south-1)
 LB_DIM=${LB_ARN#*loadbalancer/}
@@ -131,7 +131,7 @@ echo $LB_DIM          # looks like app/lab-alb/1234567890abcdef
 
 Save this as alarm-metrics.json, with your own value from the echo line:
 
-```
+```json
 [
   {
     "Id": "m1",
@@ -184,7 +184,7 @@ CloudWatch Logs groups similar lines into patterns, such as "GET /\<\*\> HTTP/1.
 
 **Make something unusual happen.** After the detector has trained for an hour with your traffic loop running, request pages that don't exist for two minutes:
 
-```
+```bash
 for i in $(seq 1 300); do curl -s -o /dev/null http://YOUR-ALB-DNS-NAME/wp-login.php; done
 ```
 
@@ -522,7 +522,7 @@ Why each part: the first block lets the agent see metrics, logs, servers, the lo
 
 **A CLI profile for the agent.** Add this to ~/.aws/config on your laptop. role_session_name puts the agent's name on every CloudTrail event:
 
-```
+```ini
 [profile lab-agent]
 role_arn = arn:aws:iam::ACCOUNT_ID:role/lab-ai-agent-role
 source_profile = default
@@ -552,7 +552,7 @@ If the terminate or start-session command works, stop: check that the Deny block
 
 Any terminal AI agent that runs AWS CLI commands now works through lab-ai-agent-role. Kiro CLI is AWS's own; install it from kiro.dev. Start it in a terminal where the agent profile is the default:
 
-```
+```bash
 export AWS_PROFILE=lab-agent
 aws sts get-caller-identity       # enter the MFA code once; confirm the ai-agent session
 kiro-cli
@@ -698,7 +698,7 @@ Set a budget alert in Billing and Cost Management before you try Step 11.
 
 ### 19. Quick reference
 
-```
+```bash
 # anomaly alarm and composite alarm
 aws cloudwatch describe-alarms --region ap-south-1 --query "MetricAlarms[].[AlarmName,StateValue]" --output table
 aws cloudwatch describe-alarms --region ap-south-1 --alarm-types CompositeAlarm --output table

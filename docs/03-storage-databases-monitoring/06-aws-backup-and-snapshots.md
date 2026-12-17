@@ -125,17 +125,17 @@ To snapshot every disk of a server at the same moment, use EC2, Snapshots, Creat
 
 ### Step 3. Take a snapshot with the CLI
 
-```
+```bash
 # find the root volume of web-public
 aws ec2 describe-instances --instance-ids <INSTANCE_ID> --query "Reservations[].Instances[].BlockDeviceMappings[].Ebs.VolumeId" --output text
 ```
 
-```
+```bash
 # take the snapshot, with a Name tag
 aws ec2 create-snapshot --volume-id <VOLUME_ID> --description "web-public root manual" --tag-specifications "ResourceType=snapshot,Tags=[{Key=Name,Value=web-public-root-manual}]"
 ```
 
-```
+```bash
 # wait until it is done, then list your snapshots of that volume
 aws ec2 wait snapshot-completed --snapshot-ids <SNAPSHOT_ID>
 aws ec2 describe-snapshots --owner-ids self --filters Name=volume-id,Values=<VOLUME_ID> --query "Snapshots[].[SnapshotId,StartTime,State]" --output table

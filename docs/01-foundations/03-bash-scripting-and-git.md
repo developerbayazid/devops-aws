@@ -155,7 +155,7 @@ Rule: always put variables in double quotes, like `"$FILE"`. A file name with a 
 
 4. Environment variables are passed to programs you start. Use `export` for them:
 
-```
+```bash
 export AWS_REGION="ap-south-1"
 aws sts get-caller-identity      # the AWS CLI reads AWS_REGION
 ```
@@ -254,7 +254,7 @@ esac
 
 1. Loop over a list:
 
-```
+```bash
 for SERVICE in nginx ssh amazon-ssm-agent; do
   echo "$SERVICE: $(systemctl is-active "$SERVICE")"
 done
@@ -264,7 +264,7 @@ The SSM agent on Ubuntu is installed as a snap, so its service may be named `sna
 
 2. Loop over files (no `ls` needed):
 
-```
+```bash
 for FILE in /var/log/nginx/*.log; do
   echo "$FILE has $(wc -l < "$FILE") lines"
 done
@@ -272,7 +272,7 @@ done
 
 3. Count with numbers:
 
-```
+```bash
 for i in {1..5}; do
   echo "Attempt $i"
 done
@@ -280,7 +280,7 @@ done
 
 4. Read a file line by line with `while`:
 
-```
+```bash
 while IFS= read -r LINE; do
   echo "Line: $LINE"
 done < /etc/hosts
@@ -403,7 +403,7 @@ echo "Backups go to $BUCKET in $REGION, kept $KEEP_DAYS days"
 
 4. Read a CSV file and split it on commas:
 
-```
+```bash
 while IFS=, read -r NAME IP ROLE; do
   echo "$NAME ($ROLE) is at $IP"
 done < servers.csv

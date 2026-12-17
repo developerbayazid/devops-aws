@@ -317,7 +317,7 @@ For deeper digging, turn on **access logs** on the ALB's **Attributes** tab (the
 
 These use the CLI profile from your study guide. Add `--profile your-profile` if it isn't the default.
 
-```
+```bash
 # List load balancers with their DNS names and state
 aws elbv2 describe-load-balancers --region ap-south-1 \
   --query "LoadBalancers[].{Name:LoadBalancerName,DNS:DNSName,State:State.Code}" --output table

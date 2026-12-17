@@ -219,7 +219,7 @@ You should see succeeded. If it hangs, check cache-sg (Step 1) and that app-priv
 
 4. Connect over TLS as appuser. The --askpass option asks for the password so it stays out of your shell history.
 
-```
+```bash
 redis-cli -h YOUR-CACHE-ENDPOINT -p 6379 --tls --user appuser --askpass
 ```
 
@@ -239,7 +239,7 @@ PING answers PONG, GET answers "world", and TTL counts down from 60. Then check 
 
 6. Reading from replicas. On a serverless cache, connect to port 6380 and send READONLY before reads. On a node-based cache, use the Reader endpoint on port 6379.
 
-```
+```bash
 redis-cli -h YOUR-CACHE-ENDPOINT -p 6380 --tls --user appuser --askpass
 READONLY
 GET page:views
@@ -249,7 +249,7 @@ GET page:views
 
 For a quick look with a desktop tool, forward a local port through app-private with Session Manager, the same way your [RDS guide](02-rds.md) does for the database. Use the cache endpoint as the remote host and 6379 as both ports, then connect to localhost:
 
-```
+```bash
 redis-cli -h localhost -p 6379 --tls --sni YOUR-CACHE-ENDPOINT --user appuser --askpass
 ```
 
@@ -312,7 +312,7 @@ Cache::forget('products:all');
 
 1. In your Node.js app folder, install the client:
 
-```
+```bash
 npm install redis
 ```
 
@@ -385,7 +385,7 @@ With Multi-AZ on, if the primary node fails, ElastiCache promotes the replica in
 
 1. Before the test, keep a loop running on app-private that writes and reads a counter once a second:
 
-```
+```bash
 export REDISCLI_AUTH='your-appuser-password'
 while true; do date +%T; redis-cli -h YOUR-PRIMARY-ENDPOINT -p 6379 --tls --user appuser INCR failover:test; sleep 1; done
 ```

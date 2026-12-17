@@ -403,7 +403,7 @@ If the names do not match a name on the certificate, CloudFront refuses to save.
 4. **Create records**.
 5. Repeat with Record type AAAA (IPv6), and again for the bare domain with an empty record name (A and AAAA).
 
-```
+```bash
 dig +short www.example.com
 curl -I https://www.example.com/
 curl -I https://example.com/about/

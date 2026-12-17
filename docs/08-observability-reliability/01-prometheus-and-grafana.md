@@ -172,7 +172,7 @@ node_exporter --version
 
 Create the service file /etc/systemd/system/node_exporter.service (for example with sudo nano):
 
-```
+```ini
 [Unit]
 Description=Prometheus node_exporter
 Wants=network-online.target
@@ -202,7 +202,7 @@ curl -s http://10.0.2.15:9100/metrics | head
 
 **5.1 Turn on the stub_status page.** Nginx's built-in status page is what the exporter reads. Create /etc/nginx/conf.d/stub_status.conf on app-private:
 
-```
+```nginx
 server {
     listen 127.0.0.1:8080;
     server_name localhost;
@@ -241,7 +241,7 @@ If the download gives 404, open the project's Releases page on GitHub and copy t
 
 Create /etc/systemd/system/nginx_exporter.service:
 
-```
+```ini
 [Unit]
 Description=NGINX Prometheus Exporter
 Wants=network-online.target
@@ -281,7 +281,7 @@ Prefer the long-term support line (3.13.7 at the time of writing) if you want fe
 
 Create /etc/systemd/system/prometheus.service:
 
-```
+```ini
 [Unit]
 Description=Prometheus
 Wants=network-online.target
@@ -361,7 +361,7 @@ promtool must say SUCCESS before you start or reload. The last command should pr
 
 After every later change to the config or the rules, check and reload without a restart:
 
-```
+```bash
 promtool check config /etc/prometheus/prometheus.yml
 sudo systemctl reload prometheus
 ```
@@ -508,7 +508,7 @@ alertmanager --version
 
 **Option A: email.** Amazon SES works well from AWS: verify your sender address in SES (ap-south-1), create SMTP credentials in the SES console, and use them below. A Gmail app password also works. Create /etc/alertmanager/alertmanager.yml:
 
-```
+```yaml
 global:
   resolve_timeout: 5m
 
@@ -563,7 +563,7 @@ amtool check-config /etc/alertmanager/alertmanager.yml
 
 Create /etc/systemd/system/alertmanager.service:
 
-```
+```ini
 [Unit]
 Description=Prometheus Alertmanager
 Wants=network-online.target
@@ -685,7 +685,7 @@ For Nginx, search the dashboards site for "NGINX Prometheus Exporter" and pick o
 
 On a Kubernetes cluster you don't install each part by hand. The kube-prometheus-stack Helm chart installs the Prometheus Operator, Prometheus, Alertmanager, Grafana, node_exporter on every node (as a DaemonSet), kube-state-metrics (objects such as pods and deployments) and a set of ready dashboards and alerts. Cluster setup, kubectl and Helm are in your [Kubernetes guide](../05-containers/02-kubernetes-basics.md).
 
-```
+```bash
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
 helm repo update
 helm install monitoring prometheus-community/kube-prometheus-stack \
@@ -703,7 +703,7 @@ kubectl port-forward -n monitoring svc/monitoring-kube-prometheus-prometheus 909
 
 The names start with monitoring because that is the release name in helm install. To scrape your own app, give its Service a port named metrics and create a ServiceMonitor. The label release: monitoring is how this chart's Prometheus finds it:
 
-```
+```yaml
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
@@ -731,7 +731,7 @@ Amazon Managed Service for Prometheus (AMP) stores your metrics for you, so you 
 2. Attach the managed policy AmazonPrometheusRemoteWriteAccess to EC2-Monitoring-Role.
 3. Add this block to prometheus.yml at the top level, then check and reload as in Step 7:
 
-```
+```yaml
 remote_write:
   - url: https://aps-workspaces.ap-south-1.amazonaws.com/workspaces/<WORKSPACE_ID>/api/v1/remote_write
     queue_config:
@@ -814,7 +814,7 @@ When you finish practising, stop or terminate the monitoring server so it stops 
 
 ### 25. Quick reference
 
-```
+```bash
 promtool check config /etc/prometheus/prometheus.yml   # check before every reload
 promtool check rules /etc/prometheus/rules/*.yml
 sudo systemctl reload prometheus                       # apply config and rules

@@ -337,7 +337,7 @@ If the output has anything under `UnprocessedItems`, send those again. SDKs do t
 
 ### Step 7: Get, query and scan
 
-```
+```bash
 # Pattern 1: one item by its full key (eventually consistent)
 aws dynamodb get-item --table-name lab-shop \
   --key '{"PK": {"S": "CUSTOMER#c1"}, "SK": {"S": "PROFILE"}}'
@@ -372,7 +372,7 @@ Key points: a Query must give one exact partition key value. A `--filter-express
 
 ### Step 8: Update and delete
 
-```
+```bash
 # SET changes attributes, ADD increments a number
 aws dynamodb update-item --table-name lab-shop \
   --key '{"PK": {"S": "CUSTOMER#c1"}, "SK": {"S": "PROFILE"}}' \
@@ -400,7 +400,7 @@ The last command fails, because that order is SHIPPED. Conditions are how you ke
 
 Two workers might update the same order at once. **Optimistic locking** stops the second one from silently overwriting the first: every item carries a `version` number, and each update succeeds only if the version is still the one you read.
 
-```
+```bash
 # Read the order, note version = 1, then:
 aws dynamodb update-item --table-name lab-shop \
   --key '{"PK": {"S": "CUSTOMER#c1"}, "SK": {"S": "ORDER#2026-12-15#o1001"}}' \
@@ -422,7 +422,7 @@ Both SDKs below find the credentials of `EC2-SSM-Role` by themselves through the
 
 ### Step 10: Node.js with the AWS SDK v3
 
-```
+```bash
 # Install a current LTS Node.js with nvm, as the ubuntu user
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | bash
 source ~/.bashrc

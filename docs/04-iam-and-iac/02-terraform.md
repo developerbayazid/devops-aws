@@ -102,7 +102,7 @@ The line with noble is for Ubuntu 24.04 on an Intel or AMD processor. On Ubuntu 
 
 **macOS (Homebrew):**
 
-```
+```bash
 brew tap hashicorp/tap
 brew install hashicorp/tap/terraform
 ```
@@ -203,7 +203,7 @@ terraform {
 
 **providers.tf:**
 
-```
+```hcl
 provider "aws" {
   region = var.region
 
@@ -223,7 +223,7 @@ default_tags puts these tags on every resource the provider creates, so in the c
 
 A resource block is one thing in AWS. It has a type (aws_vpc), a local name you choose (lab), and arguments:
 
-```
+```hcl
 resource "aws_vpc" "lab" {
   cidr_block           = "10.0.0.0/16"
   enable_dns_support   = true
@@ -243,7 +243,7 @@ Variables are the inputs you can change without touching the code.
 
 **variables.tf:**
 
-```
+```hcl
 variable "region" {
   description = "AWS region for the lab"
   type        = string
@@ -297,7 +297,7 @@ Locals are values you work out once and reuse. Here they hold the four subnets a
 
 **locals.tf:**
 
-```
+```hcl
 locals {
   public_subnets = {
     "1a" = { cidr = "10.0.1.0/24", az = "ap-south-1a" }
@@ -321,7 +321,7 @@ A data source reads something that already exists instead of creating it. Here i
 
 **data.tf:**
 
-```
+```hcl
 data "aws_ami" "ubuntu" {
   most_recent = true
   owners      = ["099720109477"] # Canonical, the publisher of Ubuntu
@@ -348,7 +348,7 @@ Outputs print values after apply and let other code read them.
 
 **outputs.tf:**
 
-```
+```hcl
 output "vpc_id" {
   value = aws_vpc.lab.id
 }
@@ -400,7 +400,7 @@ Before you apply: if your hand-built lab still exists in this account, delete it
 
 **network.tf:**
 
-```
+```hcl
 resource "aws_vpc" "lab" {
   cidr_block           = var.vpc_cidr
   enable_dns_support   = true
@@ -496,7 +496,7 @@ Terraform removes the default "allow all outbound" rule from a security group it
 
 **security.tf:**
 
-```
+```hcl
 # public-web-sg: SSH from you, web from anyone
 resource "aws_security_group" "public_web" {
   name        = "public-web-sg"
@@ -608,7 +608,7 @@ In the console, creating a role for EC2 also made an instance profile with the s
 
 **iam.tf:**
 
-```
+```hcl
 resource "aws_iam_role" "ec2_ssm" {
   name = "EC2-SSM-Role"
 
@@ -641,7 +641,7 @@ user_data is a script the server runs once at first boot. Here it installs Nginx
 
 **compute.tf:**
 
-```
+```hcl
 resource "aws_instance" "web_public" {
   ami                    = data.aws_ami.ubuntu.id
   instance_type          = var.instance_type
@@ -706,7 +706,7 @@ An ALB needs subnets in at least two Availability Zones, which is why the lab ha
 
 **alb.tf:**
 
-```
+```hcl
 resource "aws_lb" "lab" {
   name               = "lab-alb"
   internal           = false
@@ -797,7 +797,7 @@ To see what changed in AWS behind Terraform's back (called drift), run terraform
 
 If you want Terraform to manage a resource that already exists instead of deleting it, write its resource block, then add an import block with its ID and apply. For example, for the key pair:
 
-```
+```hcl
 resource "aws_key_pair" "lab" {
   key_name   = "lab-key"
   public_key = "ssh-ed25519 AAAA... paste the public key"
@@ -930,7 +930,7 @@ aws-lab/
 
 **modules/network/variables.tf:**
 
-```
+```hcl
 variable "name" {
   type = string
 }
@@ -952,7 +952,7 @@ In modules/network/main.tf, copy the blocks from network.tf, rename aws_vpc.lab 
 
 **modules/network/outputs.tf:**
 
-```
+```hcl
 output "vpc_id" {
   value = aws_vpc.this.id
 }
@@ -968,7 +968,7 @@ output "private_subnet_ids" {
 
 **Call it from the root (main.tf):**
 
-```
+```hcl
 module "network" {
   source = "./modules/network"
 
@@ -983,7 +983,7 @@ Then change references in the other files, for example aws_vpc.lab.id becomes mo
 
 **Tell Terraform the resources moved**, or it plans to destroy your VPC and build a new one. Add moved blocks to the root, one per resource:
 
-```
+```hcl
 moved {
   from = aws_vpc.lab
   to   = module.network.aws_vpc.this

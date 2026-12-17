@@ -477,7 +477,7 @@ curl http://$(minikube ip):30080
 
 Save as **service-lb.yaml**:
 
-```
+```yaml
 apiVersion: v1
 kind: Service
 metadata:
@@ -594,7 +594,7 @@ kubectl get secret app-secret -o yaml
 
 The same ConfigMap as YAML (Secrets are best created from the command line or a secret manager, so the value never sits in a file in Git):
 
-```
+```yaml
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -796,7 +796,7 @@ ls mychart mychart/templates
 
 **helm create** makes a working chart for an nginx Deployment, Service and optional Ingress. Open **mychart/values.yaml** to see the settings (replicaCount, image, service type). Then:
 
-```
+```bash
 helm lint mychart
 helm template demo mychart | less
 helm install demo mychart
@@ -808,7 +808,7 @@ kubectl get deploy,svc -l app.kubernetes.io/instance=demo
 
 #### 17.3 Upgrade, roll back, remove
 
-```
+```bash
 helm upgrade demo mychart --set replicaCount=3
 helm history demo
 helm rollback demo 1
@@ -825,7 +825,7 @@ This puts the pieces together: a namespace, a ConfigMap holding the web page, a 
 
 Save as **~/k8s-lab/demo-app.yaml**:
 
-```
+```yaml
 apiVersion: v1
 kind: Namespace
 metadata:

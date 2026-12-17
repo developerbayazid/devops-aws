@@ -147,29 +147,17 @@ shred -u api-keys.json
 
 Other everyday commands:
 
-```
+```bash
 # list secrets (names only, no values)
 aws secretsmanager list-secrets --region ap-south-1 --query "SecretList[].Name"
-```
-
-```
 # show details, rotation and versions (no value)
 aws secretsmanager describe-secret --region ap-south-1 --secret-id lab/app/api-keys
-```
-
-```
 # store a new value (creates a new version, the old one becomes AWSPREVIOUS)
 aws secretsmanager put-secret-value --region ap-south-1 \
   --secret-id lab/app/api-keys --secret-string file://api-keys.json
-```
-
-```
 # change the description or the KMS key
 aws secretsmanager update-secret --region ap-south-1 \
   --secret-id lab/app/api-keys --description "Lab app API keys"
-```
-
-```
 # make a strong random password
 aws secretsmanager get-random-password --password-length 32 \
   --exclude-punctuation --query RandomPassword --output text
@@ -240,7 +228,7 @@ app-private reaches the Secrets Manager API through the NAT gateway today. An in
 
 Check it from app-private. The name should now resolve to 10.0.x.x addresses:
 
-```
+```bash
 dig +short secretsmanager.ap-south-1.amazonaws.com
 ```
 
@@ -266,15 +254,9 @@ import {
   SecretsManagerClient,
   GetSecretValueCommand,
 } from "@aws-sdk/client-secrets-manager";
-```
-
-```
 const client = new SecretsManagerClient({ region: "ap-south-1" });
 let cached = null;
 let cachedAt = 0;
-```
-
-```
 export async function getDbSecret() {
   if (cached && Date.now() - cachedAt < 5 * 60 * 1000) return cached; // 5 minutes
   const res = await client.send(
@@ -291,9 +273,6 @@ export async function getDbSecret() {
 ```
 use Aws\SecretsManager\SecretsManagerClient;
 use Illuminate\Support\Facades\Cache;
-```
-
-```
 public function boot(): void
 {
     $secret = Cache::store('file')->remember('lab-app-db-secret', 600, function () {
@@ -301,9 +280,6 @@ public function boot(): void
         $result = $client->getSecretValue(['SecretId' => 'lab/app/db']);
         return json_decode($result['SecretString'], true);
     });
-```
-
-```
     config([
         'database.connections.mysql.host'     => $secret['host'],
         'database.connections.mysql.username' => $secret['username'],
@@ -343,7 +319,7 @@ Rotation means Secrets Manager changes the database password on a schedule and s
 
 **Test it:** on the **Rotation** tab click **Rotate secret immediately**. After a minute, **Retrieve secret value** shows a new password, and on app-private this works with it:
 
-```
+```bash
 mysql -h lab-db.xxxxxxxxxxxx.ap-south-1.rds.amazonaws.com -u appuser -p labdb
 ```
 
@@ -391,9 +367,6 @@ Two different needs:
 permissions:
   id-token: write
   contents: read
-```
-
-```
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -474,7 +447,7 @@ aws secretsmanager delete-secret --region ap-south-1 \
 aws secretsmanager restore-secret --region ap-south-1 --secret-id lab/app/api-keys
 ```
 
-```
+```bash
 # lab only: delete with no recovery window (cannot be undone)
 aws secretsmanager delete-secret --region ap-south-1 \
   --secret-id lab/app/api-keys --force-delete-without-recovery
@@ -530,28 +503,19 @@ curl -sI https://secretsmanager.ap-south-1.amazonaws.com | head -1 # can I reach
 
 ## 9. Quick reference
 
-```
+```bash
 # read one field
 aws secretsmanager get-secret-value --region ap-south-1 --secret-id lab/app/db \
   --query SecretString --output text | jq -r .password
-```
-
-```
 # create from a file, then update
 aws secretsmanager create-secret --region ap-south-1 --name lab/app/api-keys \
   --kms-key-id alias/lab-secrets --secret-string file://api-keys.json
 aws secretsmanager put-secret-value --region ap-south-1 \
   --secret-id lab/app/api-keys --secret-string file://api-keys.json
-```
-
-```
 # rotation
 aws secretsmanager rotate-secret --region ap-south-1 --secret-id lab/app/db
 aws secretsmanager describe-secret --region ap-south-1 --secret-id lab/app/db \
   --query "{Rotation:RotationEnabled,Last:LastRotatedDate,Next:NextRotationDate}"
-```
-
-```
 # delete safely, or undo
 aws secretsmanager delete-secret --region ap-south-1 --secret-id lab/app/api-keys \
   --recovery-window-in-days 7

@@ -160,7 +160,7 @@ cd ~/ansible-lab
 
 Create collections/requirements.yml:
 
-```
+```yaml
 ---
 collections:
   - name: amazon.aws
@@ -200,7 +200,7 @@ ansible-lab/
 
 Create ansible.cfg in ~/ansible-lab. Ansible reads it from the folder you run commands in:
 
-```
+```ini
 [defaults]
 inventory = inventory
 roles_path = roles
@@ -261,7 +261,7 @@ Groups (web, app) and a parent group (lab) let you target "all app servers" in o
 
 The aws_ec2 plugin asks EC2 for running instances every time you run Ansible. Create inventory/lab.aws_ec2.yml. The file name must end in aws_ec2.yml or aws_ec2.yaml, or the plugin ignores it.
 
-```
+```yaml
 ---
 plugin: amazon.aws.aws_ec2
 regions:
@@ -285,7 +285,7 @@ keyed_groups:
 
 Check what it finds:
 
-```
+```bash
 ansible-inventory --graph
 ansible-inventory --host app-private | head -40
 ```
@@ -399,7 +399,7 @@ The tag condition limits sessions to instances tagged Environment = lab. The nex
 
 Create inventory/group_vars/aws_ec2.yml. These settings apply to every host the EC2 plugin finds:
 
-```
+```yaml
 ---
 ansible_connection: amazon.aws.aws_ssm
 ansible_aws_ssm_region: ap-south-1
@@ -414,7 +414,7 @@ If you use a named profile, either export AWS_PROFILE=lab before running, or add
 
 ### Step 12. Test the connection
 
-```
+```bash
 ansible role_app -m ansible.builtin.ping
 ansible role_app -m ansible.builtin.command -a "hostname -I"
 ```
@@ -462,7 +462,7 @@ ansible -i inventory-ssh.ini app -m ansible.builtin.ping
 
 An ad-hoc command runs one module on a group of hosts, without writing a playbook. Good for quick checks.
 
-```
+```bash
 ansible role_app -m ansible.builtin.command -a "uptime"
 ansible role_app -m ansible.builtin.shell -a "df -h / | tail -1"
 ansible role_app -m ansible.builtin.setup -a "filter=ansible_distribution*"
@@ -477,7 +477,7 @@ ansible all -m ansible.builtin.command -a "systemctl is-active nginx"
 
 A playbook is a list of plays; each play targets a group and runs tasks in order. Create nginx.yml in ~/ansible-lab:
 
-```
+```yaml
 ---
 - name: Install and run Nginx on the app servers
   hosts: role_app
@@ -516,7 +516,7 @@ A playbook is a list of plays; each play targets a group and runs tasks in order
 
 Run it as a dry run first, then for real:
 
-```
+```bash
 ansible-playbook nginx.yml --check --diff
 ansible-playbook nginx.yml
 ```
@@ -529,7 +529,7 @@ The test page is not served yet, because the default Nginx site still answers. S
 
 Variables keep values like the site name or port out of the tasks, so one playbook works for many servers. Create inventory/group_vars/role_app/vars.yml (a folder named after the group; every file in it applies to that group):
 
-```
+```yaml
 ---
 site_name: mysite
 site_root: /var/www/mysite
@@ -556,7 +556,7 @@ A template is a file with placeholders that Ansible fills in for each server. Ma
 
 templates/mysite.conf.j2:
 
-```
+```nginx
 # Managed by Ansible. Changes made by hand are overwritten.
 server {
     listen {{ site_port }} default_server;
@@ -644,7 +644,7 @@ Both handlers listen to the name "Reload nginx" and run in the order written: fi
 
 Run it and test from inside the VPC or through the load balancer:
 
-```
+```bash
 ansible-playbook nginx.yml --diff
 ansible role_app -m ansible.builtin.uri -a "url=http://localhost/health return_content=true"
 ```
@@ -662,7 +662,7 @@ ansible-galaxy role init roles/nginx
 
 Then move the pieces in. roles/nginx/defaults/main.yml (the weakest variables, overridden by group_vars):
 
-```
+```yaml
 ---
 site_name: mysite
 site_root: /var/www/mysite
@@ -673,7 +673,7 @@ health_path: /health
 
 roles/nginx/tasks/main.yml: the tasks from nginx.yml, without the play header and with template paths shortened, because a role finds its own templates folder:
 
-```
+```yaml
 ---
 - name: Install Nginx
   ansible.builtin.apt:
@@ -729,7 +729,7 @@ roles/nginx/handlers/main.yml: the two handlers from Step 18 (without the word h
 
 Now the main playbook, site.yml, is short:
 
-```
+```yaml
 ---
 - name: Configure the app servers
   hosts: role_app
@@ -754,7 +754,7 @@ ansible-vault create inventory/group_vars/role_app/vault.yml
 
 It asks for a new vault password, then opens an editor. Add your secrets, each starting with vault\_ so you can tell them apart:
 
-```
+```yaml
 ---
 vault_app_db_password: "change-me-long-random"
 vault_app_key: "base64:replace-with-your-laravel-app-key"
@@ -928,7 +928,7 @@ For pull requests, a second workflow that runs only ansible-playbook site.yml --
 
 Commands to run first:
 
-```
+```bash
 ansible-inventory --graph                    # does Ansible see the servers
 aws ssm start-session --target <APP_PRIVATE_ID>   # does Session Manager work on its own
 ansible role_app -m ansible.builtin.ping -vvvv     # full connection detail
@@ -977,7 +977,7 @@ Then detach and delete AnsibleControllerPolicy in IAM if you no longer need it. 
 
 ### 27. Quick reference
 
-```
+```bash
 ansible-inventory --graph                          # list hosts and groups
 ansible role_app -m ansible.builtin.ping            # test the connection
 ansible role_app -b -m ansible.builtin.apt -a "name=htop state=present"

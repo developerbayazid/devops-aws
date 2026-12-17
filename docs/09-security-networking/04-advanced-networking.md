@@ -295,7 +295,7 @@ Any HTTP status line, even an error code, proves the network path works; permiss
 
 **Test** from a Session Manager shell on app-private:
 
-```
+```bash
 ping -c 3 10.1.2.10
 curl -s http://10.1.2.10          # Hello from app-2 in lab-vpc-2
 ```
@@ -503,7 +503,7 @@ Tools to use first: **VPC Reachability Analyzer** (VPC console, Network Manager 
 
 Replace the IDs in angle brackets with yours. Add --profile if you use a named profile.
 
-```
+```bash
 # Transit gateways, attachments and their state
 aws ec2 describe-transit-gateways --region ap-south-1 \
   --query "TransitGateways[].{Id:TransitGatewayId,State:State}" --output table

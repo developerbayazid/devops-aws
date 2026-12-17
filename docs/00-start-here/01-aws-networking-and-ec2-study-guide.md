@@ -752,7 +752,7 @@ The **AWS CLI** lets you do from a terminal everything you click in the console.
 
 Linux (x86_64):
 
-```
+```bash
 curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o awscliv2.zip
 unzip awscliv2.zip
 sudo ./aws/install
@@ -808,7 +808,7 @@ Run `aws configure` with no `--profile` to fill in the `default` profile instead
 
 `~/.aws/credentials` (the secrets):
 
-```
+```ini
 [default]
 aws_access_key_id = AKIAIOSFODNN7EXAMPLE
 aws_secret_access_key = wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
@@ -820,7 +820,7 @@ aws_secret_access_key = je7MtGbClwBF/2Zp9Utk/h3yCo8nvbEXAMPLEKEY
 
 `~/.aws/config` (the settings):
 
-```
+```ini
 [default]
 region = ap-south-1
 output = json
@@ -834,7 +834,7 @@ Note the difference: in `config` every profile except `default` is written `[pro
 
 **Step 4. Use the profile:**
 
-```
+```bash
 # One command at a time
 aws ec2 describe-instances --profile lab
 
@@ -842,9 +842,6 @@ aws ec2 describe-instances --profile lab
 export AWS_PROFILE=lab
 aws ec2 describe-instances          # now uses lab
 unset AWS_PROFILE                   # back to default
-```
-
-```
 # Windows PowerShell
 $env:AWS_PROFILE = "lab"
 Remove-Item Env:AWS_PROFILE
@@ -915,7 +912,7 @@ aws sso logout
 
 The resulting `~/.aws/config` holds no secrets:
 
-```
+```ini
 [profile lab-sso]
 sso_session = my-sso
 sso_account_id = 123456789012
@@ -958,7 +955,7 @@ aws ec2 describe-subnets --filters "Name=vpc-id,Values=vpc-0123456789abcdef0" \
 
 The CLI manages AWS; plain `ssh` logs into the server. You need: the public IP, the key, the right user, and port 22 open to your IP in `public-web-sg`.
 
-```
+```bash
 PUBLIC_IP=$(aws ec2 describe-instances \
   --filters "Name=tag:Name,Values=web-public" "Name=instance-state-name,Values=running" \
   --query 'Reservations[].Instances[].PublicIpAddress' --output text)
@@ -992,7 +989,7 @@ The private server has no public IP and no route in from the internet, so you ca
 
 Your key stays on your laptop. SSH opens a tunnel through the bastion and logs into the private server from your machine.
 
-```
+```bash
 ssh -i ~/.ssh/lab-key.pem -o "ProxyCommand=ssh -i ~/.ssh/lab-key.pem -W %h:%p ubuntu@BASTION_PUBLIC_IP" ubuntu@10.0.2.15
 ```
 
@@ -1203,7 +1200,7 @@ sudo tail -f /var/log/nginx/access.log /var/log/nginx/error.log
 
 A common real pattern: only the public server faces the internet, and it forwards requests to an app running on the private server (for example on port 8080). `private-app-sg` must allow port 8080 from `public-web-sg` (section 8). On the public Ubuntu server, replace the `location /` block in `/etc/nginx/sites-available/default`:
 
-```
+```nginx
 location / {
     proxy_pass http://10.0.2.15:8080;   # the private server's private IP
     proxy_set_header Host $host;
@@ -1233,13 +1230,13 @@ For anyone in the world to open `http://<your-ip>`, **five things must all be tr
 
 From the server itself (proves Nginx works):
 
-```
+```bash
 curl -I http://localhost
 ```
 
 From your laptop (proves the whole path works):
 
-```
+```bash
 curl -I http://13.233.10.20     # your public IP or Elastic IP
 ```
 

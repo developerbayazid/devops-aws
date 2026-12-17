@@ -282,7 +282,7 @@ jenkins-private has no public IP and jenkins-sg has no inbound rule. Session Man
 
 On your laptop, find the instance ID and start the tunnel:
 
-```
+```bash
 ID=$(aws ec2 describe-instances --region ap-south-1 \
   --filters "Name=tag:Name,Values=jenkins-private" "Name=instance-state-name,Values=running" \
   --query "Reservations[0].Instances[0].InstanceId" --output text)
@@ -896,7 +896,7 @@ To remove everything from this guide, in this order:
 
 **Useful commands:**
 
-```
+```bash
 # Service
 sudo systemctl status jenkins --no-pager
 sudo systemctl restart jenkins

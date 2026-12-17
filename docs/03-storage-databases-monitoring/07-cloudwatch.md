@@ -238,7 +238,7 @@ What the parts mean:
 
 Check that the file is valid JSON before you start the agent:
 
-```
+```bash
 python3 -m json.tool /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json > /dev/null && echo OK
 ```
 
@@ -609,7 +609,7 @@ These topics have their own guides:
 
 ### 23. Quick reference
 
-```
+```bash
 # agent
 sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -s -c file:/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
 sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a status

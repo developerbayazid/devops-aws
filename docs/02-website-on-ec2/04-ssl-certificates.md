@@ -69,7 +69,7 @@ Facts about prices, certificate lifetimes and dates were checked on the AWS and 
 
 Check that DNS already points at the server before you request a certificate. Run this from your laptop and compare the answer with the Elastic IP:
 
-```
+```bash
 dig +short example.com
 dig +short www.example.com
 ```
@@ -97,7 +97,7 @@ sudo ufw status
 
 Certbot finds the right server block by its server_name. Create /etc/nginx/sites-available/example.com:
 
-```
+```nginx
 server {
     listen 80;
     listen [::]:80;
@@ -324,7 +324,7 @@ rm encrypted.key export.json
 
 **Step 4:** Point Nginx at the files in a 443 server block, then run sudo nginx -t and sudo systemctl reload nginx:
 
-```
+```nginx
 server {
     listen 443 ssl;
     server_name example.com www.example.com;

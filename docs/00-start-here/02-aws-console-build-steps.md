@@ -86,7 +86,7 @@ More detail in the study guide: section 1, "Create an IAM user and give it permi
 3. Click **Create key pair**. The browser downloads `lab-key.pem`, and only this once.
 4. On your laptop, move it and lock it:
 
-```
+```bash
 mkdir -p ~/.ssh
 mv ~/Downloads/lab-key.pem ~/.ssh/
 chmod 400 ~/.ssh/lab-key.pem

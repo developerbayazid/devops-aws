@@ -136,7 +136,7 @@ Rules that save trouble later:
 
 Example Terraform provider block for the lab:
 
-```
+```hcl
 provider "aws" {
   region = "ap-south-1"
   default_tags {
@@ -399,7 +399,7 @@ In Cost Optimization Hub filter by **Action type: Delete** or **Stop**. The usua
 | Old snapshots and AMIs | Older than your retention | Deregister AMI, then delete its snapshots |
 | Idle RDS instance | Near-zero DatabaseConnections | Snapshot and delete, or stop (RDS restarts a stopped instance after 7 days) |
 
-```
+```bash
 # Unattached EBS volumes in Mumbai
 aws ec2 describe-volumes --region ap-south-1 \
   --filters Name=status,Values=available \
@@ -419,7 +419,7 @@ aws ec2 describe-addresses --region ap-south-1 \
 4. **S3 Intelligent-Tiering** for data whose access pattern you do not know. It moves objects between tiers by itself.
 5. **S3 Storage Lens** (S3 console) gives a free dashboard of bucket sizes and incomplete uploads across the account.
 
-```
+```bash
 # Convert one volume to gp3
 aws ec2 modify-volume --region ap-south-1 --volume-id vol-0123456789abcdef0 --volume-type gp3
 

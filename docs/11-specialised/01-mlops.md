@@ -111,7 +111,7 @@ httpx
 
 4. Install them:
 
-```
+```bash
 pip install -r requirements-dev.txt
 ```
 
@@ -202,14 +202,14 @@ print("Quality gate passed")
 
 1. Point MLflow at a local SQLite database, which also gives you a model registry:
 
-```
+```bash
 export MLFLOW_TRACKING_URI=sqlite:///mlflow.db
 export USE_MLFLOW=1
 ```
 
 2. Train three runs with different settings:
 
-```
+```bash
 python app/train.py --max-depth 1
 python app/train.py --max-depth 2
 python app/train.py --max-depth 4
@@ -229,7 +229,7 @@ mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
 3. Open **Models**, then **wine-classifier**. Each run registered a new version (1, 2, 3).
 4. Give the best version the alias **champion**. In the UI, open the version and add the alias, or run:
 
-```
+```bash
 python - <<'EOF'
 from mlflow import MlflowClient
 MlflowClient().set_registered_model_alias("wine-classifier", "champion", "2")
@@ -238,7 +238,7 @@ EOF
 
 5. Load the model by alias, which is how a deploy job asks for "the approved model" without knowing its number:
 
-```
+```bash
 python - <<'EOF'
 import mlflow.sklearn
 m = mlflow.sklearn.load_model("models:/wine-classifier@champion")
@@ -329,13 +329,13 @@ Your local mlflow.db only lives on your laptop. SageMaker AI offers MLflow Apps,
 3. Copy the App's ARN and check the MLflow version it shows.
 4. On your laptop, install the AWS plugin and an MLflow client of the same version as the App:
 
-```
+```bash
 pip install sagemaker-mlflow "mlflow==THE_APP_VERSION"
 ```
 
 5. Point MLflow at the ARN and train again:
 
-```
+```bash
 export MLFLOW_TRACKING_URI="arn:aws:sagemaker:ap-south-1:123456789012:mlflow-app/YOUR-APP-ID"
 export USE_MLFLOW=1
 python app/train.py
@@ -414,7 +414,7 @@ exec uvicorn serve:app --host 0.0.0.0 --port 8080 --app-dir /app
 
 1. Create the **Dockerfile** in the project root:
 
-```
+```dockerfile
 FROM python:3.12-slim
 WORKDIR /app
 COPY requirements.txt .
@@ -610,7 +610,7 @@ def test_bad_input_is_rejected():
 
 Add an empty **app/\_\_init\_\_.py**, then run them after training:
 
-```
+```bash
 python app/train.py && pytest -q
 ```
 

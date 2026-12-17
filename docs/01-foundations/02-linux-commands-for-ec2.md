@@ -256,7 +256,7 @@ Background programs such as Nginx, SSH and the SSM Agent run as services under s
 
 Save as `/etc/systemd/system/myapp.service`, then run `sudo systemctl daemon-reload` and `sudo systemctl enable --now myapp`. It restarts on crash and starts on boot.
 
-```
+```ini
 [Unit]
 Description=My app
 After=network.target
@@ -365,7 +365,7 @@ UUID=PASTE_UUID_HERE /data ext4 defaults,nofail 0 2
 
 Nginx on the public server forwards requests to the private server's port 8080. The private server's security group must allow 8080 from `public-web-sg`.
 
-```
+```nginx
 server {
 listen 80;
 server_name _;
@@ -400,7 +400,7 @@ On EC2 the security group is the main firewall. It sits outside the server, is s
 
 Every instance can ask AWS about itself at `169.254.169.254`, from inside the server only. IMDSv2 first asks for a short-lived token, then sends it with each request.
 
-```
+```bash
 TOKEN=$(curl -sX PUT "http://169.254.169.254/latest/api/token" \
 -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")
  

@@ -166,7 +166,7 @@ The console's handler setting is **lambda_function.lambda_handler**: the file na
 
 On your laptop or on an EC2 server with the AWS CLI v2. Save the same code as app.py, but rename the function to handler. Then:
 
-```
+```bash
 zip function.zip app.py
 
 aws lambda create-function \
@@ -191,7 +191,7 @@ cat response.json
 
 After you change the code, upload it again:
 
-```
+```bash
 zip function.zip app.py
 aws lambda update-function-code --region ap-south-1 \
   --function-name hello-cli --zip-file fileb://function.zip
@@ -497,7 +497,7 @@ Use an image when the code needs system packages or is bigger than the 250 MB zi
 
 Folder with app.py (handler named handler), requirements.txt and this Dockerfile:
 
-```
+```dockerfile
 FROM public.ecr.aws/lambda/python:3.14
 
 COPY requirements.txt /var/task/

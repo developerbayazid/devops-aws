@@ -254,7 +254,7 @@ nano Dockerfile
 
 Content of Dockerfile:
 
-```
+```dockerfile
 FROM nginx:alpine
 COPY index.html /usr/share/nginx/html/index.html
 EXPOSE 80
@@ -305,7 +305,7 @@ http.createServer((req, res) => {
 
 **5.3 Dockerfile:**
 
-```
+```dockerfile
 FROM node:24-alpine
 WORKDIR /app
 ENV NODE_ENV=production
@@ -364,7 +364,7 @@ module.exports = {
 
 Then the Dockerfile:
 
-```
+```dockerfile
 # Stage 1: install dependencies
 FROM node:24-alpine AS deps
 WORKDIR /app
@@ -394,7 +394,7 @@ If your project has no public folder, delete that COPY line, or the build fails.
 
 **6.2 React or Vite app served by Nginx:**
 
-```
+```dockerfile
 FROM node:24-alpine AS build
 WORKDIR /app
 COPY package*.json ./
@@ -463,7 +463,7 @@ DB_PORT=3306
 
 **9.2 compose.yaml:**
 
-```
+```yaml
 services:
   app:
     build: .

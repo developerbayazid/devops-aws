@@ -113,23 +113,17 @@ Helm stores each release's history as a Secret in the release's namespace. Helm 
 
 You may already have Helm from the ECS and EKS guide. Check the version first:
 
-```
+```bash
 helm version
 ```
 
 If it shows v3, or Helm is missing, install Helm 4:
 
-```
+```bash
 # Mac (Homebrew)
 brew install helm
-```
-
-```
 # Ubuntu (snap)
 sudo snap install helm --classic
-```
-
-```
 # Any Linux: download the release from the Helm GitHub releases page, then
 tar -xzf helm-v4.3.3-linux-amd64.tar.gz
 sudo install -m 0755 linux-amd64/helm /usr/local/bin/helm
@@ -142,7 +136,7 @@ Helm uses the same kubeconfig as kubectl, so it talks to whatever cluster kubect
 
 Classic chart repositories are added by name. Add the Argo project's repo (you meet it again in Part B) and look around:
 
-```
+```bash
 helm repo add argo https://argoproj.github.io/argo-helm
 helm repo update
 helm repo list
@@ -153,7 +147,7 @@ helm show chart argo/argo-cd
 
 Many charts are now published in OCI registries instead, and are used by their full address with no repo add. The practice chart below, podinfo (a small demo web app), is one of them:
 
-```
+```bash
 helm show chart oci://ghcr.io/stefanprodan/charts/podinfo
 helm show values oci://ghcr.io/stefanprodan/charts/podinfo > podinfo-values.yaml
 ```
@@ -164,44 +158,29 @@ Read podinfo-values.yaml: every setting you can change is listed there with its 
 
 Practise the release life cycle with podinfo in its own namespace:
 
-```
+```bash
 # 6.1 Install release "demo"
 helm install demo oci://ghcr.io/stefanprodan/charts/podinfo \
   --namespace helm-lab --create-namespace \
   --set replicaCount=2 --wait
-```
-
-```
 helm list -n helm-lab
 kubectl -n helm-lab get pods,svc
-```
-
-```
 # 6.2 Open it
 kubectl -n helm-lab port-forward svc/demo-podinfo 9898:9898
 ```
 
 Open http://localhost:9898, then stop port-forward with Ctrl+C.
 
-```
+```bash
 # 6.3 Upgrade: change settings
 helm upgrade demo oci://ghcr.io/stefanprodan/charts/podinfo -n helm-lab \
   --reuse-values --set ui.message="Hello from Helm" --set replicaCount=3 --wait
-```
-
-```
 helm history demo -n helm-lab
 helm get values demo -n helm-lab
 helm get manifest demo -n helm-lab | head -40
-```
-
-```
 # 6.4 Roll back to revision 1
 helm rollback demo 1 -n helm-lab --wait
 helm history demo -n helm-lab
-```
-
-```
 # 6.5 Uninstall
 helm uninstall demo -n helm-lab
 kubectl delete namespace helm-lab
@@ -223,7 +202,7 @@ From lowest to highest priority:
 2. Each file passed with -f (or --values), in the order you give them. A later file wins.
 3. Each --set or --set-string, in order. These win over files.
 
-```
+```bash
 helm upgrade --install myapp ./myapp -n myapp-dev \
   -f myapp/values.yaml -f myapp/values-dev.yaml --set image.tag=1.1
 ```
@@ -246,7 +225,7 @@ helm create makes a working example chart. Keep templates/\_helpers.tpl (shared 
 
 **8.2 Chart.yaml.** version is the chart's own version (bump it when you change templates). appVersion is the app version shown in helm list.
 
-```
+```yaml
 apiVersion: v2
 name: myapp
 description: myapp web service for the AWS lab
@@ -257,66 +236,39 @@ appVersion: "1.0"
 
 **8.3 values.yaml** (defaults for every environment):
 
-```
+```yaml
 replicaCount: 2
-```
-
-```
 image:
   repository: 123456789012.dkr.ecr.ap-south-1.amazonaws.com/myapp
   tag: "1.0"
   pullPolicy: IfNotPresent
-```
-
-```
 containerPort: 3000
-```
-
-```
 env:
   PORT: "3000"
-```
-
-```
 serviceAccount:
   create: true
   automount: true
   annotations: {}
   name: ""
-```
-
-```
 service:
   type: ClusterIP
   port: 80
-```
-
-```
 ingress:
   enabled: false
   groupName: lab
   certificateArn: ""
   host: ""
-```
-
-```
 resources:
   requests:
     cpu: 100m
     memory: 128Mi
   limits:
     memory: 256Mi
-```
-
-```
 autoscaling:
   enabled: false
   minReplicas: 2
   maxReplicas: 6
   targetCPUUtilizationPercentage: 60
-```
-
-```
 podDisruptionBudget:
   enabled: true
   minAvailable: 1
@@ -324,7 +276,7 @@ podDisruptionBudget:
 
 **8.4 templates/deployment.yaml.** The helpers myapp.fullname, myapp.labels, myapp.selectorLabels and myapp.serviceAccountName come from \_helpers.tpl. replicas is left out when autoscaling is on, so the HPA and Helm (or Argo CD) do not fight over it.
 
-```
+```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -375,7 +327,7 @@ spec:
 
 **8.5 templates/service.yaml:**
 
-```
+```yaml
 apiVersion: v1
 kind: Service
 metadata:
@@ -455,9 +407,6 @@ spec:
           type: Utilization
           averageUtilization: {{ .Values.autoscaling.targetCPUUtilizationPercentage }}
 {{- end }}
-```
-
-```json
 {{- if .Values.podDisruptionBudget.enabled }}
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -486,7 +435,7 @@ templates/serviceaccount.yaml stays as helm create made it; it reads the service
 
 values-dev.yaml:
 
-```
+```yaml
 replicaCount: 1
 image:
   tag: "1.0"
@@ -496,7 +445,7 @@ podDisruptionBudget:
 
 values-prod.yaml:
 
-```
+```yaml
 image:
   tag: "1.0"
 ingress:
@@ -523,19 +472,19 @@ Only what differs from values.yaml goes in these files. Dev runs one copy with n
 cd ~/myapp-deploy/charts
 ```
 
-```
+```bash
 # Find mistakes in templates and YAML
 helm lint myapp -f myapp/values-dev.yaml
 helm lint myapp -f myapp/values-prod.yaml
 ```
 
-```
+```bash
 # Show the plain YAML Helm would send, without touching the cluster
 helm template myapp ./myapp -n myapp-dev -f myapp/values-dev.yaml
 helm template myapp ./myapp -n myapp-prod -f myapp/values-prod.yaml | less
 ```
 
-```
+```bash
 # Ask the cluster to check it too (API validation, no changes)
 helm install myapp ./myapp -n myapp-dev --create-namespace \
   -f myapp/values-dev.yaml --dry-run=server
@@ -545,7 +494,7 @@ Read the helm template output once from top to bottom: it is exactly what lands 
 
 **helm diff** (a plugin) shows what an upgrade would change, line by line. Helm 4 checks plugin signatures by default, so install it from the release file, not the Git address. Follow the steps in the helm-diff README on GitHub (import the signing key, then install the release .tgz), for example:
 
-```
+```bash
 helm plugin install https://github.com/databus23/helm-diff/releases/latest/download/helm-diff-linux-amd64.tgz
 helm diff upgrade myapp ./myapp -n myapp-dev -f myapp/values-dev.yaml
 ```
@@ -556,7 +505,7 @@ Use helm-diff-macos-arm64.tgz (or the file for your system) on a Mac. Argo CD sh
 
 Before Argo CD takes over, install it with Helm once so you see it work:
 
-```
+```bash
 helm upgrade --install myapp ./myapp -n myapp-dev --create-namespace \
   -f myapp/values-dev.yaml --wait --rollback-on-failure --timeout 5m
 ```
@@ -570,7 +519,7 @@ Open http://localhost:8080, then Ctrl+C. Try a new image tag that exists in ECR 
 
 Now remove it, because Argo CD will install it in Part B (Helm and Argo CD should not both manage the same release):
 
-```
+```bash
 helm uninstall myapp -n myapp-dev
 kubectl delete namespace myapp-dev
 ```
@@ -579,26 +528,17 @@ kubectl delete namespace myapp-dev
 
 Sharing a versioned chart, for other teams or other clusters, works best from a registry. ECR stores Helm charts the same way it stores images. Use a separate repository under charts/ so the chart never mixes with the immutable myapp image repository.
 
-```
+```bash
 # 11.1 Create the repository (once)
 aws ecr create-repository --repository-name charts/myapp \
   --image-tag-mutability IMMUTABLE --region ap-south-1
-```
-
-```
 # 11.2 Log Helm in to ECR (the token lasts 12 hours). Domain only, no https://
 aws ecr get-login-password --region ap-south-1 | helm registry login \
   --username AWS --password-stdin 123456789012.dkr.ecr.ap-south-1.amazonaws.com
-```
-
-```
 # 11.3 Package and push
 cd ~/myapp-deploy/charts
 helm package myapp
 helm push myapp-0.1.0.tgz oci://123456789012.dkr.ecr.ap-south-1.amazonaws.com/charts
-```
-
-```
 # 11.4 Use it from anywhere that is logged in
 helm show chart oci://123456789012.dkr.ecr.ap-south-1.amazonaws.com/charts/myapp --version 0.1.0
 helm install myapp oci://123456789012.dkr.ecr.ap-south-1.amazonaws.com/charts/myapp \
@@ -653,12 +593,9 @@ kubectl -n argocd get pods -w
 
 ### Step 14. Install the CLI and log in
 
-```
+```bash
 # Mac
 brew install argocd
-```
-
-```
 # Linux (x86_64)
 curl -sSL -o argocd https://github.com/argoproj/argo-cd/releases/download/v3.6.6/argocd-linux-amd64
 sudo install -m 0555 argocd /usr/local/bin/argocd && rm argocd
@@ -673,7 +610,7 @@ kubectl port-forward svc/argocd-server -n argocd 8080:443
 
 Get the first admin password and log in:
 
-```
+```bash
 argocd admin initial-password -n argocd
 argocd login localhost:8080 --username admin --insecure
 argocd account update-password
@@ -688,7 +625,7 @@ kubectl -n argocd delete secret argocd-initial-admin-secret
 
 Port-forward is enough for the lab. If you want a URL, put Argo CD behind the shared lab ALB with HTTPS from ACM, and let the ALB end TLS:
 
-```
+```bash
 # Let argocd-server serve plain HTTP behind the ALB
 kubectl -n argocd patch configmap argocd-cmd-params-cm \
   --type merge -p '{"data":{"server.insecure":"true"}}'
@@ -697,7 +634,7 @@ kubectl -n argocd rollout restart deployment argocd-server
 
 Save as argocd-ingress.yaml, with your certificate ARN, host name and your own public IP:
 
-```
+```yaml
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -773,7 +710,7 @@ cat ~/.ssh/argocd_myapp_deploy.pub
 2. Title: argocd lab-eks. Key: paste the .pub line. Leave Allow write access off. Add key.
 3. Register the private key with Argo CD:
 
-```
+```bash
 argocd repo add git@github.com:YOUR-GITHUB-USER/myapp-deploy.git \
   --ssh-private-key-path ~/.ssh/argocd_myapp_deploy
 argocd repo list
@@ -785,7 +722,7 @@ STATUS Successful means Argo CD can read it. Argo CD stores the key as a Secret 
 
 The default project allows any repo and any namespace. A project limits what its apps can do. Save as apps/project-lab.yaml in myapp-deploy:
 
-```
+```yaml
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
@@ -819,7 +756,7 @@ https://kubernetes.default.svc means "the cluster Argo CD runs in". Apps in lab 
 
 Save as apps/myapp-dev.yaml:
 
-```
+```yaml
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -858,7 +795,7 @@ In the UI the tile turns Synced and Healthy, and the tree shows the Deployment, 
 
 The same with the CLI, if you prefer (it creates the same object; keep the YAML file in Git anyway):
 
-```
+```bash
 argocd app create myapp-dev --project lab \
   --repo git@github.com:YOUR-GITHUB-USER/myapp-deploy.git --revision main \
   --path charts/myapp --values values-dev.yaml --release-name myapp \
@@ -919,7 +856,7 @@ Within seconds Argo CD scales it back to 1, because Git says 1. To change it for
 
 **21.1 myapp-prod.** Save as apps/myapp-prod.yaml. It is the same as dev with values-prod.yaml and its own namespace. Auto-sync is on, but prod only changes when you merge a pull request that changes values-prod.yaml, so the pull request is your approval step.
 
-```
+```yaml
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -951,7 +888,7 @@ spec:
 
 **21.2 The root app.** Instead of running kubectl apply for every Application, make one Application that watches the apps folder. Save as root.yaml at the top of myapp-deploy (outside apps, so it does not manage itself):
 
-```
+```yaml
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -1000,7 +937,7 @@ git push
 
 **The emergency way:** Argo CD can redeploy an earlier synced revision from its History, but only while auto-sync is off for that app (otherwise it would sync straight back to Git):
 
-```
+```bash
 argocd app set myapp-prod --sync-policy none
 argocd app history myapp-prod
 argocd app rollback myapp-prod HISTORY_ID
@@ -1039,9 +976,6 @@ In the CI/CD guide, the build job pushes myapp:COMMIT_ID to ECR and outputs imag
           repository: YOUR-GITHUB-USER/myapp-deploy
           token: ${{ secrets.GITOPS_TOKEN }}
           path: myapp-deploy
-```
-
-```
       - name: Set the new image tag for dev
         working-directory: myapp-deploy
         env:
@@ -1086,7 +1020,7 @@ Never commit a password, API key or database URL with a password to myapp-deploy
 3. In Secrets Manager, create a secret named lab/myapp with keys such as DB_PASSWORD (Secrets Manager guide).
 4. Add a store and an ExternalSecret to the chart (or to Git next to it):
 
-```
+```yaml
 apiVersion: external-secrets.io/v1
 kind: ClusterSecretStore
 metadata:
@@ -1138,7 +1072,7 @@ kubectl -n argocd patch configmap argocd-rbac-cm --type merge -p '{"data":{
 }}'
 ```
 
-```
+```bash
 argocd account update-password --account dev
 argocd account list
 ```
@@ -1153,26 +1087,17 @@ Also: disable the admin user once you have SSO or another admin (admin.enabled: 
 
 Order matters: delete apps first so their load balancers are removed, then Argo CD, then the cluster.
 
-```
+```bash
 # Apps (finalizers delete their objects, including the prod Ingress ALB rule)
 kubectl -n argocd delete application root
 argocd app delete myapp-prod --yes
 argocd app delete myapp-dev --yes
 kubectl get ns myapp-dev myapp-prod # wait until both are gone
-```
-
-```
 # Argo CD UI Ingress, if you made one (Step 15)
 kubectl -n argocd delete ingress argocd
-```
-
-```
 # Argo CD itself
 kubectl delete -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.6/manifests/install.yaml
 kubectl delete namespace argocd
-```
-
-```
 # Helm practice leftovers
 helm list -A
 ```
@@ -1214,7 +1139,7 @@ helm list -A
 
 ### 29. Quick reference
 
-```
+```bash
 # Helm
 helm repo add NAME URL && helm repo update
 helm show values CHART > values.yaml
@@ -1226,9 +1151,6 @@ helm uninstall RELEASE -n NS
 helm lint ./myapp -f myapp/values-dev.yaml
 helm template myapp ./myapp -f myapp/values-prod.yaml
 helm package myapp && helm push myapp-0.1.0.tgz oci://123456789012.dkr.ecr.ap-south-1.amazonaws.com/charts
-```
-
-```
 # Argo CD
 kubectl port-forward svc/argocd-server -n argocd 8080:443
 argocd login localhost:8080 --username admin --insecure

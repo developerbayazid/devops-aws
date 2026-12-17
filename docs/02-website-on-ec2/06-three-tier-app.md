@@ -188,7 +188,7 @@ EXIT;
 
 The user is 'appuser'@'localhost', so it can only log in from this server. Test it:
 
-```
+```bash
 mysql -u appuser -p -h 127.0.0.1 appdb -e 'SELECT COUNT(*) FROM visits;'
 ```
 
@@ -352,7 +352,7 @@ sudo systemctl enable --now nginx
 
 Create /etc/nginx/sites-available/app:
 
-```
+```nginx
 server {
     listen 80;
     listen [::]:80;
@@ -570,7 +570,7 @@ Copy server.js, package.json and package-lock.json from /srv/app/current into ap
 
 **app/Dockerfile:**
 
-```
+```dockerfile
 FROM node:26-alpine
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -583,7 +583,7 @@ CMD ["node", "server.js"]
 
 **compose.yaml:**
 
-```
+```yaml
 services:
   web:
     image: nginx:stable-alpine

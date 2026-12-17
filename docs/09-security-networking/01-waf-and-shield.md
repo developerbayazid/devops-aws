@@ -441,7 +441,7 @@ curl -s -o /dev/null -w "%{http_code}\n" $SITE/admin
 
 **Rate limit on /login:** send 60 requests in a row and count the status codes. With a limit of 20 per minute you should see some 403s near the end. If you see none, wait a minute and run it again: WAF needs a little time to start blocking.
 
-```
+```bash
 for i in $(seq 1 60); do curl -s -o /dev/null -w "%{http_code}\n" $SITE/login; done | sort | uniq -c
 ```
 
@@ -464,7 +464,7 @@ Your IP drops off the list on its own once your request rate falls below the lim
 
 Add --profile your-profile if you don't use the default profile. ALB web ACLs use --scope REGIONAL with --region ap-south-1. CloudFront web ACLs use --scope CLOUDFRONT with --region us-east-1.
 
-```
+```bash
 # List web ACLs and IP sets
 aws wafv2 list-web-acls --scope REGIONAL --region ap-south-1
 aws wafv2 list-ip-sets --scope REGIONAL --region ap-south-1

@@ -414,7 +414,7 @@ The log shows an Arn like arn:aws:sts::123456789012:assumed-role/github-actions-
 
 Test Run Command from your laptop before GitHub uses it:
 
-```
+```bash
 ID=$(aws ec2 describe-instances --region ap-south-1 \
   --filters "Name=tag:Name,Values=app-private" "Name=instance-state-name,Values=running" \
   --query "Reservations[0].Instances[0].InstanceId" --output text)
@@ -759,7 +759,7 @@ myapp/
 
 **Useful commands:**
 
-```
+```bash
 # Which images are in ECR
 aws ecr describe-images --repository-name myapp --region ap-south-1 \
   --query "sort_by(imageDetails,&imagePushedAt)[-5:].imageTags" --output text

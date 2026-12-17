@@ -198,7 +198,7 @@ The 5xx metrics only appear in a period when at least one such error happened. T
 
 An SLI needs requests. The lab gets almost none, so send some from your laptop (or from any machine with curl). Leave this running in a terminal while you work through the next steps:
 
-```
+```bash
 while true; do
   curl -s -o /dev/null -w "%{http_code}\n" http://<ALB_DNS_NAME>/
   sleep 1
@@ -271,7 +271,7 @@ If you want an alert without the SLO feature, or want to learn how it works unde
 
 Save this as fast-burn.json on your laptop, with your LoadBalancer value in the three places:
 
-```
+```json
 [
   {
     "Id": "req",
@@ -509,7 +509,7 @@ Once a week, spend ten minutes on the review:
 
 The same ideas work in Prometheus with recording rules and alert rules. When your app exposes a request counter with a status code label (here http_requests_total with a code label), the availability SLI and the fast-burn alert look like this:
 
-```
+```yaml
 groups:
   - name: slo
     rules:

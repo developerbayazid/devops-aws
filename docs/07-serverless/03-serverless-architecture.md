@@ -200,7 +200,7 @@ AWS SAM is CloudFormation with shortcuts for serverless resources. The line Tran
 
 Create template.yaml. It is long because it is the whole app; the sections below explain each part.
 
-```
+```yaml
 AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
 Description: Lab Orders, a small serverless app (ap-south-1)
@@ -784,7 +784,7 @@ Rules for SQS workers, from your SQS and SNS guide: the queue's visibility timeo
 
 Create the two step functions. src/validate_order/app.py:
 
-```
+```python
 from aws_lambda_powertools import Logger
 
 logger = Logger()
@@ -1148,7 +1148,7 @@ sam local runs a function in a Docker container that copies the Lambda runtime. 
 { "orderId": "test-1", "userId": "local-user", "total": "300" }
 ```
 
-```
+```bash
 sam local invoke ValidateOrderFunction -e events/validate.json
 sam local invoke ChargePaymentFunction -e events/validate.json
 ```
@@ -1157,7 +1157,7 @@ Change total to 5000 and run ChargePaymentFunction again: you see the PaymentDec
 
 **10.2** Make sample events for other services with sam local generate-event, for example an SQS message or an EventBridge event:
 
-```
+```bash
 sam local generate-event sqs receive-message > events/sqs.json
 sam local generate-event eventbridge event > events/eventbridge.json
 ```
@@ -1193,7 +1193,7 @@ And an API Gateway HTTP API event with a fake signed-in user, events/create-orde
 }
 ```
 
-```
+```bash
 sam local invoke CreateOrderFunction -e events/create-order.json --env-vars env.json
 ```
 
@@ -1201,7 +1201,7 @@ sam local start-api also exists and serves the whole API on http://127.0.0.1:300
 
 ### Step 11. First deploy
 
-```
+```bash
 sam deploy --guided
 ```
 
@@ -1273,7 +1273,7 @@ Use a password without commas: the curl test below passes it in a comma-separate
 
 **13.1** With curl. Get an access token and call the API:
 
-```
+```bash
 TOKEN=$(aws cognito-idp initiate-auth --region ap-south-1 --client-id "$CLIENT" \
   --auth-flow USER_PASSWORD_AUTH \
   --auth-parameters USERNAME=you@example.com,PASSWORD='Pick-A-Long-Passw0rd' \
@@ -1315,13 +1315,13 @@ A few seconds later that order shows status FAILED and failReason PaymentDecline
 
 While you develop in the dev stack, sam sync watches your files and updates the cloud in seconds: code-only changes go straight to Lambda without a full CloudFormation deploy.
 
-```
+```bash
 sam sync --watch --stack-name lab-orders-dev
 ```
 
 Use it only for dev stacks. It skips the change set review and can leave the stack different from the template for a while. Production always goes through sam deploy (or the pipeline in Part E). In another terminal, follow the logs while you work:
 
-```
+```bash
 sam logs --stack-name lab-orders-dev --name CreateOrderFunction --tail
 ```
 
@@ -1497,7 +1497,7 @@ Also worth an alarm: the Errors metric of each API function, and API Gateway 5xx
 
 Lambda log groups keep logs forever by default. Set a retention period on each one, for example:
 
-```
+```bash
 for f in read create email-worker validate charge daily-report; do
   aws logs put-retention-policy --region ap-south-1 \
     --log-group-name /aws/lambda/lab-orders-$f-dev --retention-in-days 14
@@ -1642,7 +1642,7 @@ Do the same for lab-orders-prod if the pipeline created it. The SAM artifacts st
 
 ### 25. Quick reference
 
-```
+```bash
 # Build and deploy
 sam validate --lint
 sam build # after every code change

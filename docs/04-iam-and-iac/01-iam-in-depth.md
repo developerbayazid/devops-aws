@@ -224,7 +224,7 @@ You should see the EC2 trust policy from section 5, one attached policy (AmazonS
 
 Now look from the inside. Open a Session Manager shell on app-private (EC2 console, select app-private, Connect, Session Manager, Connect) and run:
 
-```
+```bash
 TOKEN=$(curl -sX PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
 curl -sH "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/iam/security-credentials/
 ```
@@ -253,7 +253,7 @@ You get AccessDenied, because AmazonSSMManagedInstanceCore doesn't include s3:Li
 
 In CloudShell, find the instance ID and require tokens:
 
-```
+```bash
 INSTANCE_ID=$(aws ec2 describe-instances --filters "Name=tag:Name,Values=app-private" "Name=instance-state-name,Values=running" --query 'Reservations[0].Instances[0].InstanceId' --output text)
 aws ec2 modify-instance-metadata-options --instance-id $INSTANCE_ID --http-tokens required --http-endpoint enabled
 aws ec2 describe-instances --instance-ids $INSTANCE_ID --query 'Reservations[0].Instances[0].MetadataOptions'
@@ -263,7 +263,7 @@ HttpTokens should now read required. On app-private, the token commands from Ste
 
 ### Step 3. Create a bucket for the next steps
 
-```
+```bash
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 BUCKET=lab-app-files-$ACCOUNT_ID
 aws s3api create-bucket --bucket $BUCKET --region ap-south-1 --create-bucket-configuration LocationConstraint=ap-south-1
@@ -481,7 +481,7 @@ aws sts assume-role --role-arn arn:aws:iam::$ACCOUNT_ID:role/LabS3Role \
 
 The MFA serial number is on your user's Security credentials tab. The command returns temporary credentials. Load them into the shell to try them, then clear them:
 
-```
+```bash
 export AWS_ACCESS_KEY_ID=<AccessKeyId from the output>
 export AWS_SECRET_ACCESS_KEY=<SecretAccessKey>
 export AWS_SESSION_TOKEN=<SessionToken>
@@ -564,7 +564,7 @@ aws iam get-credential-report --query Content --output text | base64 -d | cut -d
 
 It lists every user, whether they have a password and MFA, and when each key was last used. Last accessed information shows which services a user or role has used recently:
 
-```
+```bash
 JOB=$(aws iam generate-service-last-accessed-details --arn arn:aws:iam::$ACCOUNT_ID:role/EC2-SSM-Role --query JobId --output text)
 sleep 5
 aws iam get-service-last-accessed-details --job-id $JOB --query 'ServicesLastAccessed[?TotalAuthenticatedEntities>`0`].[ServiceNamespace,LastAuthenticated]' --output table
@@ -612,7 +612,7 @@ Setting it up, creating permission sets and the CLI login are step by step in yo
 
 Remove what this guide created. In CloudShell:
 
-```
+```bash
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 BUCKET=lab-app-files-$ACCOUNT_ID
 aws iam delete-role-policy --role-name EC2-SSM-Role --policy-name AppS3Access

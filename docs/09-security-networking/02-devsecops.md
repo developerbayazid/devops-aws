@@ -191,7 +191,7 @@ Most of the code you ship is other people's packages. These checks warn you when
 
 **3.1** npm audit checks package-lock.json against the GitHub advisory database. Try it locally:
 
-```
+```bash
 npm audit                           # everything
 npm audit --omit=dev --audit-level=high   # what the pipeline enforces
 npm audit fix                       # upgrade within allowed versions
@@ -320,7 +320,7 @@ IaC scanning checks your Terraform before it is applied: security groups open to
 
 **6.1** Checkov is free and runs locally with Python:
 
-```
+```bash
 python3 -m pip install --user checkov
 cd ~/myapp
 checkov -d infra --framework terraform --compact
@@ -335,7 +335,7 @@ docker run --rm -v "$(pwd):/src" aquasec/trivy:latest \
 
 **6.3** Fix a finding in the code, or skip it on purpose with a reason. A Checkov skip goes inside the resource it applies to:
 
-```
+```hcl
 resource "aws_security_group" "alb_sg" {
   # checkov:skip=CKV_AWS_260:Public web load balancer must accept port 80 from the internet
   name   = "alb-sg"
@@ -611,7 +611,7 @@ A trail made in the console covers all regions by default. That matters: an atta
 
 **12.2** Find out who did something:
 
-```
+```bash
 # Who changed security groups lately
 aws cloudtrail lookup-events --region ap-south-1 --max-results 10 \
   --lookup-attributes AttributeKey=EventName,AttributeValue=AuthorizeSecurityGroupIngress \
@@ -671,7 +671,7 @@ aws guardduty create-detector --enable --region ap-south-1
 
 **14.4** See what findings look like, without a real attack:
 
-```
+```bash
 DID=$(aws guardduty list-detectors --region ap-south-1 --query "DetectorIds[0]" --output text)
 aws guardduty create-sample-findings --region ap-south-1 --detector-id "$DID"
 ```

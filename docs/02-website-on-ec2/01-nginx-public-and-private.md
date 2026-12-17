@@ -164,7 +164,7 @@ sudo chown -R www-data:www-data /var/www/mysite    # on Amazon Linux use nginx:n
 
 **6.2 Write the server block.** On Ubuntu create /etc/nginx/sites-available/mysite. On Amazon Linux create /etc/nginx/conf.d/mysite.conf. The content is the same:
 
-```
+```nginx
 server {
     listen 80;
     listen [::]:80;
@@ -212,7 +212,7 @@ A reverse proxy receives the visitor's request on port 80 and passes it to an ap
 
 Replace the location block in your server block with:
 
-```
+```nginx
 location / {
     proxy_pass http://127.0.0.1:3000;
     proxy_http_version 1.1;
@@ -240,7 +240,7 @@ sudo systemctl enable --now php8.3-fpm
 
 Server block for an app in /var/www/myapp (the root points at Laravel's public folder):
 
-```
+```nginx
 server {
     listen 80;
     server_name _;
@@ -394,7 +394,7 @@ In production the internet-facing job is usually done by an Application Load Bal
 3. Allow port 80 on private-app-sg from the ALB's security group (Step 4).
 4. Give Nginx on app-private a simple health check path, for example:
 
-```
+```nginx
 location = /health {
     access_log off;
     return 200 "ok\n";

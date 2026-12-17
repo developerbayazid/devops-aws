@@ -268,7 +268,7 @@ Without an endpoint, app-private reaches SQS through the NAT gateway. An interfa
 6. **Security groups:** sqs-endpoint-sg. **Policy:** Full access. **Create endpoint**.
 7. When it shows **Available**, run this on app-private. The answer should be a private 10.0.x.x address:
 
-```
+```bash
 nslookup sqs.ap-south-1.amazonaws.com
 ```
 

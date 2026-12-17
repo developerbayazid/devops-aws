@@ -206,14 +206,14 @@ nc -zv lab-db.xxxxxxxxxxxx.ap-south-1.rds.amazonaws.com 3306
 curl -o ~/global-bundle.pem https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem
 ```
 
-```
+```bash
 mysql -h lab-db.xxxxxxxxxxxx.ap-south-1.rds.amazonaws.com -P 3306 -u admin -p \
   --ssl-ca=/home/ubuntu/global-bundle.pem --ssl-mode=VERIFY_IDENTITY
 ```
 
 PostgreSQL:
 
-```
+```bash
 psql "host=lab-db.xxxxxxxxxxxx.ap-south-1.rds.amazonaws.com port=5432 dbname=labdb user=postgres sslmode=verify-full sslrootcert=/home/ubuntu/global-bundle.pem"
 ```
 
@@ -305,7 +305,7 @@ aws ssm start-session --region ap-south-1 \
 
 Leave that window open. In another terminal, or in your database tool, connect to host 127.0.0.1, port 13306, user admin or appuser:
 
-```
+```bash
 mysql -h 127.0.0.1 -P 13306 -u appuser -p labdb
 ```
 
@@ -460,7 +460,7 @@ aws rds stop-db-instance  --region ap-south-1 --db-instance-identifier lab-db
 aws rds start-db-instance --region ap-south-1 --db-instance-identifier lab-db
 ```
 
-```
+```bash
 mysql -h <ENDPOINT> -u appuser -p labdb                  # MySQL
 psql "host=<ENDPOINT> dbname=labdb user=appuser"         # PostgreSQL
 ```

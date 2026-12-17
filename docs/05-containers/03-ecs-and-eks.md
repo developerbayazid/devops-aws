@@ -386,19 +386,19 @@ This guide uses a managed node group so you see each moving part, then shows Far
 
 You need the AWS CLI (already set up), kubectl, eksctl and Helm. On Linux (x86_64):
 
-```
+```bash
 # kubectl: keep it within one minor version of the cluster (1.36 here)
 curl -LO "https://dl.k8s.io/release/v1.36.0/bin/linux/amd64/kubectl"
 sudo install -m 0755 kubectl /usr/local/bin/kubectl && rm kubectl
 ```
 
-```
+```bash
 # eksctl
 curl -sLO "https://github.com/eksctl-io/eksctl/releases/latest/download/eksctl_Linux_amd64.tar.gz"
 tar -xzf eksctl_Linux_amd64.tar.gz -C /tmp && sudo mv /tmp/eksctl /usr/local/bin && rm eksctl_Linux_amd64.tar.gz
 ```
 
-```
+```bash
 # Helm (Ubuntu)
 sudo snap install helm --classic
 ```
@@ -431,19 +431,13 @@ aws eks describe-cluster-versions --region ap-south-1 --query "clusterVersions[]
 
 Save this as lab-eks.yaml, with your own VPC and subnet IDs:
 
-```
+```yaml
 apiVersion: eksctl.io/v1alpha5
 kind: ClusterConfig
-```
-
-```
 metadata:
   name: lab-eks
   region: ap-south-1
   version: "1.36"
-```
-
-```
 vpc:
   id: vpc-0aaaaaaaaaaaaaaaa
   subnets:
@@ -453,22 +447,13 @@ vpc:
     public:
       ap-south-1a: { id: subnet-0public1aaaaaaaaa }
       ap-south-1b: { id: subnet-0public1bbbbbbbbb }
-```
-
-```
 iam:
   withOIDC: true
-```
-
-```
 addons:
   - name: vpc-cni
   - name: coredns
   - name: kube-proxy
   - name: eks-pod-identity-agent
-```
-
-```
 managedNodeGroups:
   - name: ng-1
     instanceType: t3.medium
@@ -594,7 +579,7 @@ aws iam create-policy --policy-name AWSLoadBalancerControllerIAMPolicy \
   --policy-document file://iam_policy.json
 ```
 
-```
+```bash
 eksctl create podidentityassociation --cluster lab-eks --region ap-south-1 \
   --namespace kube-system --service-account-name aws-load-balancer-controller \
   --role-name AmazonEKSLoadBalancerControllerRole \
@@ -602,7 +587,7 @@ eksctl create podidentityassociation --cluster lab-eks --region ap-south-1 \
   --create-service-account
 ```
 
-```
+```bash
 helm repo add eks https://aws.github.io/eks-charts
 helm repo update eks
 helm install aws-load-balancer-controller eks/aws-load-balancer-controller \
@@ -669,7 +654,7 @@ After a minute or two the ADDRESS column shows a DNS name like k8s-lab-xxxx.ap-s
 
 Example: myapp needs to read S3. Never put access keys in a Secret; give the pod's service account a role instead.
 
-```
+```bash
 eksctl create podidentityassociation --cluster lab-eks --region ap-south-1 \
   --namespace myapp --service-account-name myapp-sa \
   --role-name myapp-pod-role \
@@ -697,7 +682,7 @@ The output shows the assumed role myapp-pod-role. For real apps, write your own 
 
 ### Step 22. Run pods on Fargate (optional)
 
-```
+```bash
 eksctl create fargateprofile --cluster lab-eks --region ap-south-1 \
   --name fp-serverless --namespace serverless
 ```
@@ -716,7 +701,7 @@ kubectl -n myapp get hpa -w
 
 **23.2 Nodes (Karpenter).** When pods do not fit on ng-1, Karpenter launches a right-sized EC2 instance for them in seconds and removes nodes that are empty or underused. Install it by following Getting Started with Karpenter on karpenter.sh for an existing cluster (it creates the node IAM role, an SQS queue for spot interruptions, a Pod Identity association and the Helm release). When I checked on December 15, 2026 the guide used Karpenter 1.15.4 with Kubernetes 1.36. Then give it a NodePool and an EC2NodeClass that fit the lab:
 
-```
+```yaml
 apiVersion: karpenter.sh/v1
 kind: NodePool
 metadata:
@@ -774,7 +759,7 @@ Cluster Autoscaler is the older alternative that grows and shrinks node groups; 
 - **Container Insights:** add the Amazon CloudWatch Observability add-on (EKS console, lab-eks, Add-ons, Get more add-ons). It installs the CloudWatch agent and Fluent Bit, sends pod logs to CloudWatch Logs and gives CPU, memory and restart dashboards. Give its service account CloudWatchAgentServerPolicy (the console offers a Pod Identity role while adding it). It is charged per GB of logs and metrics, so turn it off after practice.
 - **Control plane logs:** turn on API and audit logs when you need to see who changed what:
 
-```
+```bash
 eksctl utils update-cluster-logging --cluster lab-eks --region ap-south-1 \
   --enable-types api,audit,authenticator --approve
 ```
@@ -808,7 +793,7 @@ kubectl -n myapp delete pvc --all # if you created volumes
 # wait until EC2, Load Balancers shows no k8s-... load balancer
 ```
 
-```
+```bash
 helm uninstall aws-load-balancer-controller -n kube-system
 eksctl delete cluster --name lab-eks --region ap-south-1 --wait
 ```
@@ -868,7 +853,7 @@ Last, the lab's own hourly items: delete the NAT gateway and release its Elastic
 
 ### 29. Quick reference
 
-```
+```bash
 # ECS
 aws ecs list-services --cluster lab-ecs --region ap-south-1
 aws ecs describe-services --cluster lab-ecs --services myapp-svc --region ap-south-1
@@ -876,9 +861,6 @@ aws ecs update-service --cluster lab-ecs --service myapp-svc --task-definition m
 aws ecs update-service --cluster lab-ecs --service myapp-svc --desired-count 3 --region ap-south-1
 aws ecs execute-command --cluster lab-ecs --task TASK_ID --container myapp --interactive --command "/bin/sh"
 aws logs tail /ecs/myapp-task --follow --region ap-south-1
-```
-
-```
 # EKS
 eksctl create cluster -f lab-eks.yaml
 aws eks update-kubeconfig --region ap-south-1 --name lab-eks
