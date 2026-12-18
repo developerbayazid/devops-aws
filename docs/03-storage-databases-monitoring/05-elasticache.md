@@ -13,7 +13,7 @@
 > **Guide 5 of 7** in Phase 3: Storage, databases and monitoring\
 > **Know first:** RDS.\
 > **Cost warning:** this lab has resources that bill by the hour. Do the clean-up the same day.\
-> **Author:** Bayazid Hasan
+> **Author:** [Bayazid Hasan](https://bayazid.xyz/)
 
 <!-- github-only -->
 

@@ -12,7 +12,7 @@
 > ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/linux-commands/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 2 of 3** in Phase 1: Foundations\
 > **Know first:** The EC2 part of the study guide, so you have a server to practise on.\
-> **Author:** Bayazid Hasan
+> **Author:** [Bayazid Hasan](https://bayazid.xyz/)
 
 <!-- github-only -->
 

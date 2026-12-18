@@ -12,7 +12,7 @@
 > **Guide 4 of 4** in Phase 9: Security, governance and advanced networking\
 > **Know first:** The VPC part of the study guide and AWS Organizations.\
 > **Cost warning:** this lab has resources that bill by the hour. Do the clean-up the same day.\
-> **Author:** Bayazid Hasan
+> **Author:** [Bayazid Hasan](https://bayazid.xyz/)
 
 <!-- github-only -->
 

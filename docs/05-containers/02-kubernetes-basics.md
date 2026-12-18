@@ -11,7 +11,7 @@
 > 🎬 **Visual lessons:** browse the [handbook website](https://devops-aws-handbooks.vercel.app/)\
 > **Guide 2 of 3** in Phase 5: Containers\
 > **Know first:** Docker.\
-> **Author:** Bayazid Hasan
+> **Author:** [Bayazid Hasan](https://bayazid.xyz/)
 
 <!-- github-only -->
 

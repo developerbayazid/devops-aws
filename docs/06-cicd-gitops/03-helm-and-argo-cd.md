@@ -12,7 +12,7 @@
 > **Guide 3 of 3** in Phase 6: CI/CD and GitOps\
 > **Know first:** Kubernetes, ECS and EKS, and CI/CD.\
 > **Cost warning:** this lab has resources that bill by the hour. Do the clean-up the same day.\
-> **Author:** Bayazid Hasan
+> **Author:** [Bayazid Hasan](https://bayazid.xyz/)
 
 <!-- github-only -->
 

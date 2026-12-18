@@ -12,7 +12,7 @@
 > **Guide 1 of 2** in Phase 11: Specialised topics\
 > **Know first:** Docker, CI/CD, and ECS and EKS.\
 > **Cost warning:** this lab has resources that bill by the hour. Do the clean-up the same day.\
-> **Author:** Bayazid Hasan
+> **Author:** [Bayazid Hasan](https://bayazid.xyz/)
 
 <!-- github-only -->
 

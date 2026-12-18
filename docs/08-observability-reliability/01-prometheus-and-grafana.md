@@ -11,7 +11,7 @@
 > 🎬 **Visual lessons:** browse the [handbook website](https://devops-aws-handbooks.vercel.app/)\
 > **Guide 1 of 2** in Phase 8: Observability and reliability\
 > **Know first:** CloudWatch and Docker. Kubernetes helps.\
-> **Author:** Bayazid Hasan
+> **Author:** [Bayazid Hasan](https://bayazid.xyz/)
 
 <!-- github-only -->
 

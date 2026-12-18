@@ -12,7 +12,7 @@
 > ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/three-tier-one-server/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 6 of 6** in Phase 2: Run a website on EC2\
 > **Know first:** Nginx and Session Manager.\
-> **Author:** Bayazid Hasan
+> **Author:** [Bayazid Hasan](https://bayazid.xyz/)
 
 <!-- github-only -->
 

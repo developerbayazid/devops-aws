@@ -12,7 +12,7 @@
 > ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/terraform/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 2 of 3** in Phase 4: IAM and infrastructure as code\
 > **Know first:** The lab from the study guide, IAM in depth and Git.\
-> **Author:** Bayazid Hasan
+> **Author:** [Bayazid Hasan](https://bayazid.xyz/)
 
 <!-- github-only -->
 

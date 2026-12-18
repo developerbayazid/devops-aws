@@ -12,7 +12,7 @@
 > ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/s3-cloudfront/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 1 of 7** in Phase 3: Storage, databases and monitoring\
 > **Know first:** Route 53 and SSL.\
-> **Author:** Bayazid Hasan
+> **Author:** [Bayazid Hasan](https://bayazid.xyz/)
 
 <!-- github-only -->
 

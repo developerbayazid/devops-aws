@@ -364,7 +364,7 @@ def build_guide(index, source):
         info.append(f"**Know first:** {guide['know_first']}")
     if guide["hourly"]:
         info.append("**Cost warning:** this lab has resources that bill by the hour. Do the clean-up the same day.")
-    info.append("**Author:** Bayazid Hasan")
+    info.append("**Author:** [Bayazid Hasan](https://bayazid.xyz/)")
     entries = list(anchors(headings))
     deepest = 3 if sum(d <= 3 for d, _, _ in entries) <= 40 else 2
     toc = "\n".join("  " * (d - 2) + f"- [{escape(t)}](#{a})"

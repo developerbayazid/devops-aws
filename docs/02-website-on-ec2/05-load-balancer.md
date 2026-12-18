@@ -13,7 +13,7 @@
 > **Guide 5 of 6** in Phase 2: Run a website on EC2\
 > **Know first:** Nginx, Route 53 and SSL.\
 > **Cost warning:** this lab has resources that bill by the hour. Do the clean-up the same day.\
-> **Author:** Bayazid Hasan
+> **Author:** [Bayazid Hasan](https://bayazid.xyz/)
 
 <!-- github-only -->
 

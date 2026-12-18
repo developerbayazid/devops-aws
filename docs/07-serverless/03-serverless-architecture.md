@@ -11,7 +11,7 @@
 > 🎬 **Visual lessons:** browse the [handbook website](https://devops-aws-handbooks.vercel.app/)\
 > **Guide 3 of 3** in Phase 7: Serverless and event-driven\
 > **Know first:** Lambda, DynamoDB, SQS and SNS, S3 and CloudFront, and CI/CD.\
-> **Author:** Bayazid Hasan
+> **Author:** [Bayazid Hasan](https://bayazid.xyz/)
 
 <!-- github-only -->
 

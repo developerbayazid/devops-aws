@@ -12,7 +12,7 @@
 > ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/session-manager/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 2 of 6** in Phase 2: Run a website on EC2\
 > **Know first:** The Nginx guide and the IAM basics from the study guide.\
-> **Author:** Bayazid Hasan
+> **Author:** [Bayazid Hasan](https://bayazid.xyz/)
 
 <!-- github-only -->
 

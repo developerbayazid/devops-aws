@@ -12,7 +12,7 @@
 > **Guide 3 of 3** in Phase 5: Containers\
 > **Know first:** Docker, Kubernetes and the load balancer guide.\
 > **Cost warning:** this lab has resources that bill by the hour. Do the clean-up the same day.\
-> **Author:** Bayazid Hasan
+> **Author:** [Bayazid Hasan](https://bayazid.xyz/)
 
 <!-- github-only -->
 

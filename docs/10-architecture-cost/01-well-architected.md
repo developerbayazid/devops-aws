@@ -11,7 +11,7 @@
 > 🎬 **Visual lessons:** browse the [handbook website](https://devops-aws-handbooks.vercel.app/)\
 > **Guide 1 of 2** in Phase 10: Architecture and cost\
 > **Know first:** Phases 2 to 9, because it reviews what you built there.\
-> **Author:** Bayazid Hasan
+> **Author:** [Bayazid Hasan](https://bayazid.xyz/)
 
 <!-- github-only -->
 

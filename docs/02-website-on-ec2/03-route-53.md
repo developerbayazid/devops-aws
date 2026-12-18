@@ -12,7 +12,7 @@
 > ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/route-53-domain/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 3 of 6** in Phase 2: Run a website on EC2\
 > **Know first:** A running Nginx site, and a domain name.\
-> **Author:** Bayazid Hasan
+> **Author:** [Bayazid Hasan](https://bayazid.xyz/)
 
 <!-- github-only -->
 

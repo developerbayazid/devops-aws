@@ -13,7 +13,7 @@
 > **Guide 1 of 2** in Step 0: Start here\
 > **Know first:** An AWS account. Nothing else.\
 > **Cost warning:** this lab has resources that bill by the hour. Do the clean-up the same day.\
-> **Author:** Bayazid Hasan
+> **Author:** [Bayazid Hasan](https://bayazid.xyz/)
 
 <!-- github-only -->
 

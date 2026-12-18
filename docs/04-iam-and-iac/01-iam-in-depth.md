@@ -12,7 +12,7 @@
 > ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/iam-in-depth/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 1 of 3** in Phase 4: IAM and infrastructure as code\
 > **Know first:** The IAM basics from the study guide and Session Manager.\
-> **Author:** Bayazid Hasan
+> **Author:** [Bayazid Hasan](https://bayazid.xyz/)
 
 <!-- github-only -->
 

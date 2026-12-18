@@ -12,7 +12,7 @@
 > ⚡ **[Quick setup: open the practice guide](https://devops-aws-handbooks.vercel.app/practice/billing-alerts/)** (the short steps for this topic; this page is the full A to Z guide)\
 > **Guide 1 of 3** in Phase 1: Foundations\
 > **Know first:** Nothing beyond having an AWS account.\
-> **Author:** Bayazid Hasan
+> **Author:** [Bayazid Hasan](https://bayazid.xyz/)
 
 <!-- github-only -->
 
