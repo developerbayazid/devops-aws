@@ -1,6 +1,6 @@
 # Licensing
 
-Copyright © 2026 Bayazid Hasan.
+Copyright © 2026 [Bayazid Hasan](https://bayazid.xyz/).
 
 This repository uses two licenses, one for written text and one for code. The table says which applies to what.
 

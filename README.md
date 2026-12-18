@@ -5,7 +5,7 @@
 [![Code license: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE-CODE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 
-A free, hands-on, step-by-step path to AWS and DevOps, from your first VPC to CI/CD, containers, security and AIOps. Written by **Bayazid Hasan**.
+A free, hands-on, step-by-step path to AWS and DevOps, from your first VPC to CI/CD, containers, security and AIOps. Written by **[Bayazid Hasan](https://bayazid.xyz/)**.
 
 **📖 [Read the handbook as a documentation site](https://developerbayazid.github.io/devops-aws/)**: sidebar, search and dark mode.
 
@@ -739,7 +739,7 @@ Corrections and improvements are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md
 
 ## License
 
-Copyright © 2026 Bayazid Hasan.
+Copyright © 2026 [Bayazid Hasan](https://bayazid.xyz/).
 
 - Guides and other written text: [Creative Commons Attribution 4.0](LICENSE). Share and adapt them, and credit Bayazid Hasan.
 - Commands, code blocks, configuration, scripts and the build tools: [MIT](LICENSE-CODE).

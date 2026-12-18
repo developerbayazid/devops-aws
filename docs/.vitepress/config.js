@@ -68,6 +68,7 @@ export default defineConfig({
     return [
       ['link', { rel: 'canonical', href: url }],
       ['meta', { name: 'author', content: 'Bayazid Hasan' }],
+      ['link', { rel: 'author', href: 'https://bayazid.xyz/' }],
       ['meta', { property: 'og:type', content: 'article' }],
       ['meta', { property: 'og:site_name', content: 'AWS and DevOps Handbook' }],
       ['meta', { property: 'og:title', content: title }],
@@ -132,6 +133,6 @@ export default defineConfig({
     search: { provider: 'local' },
     socialLinks: [{ icon: 'github', link: repo }],
     editLink: { pattern: `${repo}/edit/main/docs/:path`, text: 'Suggest a change on GitHub' },
-    footer: { message: 'Text: CC BY 4.0. Code: MIT. <a href="/devops-aws/licensing">Licensing</a> · <a href="/devops-aws/contributing">Contributing</a>', copyright: 'Copyright © 2026 Bayazid Hasan' },
+    footer: { message: 'Text: CC BY 4.0. Code: MIT. <a href="/devops-aws/licensing">Licensing</a> · <a href="/devops-aws/contributing">Contributing</a>', copyright: 'Copyright © 2026 <a href="https://bayazid.xyz/" target="_blank" rel="noopener">Bayazid Hasan</a>' },
   },
 })
